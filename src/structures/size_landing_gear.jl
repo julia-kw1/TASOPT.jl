@@ -1,18 +1,24 @@
 """
-    size_landing_gear!(ac)
+    size_landing_gear!(ac; Wdesign=ac.parg[igWMTO], propeller=nothing)
 Function to calculate the landing gear mass and geometric properties.
+For historical correlations, optional `propeller=(radius_m=..., hub_z_m=...)`
+uses hub z relative to the fuselage centerline and leg length below the belly.
+Optional `minimum_wing_height_m` and `minimum_leg_length_m` set geometric floors.
+`propeller` may also be a function of `ac`, evaluated each gear-sizing iteration.
+With `propeller=nothing`, the existing nacelle-clearance calculation is retained.
 !!! details "🔃 Inputs and Outputs"
     **Inputs:**
     - `ac::aircraft`: structure with aircraft parameters
     **Outputs:**
     No direct outputs; parameters in `ac` are modified.
 """
-function size_landing_gear!(ac)
+function size_landing_gear!(ac; Wdesign=ac.parg[igWMTO], propeller=nothing)
+    propeller isa Function && (propeller = propeller(ac))
     parg, options, fuse, fuse_tank, wing, htail, vtail, engine, landing_gear = unpack_ac_components(ac)
     nose_gear = landing_gear.nose_gear
     main_gear = landing_gear.main_gear
 
-    WMTO = parg[igWMTO]
+    WMTO = Wdesign
 
     #Two models of landing gear mass currently supported
     if lowercase(landing_gear.model) == "mass_fractions"
@@ -37,6 +43,13 @@ function size_landing_gear!(ac)
         dihedral_angle = landing_gear.wing_dihedral_angle
         Deng = parg[igdfan]
         l_clearance = ground_clearance + Deng - yeng * tan(dihedral_angle)
+        if propeller !== nothing
+            # Level aircraft: fuselage center height = belly radius + nose leg.
+            l_clearance = max(
+                ground_clearance + propeller.radius_m - propeller.hub_z_m - fuse.layout.radius,
+                get(propeller, :minimum_wing_height_m, 0.0) - wing.layout.z - fuse.layout.radius,
+                get(propeller, :minimum_leg_length_m, 0.3))
+        end
 
         #Calculate nose gear length
         lgnose_length = max(l_clearance, l_tailstrike) #Choose the maximum of the tailstrike and clearance lengths
@@ -44,7 +57,8 @@ function size_landing_gear!(ac)
         lgmain_nshock_struts = main_gear.number_struts
         lgmain_nwheels = main_gear.number_struts * main_gear.wheels_per_strut
 
-        lgmain_length = lgnose_length + main_gear.weight.y * tan(dihedral_angle) #Main gear length
+        ymain = propeller === nothing ? main_gear.weight.y : wing.layout.span/2 * main_gear.y_offset_halfspan_fraction
+        lgmain_length = lgnose_length + ymain * tan(dihedral_angle) #Main gear length
         lgnose_nwheels = nose_gear.number_struts * nose_gear.wheels_per_strut
 
         Wlgmain = 0.0106 * (WMTO * lb_N)^0.888 * (load_factor)^0.25 * (lgmain_length / in_to_m)^0.4 * (lgmain_nwheels)^0.321 * 
@@ -65,4 +79,4 @@ function size_landing_gear!(ac)
     nose_gear.weight = Weight(W = Wlgnose, x = nose_gear.weight.r[1])
     main_gear.weight = Weight(W = Wlgmain, x = parg[igxCGaft] + main_gear.distance_CG_to_landing_gear, 
         y = wing.span / 2 * main_gear.y_offset_halfspan_fraction)
-end 
+end

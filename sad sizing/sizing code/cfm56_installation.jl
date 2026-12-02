@@ -5,6 +5,8 @@ using Printf
 
 using ..AirframeChanges
 using ..WorkflowPaths
+include(joinpath(@__DIR__, "fixed_engine_weights.jl"))
+using .FixedEngineWeights: installed_weight
 
 include(TASOPT.__TASOPTindices__)
 
@@ -63,8 +65,10 @@ function set_cruise_condition!(ac)
     for mission in axes(ac.parm, 2)
         ac.para[iaalt, ipclimbn:ipcruise1, mission] .= CRUISE_ALTITUDE_FT * ft_to_m
         ac.para[iaMach, ipclimbn:ipdescent1, mission] .= CRUISE_MACH
-        TASOPT.set_ambient_conditions!(ac, ipclimbn; im = mission)
-        TASOPT.set_ambient_conditions!(ac, ipcruise1; im = mission)
+        TASOPT.set_ambient_conditions!(ac, ipclimbn;
+            atmos_profile = WorkflowPaths.atmos_profile(), im = mission)
+        TASOPT.set_ambient_conditions!(ac, ipcruise1;
+            atmos_profile = WorkflowPaths.atmos_profile(), im = mission)
     end
     return ac
 end
@@ -111,9 +115,8 @@ function install_donor_map!(ac, donor)
     TASOPT.engine.tfweightwrap!(ac)
     target_bare_N = CFM56.dry_weight_lb * lbf_to_N * ac.parg[igneng]
     ac.parg[igWebare] = target_bare_N
-    ac.parg[igWeng] =
-        (target_bare_N * (1.0 + ac.parg[igfeadd]) + ac.parg[igWnace]) *
-        (1.0 + ac.parg[igfpylon])
+    ac.parg[igWeng] = installed_weight(target_bare_N, ac.parg[igWnace],
+        ac.parg[igfeadd], ac.parg[igfpylon])
     return ac
 end
 
@@ -192,14 +195,15 @@ function full_fuel_range(ac, airframe, mission::Int, payload_N::Float64, itermax
         quiet_output() do
             TASOPT.fly_mission!(
                 trial,
-                mission;
+                mission; atmos_profile = WorkflowPaths.atmos_profile(),
                 itermax,
                 initializes_engine = true,
                 opt_prescribed_cruise_parameter = "altitude",
             )
         end
         feasible =
-            trial.parm[imWfuel, mission] <= airframe.fuel_capacity_N &&
+            trial.parm[imWfuel, mission] <=
+                airframe.fuel_capacity_N * trial.parg[igrWfmax] &&
             trial.para[iagamV, ipclimbn, mission] >= 0.0 &&
             sum(trial.pare[ieConvFail, :, mission]) == 0.0
         if feasible
@@ -216,7 +220,7 @@ function fly_reference_missions!(ac, itermax::Int)
         quiet_output() do
             TASOPT.fly_mission!(
                 ac,
-                mission;
+                mission; atmos_profile = WorkflowPaths.atmos_profile(),
                 itermax,
                 initializes_engine = true,
                 opt_prescribed_cruise_parameter = "altitude",
@@ -224,6 +228,9 @@ function fly_reference_missions!(ac, itermax::Int)
         end
         sum(ac.pare[ieConvFail, :, mission]) == 0.0 ||
             error("Reference mission $mission has an unconverged engine point.")
+        usable_fuel_capacity_N = ac.parg[igWfmax] * ac.parg[igrWfmax]
+        ac.parm[imWfuel, mission] <= usable_fuel_capacity_N ||
+            error("Reference mission $mission exceeds usable fuel capacity.")
     end
     ac.parg[igWfuel] = ac.parm[imWfuel, 1]
     ac.parg[igWpay] = ac.parm[imWpay, 1]
@@ -255,7 +262,8 @@ function run(
     rated_tt4_K = calibrate_rated_turbine_temperature!(ac)
 
     knee_payload_N = clamp(
-        airframe.mtow_N - airframe.nonengine_bow_N - ac.parg[igWeng] - airframe.fuel_capacity_N,
+        airframe.mtow_N - airframe.nonengine_bow_N - ac.parg[igWeng] -
+            airframe.fuel_capacity_N * ac.parg[igrWfmax],
         0.0,
         airframe.payload_max_N,
     )

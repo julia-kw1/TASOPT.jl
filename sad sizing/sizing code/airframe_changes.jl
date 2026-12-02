@@ -2,6 +2,8 @@ module AirframeChanges
 
 using TASOPT
 
+using ..WorkflowPaths
+
 include(TASOPT.__TASOPTindices__)
 
 const RETAINED_COCKPIT_AND_PILOTS_LB = 3_000.0
@@ -41,7 +43,8 @@ function apply_composites!(ac, density_factor::Float64)
         scaled[material] = nothing
     end
 
-    TASOPT.size_aircraft!(ac; iter = 100, printiter = false, fixed_geometry = true)
+    TASOPT.size_aircraft!(ac;
+        atmos_profile = WorkflowPaths.atmos_profile(), iter = 100, printiter = false, fixed_geometry = true)
     return ac
 end
 
@@ -87,7 +90,9 @@ function remove_interior!(ac)
     fuse.fixed.W = retained_fixed_N
     fuse.weight -= removed_total_N
     fuse.moment -= removed_moment_Nm
-    # ac.parg[igWMTO] -= removed_total_N
+    # Keep MTOW fixed while transferring the removed interior allowance to payload.
+    ac.parg[igWpay] += removed_total_N
+    ac.parg[igWpaymax] += removed_total_N
     ac.parm[imWpay, :] .= 0.0
 
     _, cabin_pressure_Pa, _, _, _ =

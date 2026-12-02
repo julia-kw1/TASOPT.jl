@@ -105,7 +105,7 @@ See also [`_axisymm_BL`](@ref) and [`_axisymm_flow`](@ref).
       In an upcoming revision, an `aircraft` `struct` and auxiliary indices will be passed in lieu of pre-sliced `par` arrays.
 
 """
-function fuselage_drag!(fuse, parm, para, ip)
+function fuselage_drag!(fuse, parm, para, ip; atmos_profile=nothing)
       
 #     nc,     # number of control points for fuselage potential-flow problem
 #     nbl,    # number of BL+wake points
@@ -146,7 +146,7 @@ function fuselage_drag!(fuse, parm, para, ip)
       Mach  = para[iaMach, ip]
       altkm = para[iaalt, ip]/1000.0
       ΔTatmos = parm[imDeltaTatm] #atmosphere temperature difference
-      T0,p0,rho0,a0,mu0 = atmos(altkm, ΔTatmos) #get atmospheric parameters
+      T0,p0,rho0,a0,mu0 = atmos(altkm, ΔTatmos; profile=atmos_profile) #get atmospheric parameters
     
       Reunit = Mach*a0 * rho0/mu0
 

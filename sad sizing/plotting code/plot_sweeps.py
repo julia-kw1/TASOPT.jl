@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from plot_case_paths import result_root, select_result_root
+
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -37,10 +39,11 @@ def set_aiaa_style():
 set_aiaa_style()
 
 
-ROOT = Path(__file__).resolve().parent
-OUTPUT_DIR = ROOT / "results" / "outputs"
-IMAGE_DIR = ROOT / "results" / "images"
-RADIUS_CSV = OUTPUT_DIR / "e175_cfm56_radius_payload_ceiling_sweep.csv"
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = result_root() / "outputs"
+IMAGE_DIR = result_root() / "images"
+PAYLOAD_MACH_DIR = OUTPUT_DIR / "payload_mach"
+RADIUS_CSV = OUTPUT_DIR / "radius_payload" / "e175_cfm56_radius_payload_ceiling_sweep.csv"
 PAYLOAD_MACH_SUFFIX = "_payload_mach_sweep.csv"
 
 
@@ -69,8 +72,9 @@ def endpoint_ticks(values, step):
     return np.unique(np.concatenate(([lower], interior, [upper])))
 
 
-def save_figure(fig, filename):
-    image_file = IMAGE_DIR / filename
+def save_figure(fig, category, filename):
+    image_file = IMAGE_DIR / category / filename
+    image_file.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(image_file)
     print(f"Saved: {image_file.resolve()}")
     plt.close(fig)
@@ -98,7 +102,7 @@ def plot_payload_mach_contour(data, value_column, metric, colorbar_label, filena
         title=title,
         ylim=(np.min(mach), np.max(mach)),
     )
-    save_figure(fig, filename)
+    save_figure(fig, "payload_mach", filename)
 
 
 def plot_payload_mach_sweep(csv_file):
@@ -147,7 +151,11 @@ def plot_radius_ceiling(data):
     )
 
     fig, ax = plt.subplots(figsize=(width, 0.72 * width))
-    contours = ax.contourf(radius, payload, ceiling, levels=12)
+    if min(ceiling.shape) < 2:
+        contours = ax.scatter(np.tile(radius, len(payload)), np.repeat(payload, len(radius)),
+                              c=ceiling.ravel(), s=80)
+    else:
+        contours = ax.contourf(radius, payload, ceiling, levels=12)
     colorbar = fig.colorbar(contours, ax=ax)
     colorbar.set_label("Service ceiling (ft)")
     ax.plot(radius, capacity.loc[radius], color="black",
@@ -169,9 +177,12 @@ def plot_radius_ceiling(data):
     ax.set_xticks(endpoint_ticks(radius, 5.0))
     ax.set_xlim(np.min(radius), np.max(radius))
     ax.set_yticks(rounded_ticks(payload, 2_500.0))
-    ax.set_ylim(rounded_limits(payload, 2_500.0)[0], np.max(payload))
+    lower_payload = rounded_limits(payload, 2_500.0)[0]
+    if lower_payload == np.max(payload):
+        lower_payload -= 2_500.0
+    ax.set_ylim(lower_payload, np.max(payload))
     ax.legend(loc="upper left")
-    save_figure(fig, "absolute_ceiling__e175_cfm56_radius_payload.png")
+    save_figure(fig, "radius_payload", "absolute_ceiling__e175_cfm56_radius_payload.png")
 
 
 def plot_mass_trade(data):
@@ -202,12 +213,19 @@ def plot_mass_trade(data):
         headroom = 0.05 * (upper_limit - lower_limit)
         ax.set_ylim(lower_limit, upper_limit + headroom)
 
-    save_figure(fig, "mass_trade__e175_cfm56_radius.png")
+    save_figure(fig, "radius_payload", "mass_trade__e175_cfm56_radius.png")
 
 
 def main():
-    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
-    for csv_file in sorted(OUTPUT_DIR.glob(f"*{PAYLOAD_MACH_SUFFIX}")):
+    global OUTPUT_DIR, IMAGE_DIR, PAYLOAD_MACH_DIR, RADIUS_CSV
+    root = select_result_root()
+    OUTPUT_DIR = root / "outputs"
+    IMAGE_DIR = root / "images"
+    PAYLOAD_MACH_DIR = OUTPUT_DIR / "payload_mach"
+    RADIUS_CSV = OUTPUT_DIR / "radius_payload" / "e175_cfm56_radius_payload_ceiling_sweep.csv"
+    print(f"Sweep data: {OUTPUT_DIR}")
+    print(f"Sweep images: {IMAGE_DIR}")
+    for csv_file in sorted(PAYLOAD_MACH_DIR.glob(f"*{PAYLOAD_MACH_SUFFIX}")):
         name = csv_file.name.removesuffix(PAYLOAD_MACH_SUFFIX)
         plot_payload_mach_sweep(csv_file)
         print(f"Plotted {name}: {csv_file.name}")

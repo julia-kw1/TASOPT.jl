@@ -32,6 +32,9 @@ function configure_off_design_mission!(
     ac.para[iaalt, ipclimbn:ipcruise1, imission] .= altitude_m
     ac.para[iaCL, :, imission] .= ac.para[iaCL, :, 1]
 
+    # Payload/range uses ISA even when the saved geometry was sized with a CSV.
+    ac.parm[imDeltaTatm, imission] = 0.0
+    ac.parm[imT0TO, imission] = TASOPT.atmos(ac.parm[imaltTO, imission] / 1000.0)[1]
     TASOPT.set_ambient_conditions!(ac, ipclimbn; im = imission)
     TASOPT.set_ambient_conditions!(ac, ipcruise1; im = imission)
 
@@ -44,6 +47,8 @@ function run_off_design_mission(
     range_nmi::Float64,
     settings::Settings;
     imission::Int = 2,
+    minimum_roc_fpm::Float64 = -Inf,
+    initializes_engine::Bool = true,
 )
     ac = deepcopy(ac_base)
     configure_off_design_mission!(ac, payload_N, range_nmi, settings.altitude_ft, settings.mach; imission)
@@ -55,7 +60,7 @@ function run_off_design_mission(
     try
         redirect_stdout(devnull) do
             redirect_stderr(devnull) do
-                TASOPT.fly_mission!(ac, imission; itermax = 50, initializes_engine = true,
+                TASOPT.fly_mission!(ac, imission; itermax = 50, initializes_engine,
                     opt_prescribed_cruise_parameter = "altitude")
             end
         end
@@ -83,7 +88,11 @@ function run_off_design_mission(
                fuel_N >= -settings.weight_tolerance_N &&
                WTO_N >= -settings.weight_tolerance_N &&
                fuel_margin_N >= -settings.weight_tolerance_N &&
-               mtow_margin_N >= -settings.weight_tolerance_N
+               mtow_margin_N >= -settings.weight_tolerance_N &&
+               (minimum_roc_fpm == -Inf ||
+                (sum(ac.pare[ieConvFail, 1:ipcruisen, imission]) == 0.0 &&
+                 isfinite(ac.para[iaROC, ipclimbn, imission]) &&
+                 ac.para[iaROC, ipclimbn, imission] >= minimum_roc_fpm))
 
     return MissionResult(
         feasible = feasible,
@@ -94,8 +103,81 @@ function run_off_design_mission(
         fuel_margin_N = fuel_margin_N,
         mtow_margin_N = mtow_margin_N,
         pfei = ac.parm[imPFEI, imission],
-        message = feasible ? "" : "Fuel or takeoff weight limit exceeded.",
+        message = feasible ? "" : minimum_roc_fpm == -Inf ?
+            "Fuel or takeoff weight limit exceeded." :
+            "Fuel, takeoff weight, or climb limit exceeded.",
     )
+end
+
+function maximum_payload_at_range(
+    ac::TASOPT.aircraft,
+    range_nmi::Float64,
+    mach::Float64;
+    altitudes_ft = (20_000.0, 30_000.0, 40_000.0),
+    payload_tolerance_lb::Float64 = 250.0,
+    minimum_roc_fpm::Float64 = 100.0,
+    initializes_engine::Bool = true,
+)
+    upper_limit_N = min(ac.parg[igWpaymax], ac.parg[igWMTO] - empty_weight(ac))
+    upper_limit_N <= 0.0 && return nothing
+    best = nothing
+    for altitude_ft in altitudes_ft
+        settings = Settings(
+            model_file = "", title = "", data_file = "",
+            altitude_ft = altitude_ft, mach = mach,
+        )
+        feasible(payload_N) = run_off_design_mission(
+            ac, payload_N, range_nmi, settings; minimum_roc_fpm, initializes_engine,
+        ).feasible
+        feasible(0.0) || continue
+        low_N, high_N = 0.0, upper_limit_N
+        if feasible(high_N)
+            low_N = high_N
+        else
+            while high_N - low_N > payload_tolerance_lb * lbf_to_N
+                midpoint_N = 0.5 * (low_N + high_N)
+                if feasible(midpoint_N)
+                    low_N = midpoint_N
+                else
+                    high_N = midpoint_N
+                end
+            end
+        end
+        result = (payload_lb = low_N / lbf_to_N, altitude_ft = altitude_ft)
+        (best === nothing || result.payload_lb > best.payload_lb) && (best = result)
+    end
+    return best
+end
+
+function highest_feasible_altitude(
+    ac::TASOPT.aircraft,
+    payload_lb::Float64,
+    range_nmi::Float64,
+    mach::Float64,
+    lower_ft::Float64;
+    upper_ft::Float64 = 70_000.0,
+    tolerance_ft::Float64 = 500.0,
+    minimum_roc_fpm::Float64 = 100.0,
+    initializes_engine::Bool = true,
+)
+    feasible(altitude_ft) = run_off_design_mission(
+        ac, payload_lb * lbf_to_N, range_nmi,
+        Settings(model_file = "", title = "", data_file = "",
+            altitude_ft = altitude_ft, mach = mach);
+        minimum_roc_fpm, initializes_engine,
+    ).feasible
+    feasible(lower_ft) || return nothing
+    feasible(upper_ft) && return upper_ft
+    low_ft, high_ft = lower_ft, upper_ft
+    while high_ft - low_ft > tolerance_ft
+        midpoint_ft = 0.5 * (low_ft + high_ft)
+        if feasible(midpoint_ft)
+            low_ft = midpoint_ft
+        else
+            high_ft = midpoint_ft
+        end
+    end
+    return low_ft
 end
 
 function find_first_feasible_range(ac::TASOPT.aircraft, payload_N::Float64, settings::Settings)

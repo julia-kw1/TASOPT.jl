@@ -24,7 +24,8 @@ and iterates until the MTOW converges to within a specified tolerance. Formerly,
 function _size_aircraft!(ac; itermax=35,
     wrlx1=0.5, wrlx2=0.9, wrlx3=0.5, initwgt=false, initializes_engine=true,
     iairf=1, Ldebug=false, printiter=true, saveODperf=false,
-    fixed_geometry=false)
+    fixed_geometry=false, size_floor=true, payload_release=nothing, atmos_profile=nothing,
+    initial_mtow_N=nothing, propeller=nothing, htail_tip_chord_m=nothing)
 
     # Unpack data storage arrays and components
     imission = 1 #Design mission
@@ -44,25 +45,23 @@ function _size_aircraft!(ac; itermax=35,
     # Weight convergence settings
     tolerW = 1.0e-8
     errw = 1.0
+    errfuel = 1.0
     fsum = 0.0
     ifirst = true
 
     # Extract flags
     ifuel = options.ifuel
 
-    # Calculate sea level temperature for takeoff conditions
-    altTO = parm[imaltTO]
-    T_std, _, _, _, _ = atmos(altTO / 1e3)
-    ΔTatmos = parm[imT0TO] - T_std
-    parm[imDeltaTatm] = ΔTatmos
+    # Set takeoff temperature and the ISA temperature offset, if applicable.
+    set_atmosphere!(ac, imission; atmos_profile)
 
     # Set atmospheric conditions for different flight phases
-    set_ambient_conditions!(ac, ipcruise1)
-    set_ambient_conditions!(ac, iprotate, 0.25)
-    set_ambient_conditions!(ac, ipclimbn)
+    set_ambient_conditions!(ac, ipcruise1; atmos_profile)
+    set_ambient_conditions!(ac, iprotate, 0.25; atmos_profile)
+    set_ambient_conditions!(ac, ipclimbn; atmos_profile)
 
     # Calculate fuselage boundary layer development
-    time_fuselage_drag = @elapsed fuselage_drag!(fuse, parm, para, ipcruise1)
+    time_fuselage_drag = @elapsed fuselage_drag!(fuse, parm, para, ipcruise1; atmos_profile)
 
     # Extract and set constant values for all mission points
     broadcast_fuselage_drag!(para, ipcruise1)
@@ -81,8 +80,17 @@ function _size_aircraft!(ac; itermax=35,
         Wpaymax = parg[igWpaymax] = max(Wpay, Wpaymax)
     end
 
+    if payload_release !== nothing
+        0.0 < payload_release.weight_N <= Wpay <= Wpaymax ||
+            throw(ArgumentError("Released weight must fit within the mission and maximum payload"))
+        isfinite(payload_release.duration_s) && payload_release.duration_s > 0.0 ||
+            throw(ArgumentError("Payload release duration must be positive and finite"))
+        Rangetot = parm[imRange] = pare[ieu0, ipcruise1] * payload_release.duration_s
+    end
+
     parg[igRange] = Rangetot
     parg[igWpay] = Wpay
+    CLdesign = para[iaCL, ipcruise1]
 
     # Extract weight fractions and factors
     feadd = parg[igfeadd]
@@ -175,7 +183,7 @@ function _size_aircraft!(ac; itermax=35,
 
         # Wing panel weights and moments
         ip = ipcruise1
-        W = 5.0 * Wpay
+        W = something(initial_mtow_N, 5.0 * Wpay)
         S = W / (0.5 * pare[ierho0, ip] * pare[ieu0, ip]^2 * para[iaCL, ip])
         b = sqrt(S * wing.layout.AR)
         bs = b * wing.layout.ηs
@@ -375,7 +383,7 @@ function _size_aircraft!(ac; itermax=35,
         Lvmax = qne * Sv * vtail.CL_max / vtail.ntails
 
         # Max Δp (fuselage pressure) at end of cruise-climb
-        wcd = para[iafracW, ipcruisen] / para[iafracW, ipcruise1]
+        wcd = payload_release === nothing ? para[iafracW, ipcruisen] / para[iafracW, ipcruise1] : 1.0
         Δp = parg[igpcabin] - pare[iep0, ipcruise1] * wcd
         parg[igdeltap] = Δp
 
@@ -430,7 +438,7 @@ function _size_aircraft!(ac; itermax=35,
             bv, vtail.outboard.λ, vtail.ntails,
             xhtail, xvtail,
             xwing, wing.layout.box_x, cbox,
-            xeng)
+            xeng; size_floor)
 
         # Use cabin volume to get actual buoyancy weight
         ρcab = max(parg[igpcabin], pare[iep0, ipcruise1]) / (RSL * TSL)
@@ -441,7 +449,8 @@ function _size_aircraft!(ac; itermax=35,
             feng = 0.08
             fsum = feng + ffuel + fuse.HPE_sys.W + flgnose + flgmain
 
-            WMTO = (Wpay + fuse.weight + Wwing + Wstrut + Whtail + Wvtail) / (1.0 - fsum)
+            WMTO = something(initial_mtow_N,
+                (Wpay + fuse.weight + Wwing + Wstrut + Whtail + Wvtail) / (1.0 - fsum))
             Weng, Wfuel = WMTO .* [feng, ffuel]
             parg[igWMTO] = WMTO
             parg[igWeng] = Weng
@@ -467,6 +476,7 @@ function _size_aircraft!(ac; itermax=35,
         errw3 = (WMTO - WMTO3) / WMTO
 
         errw = max(abs(errw1), abs(errw2), abs(errw3))
+        payload_release !== nothing && (errw = max(errw, errfuel))
 
         # Print weight/ convergnce started
         if (printiter && iterw == 1)
@@ -497,6 +507,10 @@ function _size_aircraft!(ac; itermax=35,
         u0 = pare[ieu0, ip]
         qinf = 0.5 * ρ0 * u0^2
         BW = We + WbuoyCR # Weight including buoyancy
+        if payload_release !== nothing
+            # Climb uses the full payload. Cruise CL is updated after climb.
+            CL = para[iaCL, ip] = fixed_geometry ? BW / (qinf * wing.layout.S) : CLdesign
+        end
 
         # Size the wing area and chords
         !fixed_geometry && set_wing_geometry!(BW, CL, qinf, wing)
@@ -516,9 +530,16 @@ function _size_aircraft!(ac; itermax=35,
         # Calculate wing center load
         ip = ipcruise1
         γt, γs = wing.outboard.λ * para[iarclt, ip], wing.inboard.λ * para[iarcls, ip]
-        Lhtail = WMTO * htail.CL_CLmax * htail.layout.S / wing.layout.S
+        Wstruct = WMTO
+        BWload = BW
+        if payload_release !== nothing
+            Wzeromax = WMTO - parg[igWfuel] - Wpay + Wpaymax
+            Wstruct = max(WMTO, Wzeromax)
+            BWload = Wstruct + WbuoyCR
+        end
+        Lhtail = Wstruct * htail.CL_CLmax * htail.layout.S / wing.layout.S
 
-        po = wing_loading(wing, para[iarclt, ip], para[iarcls, ip], Nlift, BW, Lhtail)
+        po = wing_loading(wing, para[iarclt, ip], para[iarcls, ip], Nlift, BWload, Lhtail)
 
         # Calculate wing engine weight
         if compare_strings(options.opt_engine_location,"wing")
@@ -550,7 +571,8 @@ function _size_aircraft!(ac; itermax=35,
         if (options.has_wing_fuel)
             Wfmax = 2.0 * ((options.has_centerbox_fuel ? Wfcen : 0.0) + Wfinn + Wfout)
             dxWfmax = 2.0 * (dxWfinn + dxWfout)
-            Wfuelmp = Wpay - Wpaymax + parg[igWfuel]
+            Wfuelmp = payload_release === nothing ?
+                Wpay - Wpaymax + parg[igWfuel] : parg[igWfuel]
             rfmax = Wfuelmp / Wfmax
         end
 
@@ -653,13 +675,20 @@ function _size_aircraft!(ac; itermax=35,
         Sv = vtail.layout.S
         parg[igCLveout] = Me / (qstall * Sv * lvtail)
 
-        # Set HT max loading magnitude
+        # VT chord includes its bottom image; its physical tip sets the HT root.
+        pov, bv2 = tail_loading!(vtail, 2.0 * Sv / vtail.ntails, qne; t_fac=2.0)
+        if htail_tip_chord_m !== nothing && !fixed_geometry
+            hroot = vtail.layout.root_chord*vtail.outboard.λ
+            htail.outboard.λ = htail_tip_chord_m/hroot
+            htail.layout.AR = 4Sh/(hroot+htail_tip_chord_m)^2
+            parg[igdCLhdCL] = (β+2/wing.layout.AR)/(β+2/htail.layout.AR) *
+                sqrt(β^2+tanL^2)/sqrt(β^2+tanLh^2)*(1-dϵdα)
+        end
+
+        # Set HT max loading magnitude from the final planform, before weights.
         poh, bh2 = tail_loading!(htail, Sh, qne)
         !fixed_geometry && (htail.layout.span = bh2)
         htail.layout.ηs = htail.layout.ηo
-
-        # Set VT max loading magnitude, based on single tail + its bottom image
-        pov, bv2 = tail_loading!(vtail, 2.0 * Sv / vtail.ntails, qne; t_fac=2.0)
 
         if !fixed_geometry
             bv = bv2 / 2
@@ -752,7 +781,7 @@ function _size_aircraft!(ac; itermax=35,
         # -----------------------------
         # Landing gear sizing
         # ------------------------------
-        size_landing_gear!(ac)
+        size_landing_gear!(ac; Wdesign=Wstruct, propeller)
 
         # -----------------------------
         # Drag and engine calculations
@@ -775,7 +804,7 @@ function _size_aircraft!(ac; itermax=35,
         Wf = para[iafracW, ip] * WMTO - Wzero
         rfuel = Wf / parg[igWfuel]
         rpay = 1.0
-        ξpay = 0.0
+        ξpay = payload_release === nothing ? 0.0 : 0.5
         opt_trim_var = "CL_htail"
         balance_aircraft!(ac, imission, ip, rfuel, rpay, ξpay, opt_trim_var; 
                         Ldebug = Ldebug)
@@ -806,7 +835,11 @@ function _size_aircraft!(ac; itermax=35,
         #Calculate engine mass properties
         engine.engineweight!(ac)
 
-        _mission_iteration!(ac, imission, Ldebug)
+        _mission_iteration!(ac, imission, Ldebug; payload_release, atmos_profile)
+        if payload_release !== nothing
+            errfuel = abs(parm[imWfuel] - parg[igWfuel]) / WMTO
+            parg[igRange] = parm[imRange]
+        end
 
         # this calculated fuel is the design-mission fuel 
         parg[igWfuel] = parm[imWfuel]
@@ -874,7 +907,8 @@ function _size_aircraft!(ac; itermax=35,
     takeoff!(ac, printTO = printiter)
 
     # calculate CG limits from worst-case payload fractions and packings
-    rfuel0, rfuel1, rpay0, rpay1, xCG0, xCG1 = CG_limits(ac; Ldebug = Ldebug)
+    Wpaycenter = payload_release === nothing ? 0.0 : Wpaymax
+    rfuel0, rfuel1, rpay0, rpay1, xCG0, xCG1 = CG_limits(ac; Ldebug, Wpaycenter)
     parg[igxCGfwd] = xCG0
     parg[igxCGaft] = xCG1
     parg[igrpayfwd] = rpay0
@@ -888,6 +922,10 @@ function _size_aircraft!(ac; itermax=35,
     rpay = 1.0
     ξpay = 0.0
     opt_trim_var = "none"
+    if payload_release !== nothing
+        rpay -= 0.5 * payload_release.weight_N / Wpay
+        ξpay = 0.5
+    end
     balance_aircraft!(ac, imission, ip, rfuel, rpay, ξpay, opt_trim_var; 
                         Ldebug = Ldebug)
 
@@ -962,6 +1000,10 @@ Formerly, `Wupdate!()`.
 function update_weights!(ac, rlx)
     parg, options, fuse, fuse_tank, wing, htail, vtail, engine, landing_gear = unpack_ac_components(ac)
 
+    # A fixed installed engine is an absolute weight, not an MTOW fraction.
+    # Sum the computed component weights without scaling that hardware package.
+    engine.model.weight_model_name == "fixed_installed" && return update_WMTO!(ac, rlx)
+
     WMTO = parg[igWMTO]
 
     fwing = wing.weight / WMTO
@@ -1009,11 +1051,11 @@ end
 
 Sets ambient condition at the given mission point `ip` and mission `im` (default is 1).
 """
-function set_ambient_conditions!(ac, ip, Mach=NaN; im = 1)
-    ΔTatmos = ac.parm[imDeltaTatm]
+function set_ambient_conditions!(ac, ip, Mach=NaN; im = 1, atmos_profile=nothing)
+    ΔTatmos = ac.parm[imDeltaTatm, im]
     altkm = ac.para[iaalt, ip, im]/1000.0
-    T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos)
-    if Mach === NaN
+    T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
+    if isnan(Mach)
         Mach = ac.para[iaMach, ip, im]
     end
     ac.pare[iep0, ip, im] = p0
@@ -1026,6 +1068,24 @@ function set_ambient_conditions!(ac, ip, Mach=NaN; im = 1)
     ac.para[iaReunit, ip, im] = Mach * a0 * ρ0 / μ0
 
 end  # function set_ambient_conditions
+
+"""
+    set_atmosphere!(ac, im; atmos_profile=nothing)
+
+Set the mission temperature offset for ISA, or use the CSV takeoff temperature
+without an additional temperature offset.
+"""
+function set_atmosphere!(ac, im; atmos_profile=nothing)
+    altkm = ac.parm[imaltTO, im] / 1000.0
+    if atmos_profile === nothing
+        T_std = atmos(altkm)[1]
+        ac.parm[imDeltaTatm, im] = ac.parm[imT0TO, im] - T_std
+    else
+        ac.parm[imT0TO, im] = atmos(altkm, atmos_profile)[1]
+        ac.parm[imDeltaTatm, im] = 0.0
+    end
+    return nothing
+end
 
 """
     interp_Wfrac!(para, ip_start, ip_end, ffuel1, ffuel2, iafracW, ffuel)

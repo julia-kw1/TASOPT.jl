@@ -18,7 +18,8 @@ and can be passed in as zero with only a minor error.
 They are updated and returned in the same para[iagamV,ip] array.
 
 """
-function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
+function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false,
+      payload_release=nothing, atmos_profile=nothing, climb_power=nothing)
       #Unpack aircraft
       parg, parm, para, pare, options, fuse, fuse_tank, wing, htail, vtail, engine, landing_gear = unpack_ac(ac, imission) 
 
@@ -37,7 +38,8 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
       # Payload fraction for this mission
       rpay = parm[imWpay] / parg[igWpay]
-      ξpay = 0.0
+      ξpay = payload_release === nothing ? 0.0 : 0.5
+      Wreleased = payload_release === nothing ? 0.0 : payload_release.weight_N
 
       # Zero-fuel weight for this mission
       Wzero = WMTO - parg[igWfuel] - parg[igWpay] + parm[imWpay]
@@ -54,7 +56,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       ΔTatmos = parm[imDeltaTatm]
       ip = ipstatic
       altkm = para[iaalt, ip] / 1000.0
-      T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos)
+      T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
 
       pare[iep0, ip] = p0
       pare[ieT0, ip] = T0
@@ -83,7 +85,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       Mach = para[iaMach, ip]
       altkm = para[iaalt, ip] / 1000.0
 
-      T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos)
+      T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
       pare[iep0, ip] = p0
       pare[ieT0, ip] = T0
       pare[iea0, ip] = a0
@@ -96,7 +98,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       # End-of-descent altitude conditions
       ip = ipdescentn
       altkm = para[iaalt, ip] / 1000.0
-      T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos)
+      T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
 
       pare[iep0, ip] = p0
       pare[ieT0, ip] = T0
@@ -251,7 +253,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
             altkm = para[iaalt, ip] / 1000.0
 
-            T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos)
+            T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
             pare[iep0, ip] = p0
             pare[ieT0, ip] = T0
             pare[iea0, ip] = a0
@@ -263,8 +265,8 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       end
 
       #---- set climb Tt4's from fractions
-      fT1 = parg[igfTt4CL1]
-      fTn = parg[igfTt4CLn]
+      fT1, fTn = climb_power === nothing ?
+            (parg[igfTt4CL1], parg[igfTt4CLn]) : climb_power
       Tt4TO = pare[ieTt4, iptakeoff]
       Tt4CR = pare[ieTt4, ipcruise1]
       @inbounds for ip = ipclimb1:ipclimbn
@@ -417,14 +419,23 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
       # Cruise start
       ip = ipcruise1
+      fracWcruise1 = para[iafracW, ip]
       # Set pitch trim by adjusting CLh
       Wf = para[iafracW, ip] * WMTO - Wzero
+      if payload_release !== nothing
+            # Use half the released payload for cruise drag and thrust.
+            rpay -= 0.5 * Wreleased / parg[igWpay]
+            para[iafracW, ip] -= 0.5 * Wreleased / WMTO
+            q = 0.5 * pare[ierho0, ip] * pare[ieu0, ip]^2
+            para[iaCL, ip] = (para[iafracW, ip] * WMTO + para[iaWbuoy, ip]) / (q * S)
+            para[iagamV, ip] = 0.0
+      end
       rfuel = Wf / parg[igWfuel]
       opt_trim_var = "CL_htail"
       balance_aircraft!(ac, imission, ip, rfuel, rpay, ξpay, opt_trim_var; 
                         Ldebug = Ldebug)
 
-      if calculate_cruise #If start of cruise has to be calculated (e.g., in off-design)
+      if calculate_cruise || payload_release !== nothing
             # println("Calculating cruise point")
             # Calculate only if requested since for design mission start of cruise is the des point and ∴ already calcualted 
             # Calculate drag
@@ -457,7 +468,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       #        ∴γ ≈ ̇mf*p/(ρWV)
       # For conventional aircraft can represent this as function of TSFC: (see TASOPT docs Eq 438)
       # gamVcr1 = DoL*p0*TSFC/(ρ0*gee*V - p0*TSFC)
-      gamVcr1 = DoL * p0 * TSFC / (ρ0 * gee * V - p0 * TSFC)
+      gamVcr1 = payload_release === nothing ? DoL * p0 * TSFC / (ρ0 * gee * V - p0 * TSFC) : 0.0
 
       para[iagamV, ip] = gamVcr1
 
@@ -477,7 +488,14 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       gamVdeb = 0.5 * (gamVde1 + gamVden)
       alte = para[iaalt, ipdescentn]
       dRclimb = para[iaRange, ipclimbn] - para[iaRange, ipclimb1]
-      dRcruise = (alte - altc - gamVdeb * (Rangetot - dRclimb)) / (gamVcr1 - gamVdeb)
+      if payload_release === nothing
+            dRcruise = (alte - altc - gamVdeb * (Rangetot - dRclimb)) / (gamVcr1 - gamVdeb)
+      else
+            Vend = para[iaMach, ipcruisen] * pare[iea0, ipcruise1]
+            dRcruise = payload_release.duration_s / (0.5 * (1.0 / V + 1.0 / Vend))
+            Rangetot = dRclimb + dRcruise + (alte - altc) / gamVdeb
+            parm[imRange] = para[iaRange, ipdescentn] = Rangetot
+      end
 
       altd = altc + gamVcr1 * dRcruise
       # println("Cruise Fe inside mission", pare[ieFe, ipcruise1])
@@ -487,7 +505,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       Mach = para[iaMach, ip]
       altkm = altd / 1000.0
 
-      T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos)
+      T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
       pare[iep0, ip] = p0
       pare[ieT0, ip] = T0
       pare[iea0, ip] = a0
@@ -503,6 +521,14 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
       # Set pitch trim by adjusting CLh
       Wf = para[iafracW, ip] * WMTO - Wzero
+      if payload_release !== nothing
+            # Estimate end-of-cruise fuel from the previous weight iteration.
+            Wf = clamp(Wf + Wreleased, 0.0, max(0.0, fracWcruise1 * WMTO - Wzero))
+            para[iafracW, ip] = (Wzero + Wf - 0.5 * Wreleased) / WMTO
+            q = 0.5 * pare[ierho0, ip] * pare[ieu0, ip]^2
+            para[iaCL, ip] = (para[iafracW, ip] * WMTO + para[iaWbuoy, ip]) / (q * S)
+            para[iagamV, ip] = 0.0
+      end
       rfuel = Wf / parg[igWfuel]
       opt_trim_var = "CL_htail"
       balance_aircraft!(ac, imission, ip, rfuel, rpay, ξpay, opt_trim_var; 
@@ -525,7 +551,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       ρ0 = pare[ierho0, ip]
       DoL = para[iaCD, ip] / para[iaCL, ip]
 
-      gamVcr2 = DoL * p0 * TSFC / (ρ0 * gee * V - p0 * TSFC)
+      gamVcr2 = payload_release === nothing ? DoL * p0 * TSFC / (ρ0 * gee * V - p0 * TSFC) : 0.0
       para[iagamV, ip] = gamVcr2
 
       cosg = cos(gamVcr1)
@@ -547,10 +573,18 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
       dtcruise = dRcruise * Vgiavg
       rWcruise = exp(-dRcruise * FFCavg)
+      if payload_release !== nothing
+            dtcruise = payload_release.duration_s
+            Wburn = 0.5 * (pare[iemfuel, ip1] + pare[iemfuel, ipn]) * gee * dtcruise
+            rWcruise = 1.0 - Wburn / (fracWcruise1 * WMTO)
+            para[iafracW, ip1] = fracWcruise1
+            Wzero -= Wreleased
+            rpay -= 0.5 * Wreleased / parg[igWpay]
+      end
 
       para[iaRange, ipn] = para[iaRange, ip1] + dRcruise
       para[iatime, ipn] = para[iatime, ip1] + dtcruise
-      para[iafracW, ipn] = para[iafracW, ip1] * rWcruise
+      para[iafracW, ipn] = para[iafracW, ip1] * rWcruise - Wreleased / WMTO
 
 
       # set intermediate points over cruise, if any, just by interpolating
@@ -559,7 +593,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
             Mach = para[iaMach, ip]
             para[iaalt, ip] = altc * (1.0 - frac) + altd * frac
             altkm = para[iaalt, ip] / 1000.0
-            T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos)
+            T0, p0, rho0, a0, mu0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
             pare[iep0, ip] = p0
             pare[ieT0, ip] = T0
             pare[iea0, ip] = a0
@@ -574,7 +608,9 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
 
             para[iaRange, ip] = para[iaRange, ipcruise1] + dRcruise * frac
             para[iatime, ip] = para[iatime, ipcruise1] + dtcruise * frac
-            para[iafracW, ip] = para[iafracW, ipcruise1] * rWcruise^frac
+            para[iafracW, ip] = payload_release === nothing ?
+                  para[iafracW, ipcruise1] * rWcruise^frac :
+                  (1.0 - frac) * para[iafracW, ipcruise1] + frac * para[iafracW, ipn]
 
       end
 
@@ -597,6 +633,13 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       para[iafracW, ip] = para[iafracW, ipcruisen]
       para[iaWbuoy, ip] = para[iaWbuoy, ipcruisen]
 
+      if payload_release !== nothing
+            # Start descent at the cruise-end speed after releasing payload.
+            q = 0.5 * pare[ierho0, ip] * pare[ieu0, ipcruisen]^2
+            CLdes = (para[iafracW, ip] * WMTO + para[iaWbuoy, ip]) / (q * S)
+            para[iaCL, ipdescent1:ipdescentn-1] .= CLdes
+      end
+
       Rd = para[iaRange, ipdescent1]
       Re = para[iaRange, ipdescentn]
       altd = para[iaalt, ipdescent1]
@@ -613,7 +656,7 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
             para[iagamV, ip] = gamVde
 
             altkm = alt / 1000.0
-            T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos)
+            T0, p0, ρ0, a0, μ0 = atmos(altkm, ΔTatmos; profile=atmos_profile)
             pare[iep0, ip] = p0
             pare[ieT0, ip] = T0
             pare[iea0, ip] = a0
@@ -758,10 +801,10 @@ function _mission_iteration!(ac, imission, Ldebug; calculate_cruise = false)
       fracWa = para[iafracW, ipclimb1]
       fracWe = para[iafracW, ipdescentn]
       freserve = parg[igfreserve]
-      fburn = fracWa - fracWe + ffvent #include vented fuel, if any
+      fburn = fracWa - fracWe + ffvent - Wreleased / WMTO
       ffuel = fburn * (1.0 + freserve)
       Wfuel = WMTO * ffuel
-      WTO = Wzero + Wfuel
+      WTO = Wzero + Wreleased + Wfuel
 
       parm[imWTO] = WTO
       parm[imWfuel] = Wfuel

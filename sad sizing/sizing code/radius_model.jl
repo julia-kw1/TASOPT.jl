@@ -92,8 +92,10 @@ function update_fuselage_structure!(ac::TASOPT.aircraft)
     fuse, fuse_tank = ac.fuselage, ac.fuse_tank
     wing, htail, vtail = ac.wing, ac.htail, ac.vtail
 
-    TASOPT.set_ambient_conditions!(ac, ipcruise1; im = 1)
-    TASOPT.fuselage_drag!(fuse, @view(parm[:, 1]), @view(para[:, :, 1]), ipcruise1)
+    TASOPT.set_ambient_conditions!(ac, ipcruise1;
+        atmos_profile = WorkflowPaths.atmos_profile(), im = 1)
+    TASOPT.fuselage_drag!(fuse, @view(parm[:, 1]), @view(para[:, :, 1]), ipcruise1;
+        atmos_profile = WorkflowPaths.atmos_profile())
     TASOPT.broadcast_fuselage_drag!(@view(para[:, :, 1]), ipcruise1)
 
     qne = 0.5 * TASOPT.ρSL * parg[igVne]^2
@@ -137,13 +139,21 @@ function update_fuselage_structure!(ac::TASOPT.aircraft)
         delta_p, htail.weight, vtail.weight, parg[igrMh], parg[igrMv],
         Lhmax, Lvmax, vtail.layout.span, vtail.outboard.λ, vtail.ntails,
         htail.layout.x, vtail.layout.x, wing.layout.x, wing.layout.box_x,
-        cbox, parg[igxeng],
+        cbox, parg[igxeng]; size_floor = false,
     )
     return ac
 end
 
 landing_gear_weight(ac::TASOPT.aircraft) =
     ac.landing_gear.nose_gear.weight.W + ac.landing_gear.main_gear.weight.W
+
+function component_bow_N(ac::TASOPT.aircraft)
+    parg = ac.parg
+    return ac.fuselage.weight + ac.wing.weight + ac.htail.weight + ac.vtail.weight +
+        parg[igWeng] + landing_gear_weight(ac) +
+        ac.fuselage.HPE_sys.W * parg[igWMTO] +
+        parg[igWtesys] + parg[igWftank] + parg[igWinsftank]
+end
 
 function available_tailstrike_angle(
     ac::TASOPT.aircraft,
@@ -243,7 +253,7 @@ function sizing_mission_fuel!(
     payload_N::Float64,
     settings::Settings,
 )
-    fuel_seed_N = ac.parg[igWfmax]
+    fuel_seed_N = ac.parg[igWfmax] * ac.parg[igrWfmax]
     ac.parg[igWMTO] = bow_N + payload_N + fuel_seed_N
     ac.parg[igWpay] = payload_N
     ac.parg[igWfuel] = fuel_seed_N
@@ -258,7 +268,7 @@ function sizing_mission_fuel!(
         redirect_stderr(devnull) do
             TASOPT.fly_mission!(
                 ac,
-                2;
+                2; atmos_profile = WorkflowPaths.atmos_profile(),
                 itermax = settings.mtow_closure_mission_iterations,
                 initializes_engine = true,
                 opt_prescribed_cruise_parameter = "altitude",
@@ -271,9 +281,10 @@ function sizing_mission_fuel!(
     fuel_N = ac.parm[imWfuel, 2]
     isfinite(fuel_N) && fuel_N > 0.0 ||
         error("The sizing mission returned an invalid fuel weight.")
-    fuel_N <= ac.parg[igWfmax] || error(
+    usable_fuel_capacity_N = ac.parg[igWfmax] * ac.parg[igrWfmax]
+    fuel_N <= usable_fuel_capacity_N || error(
         "Sizing mission requires $(round(weight_lb(fuel_N), digits = 1)) lb of fuel, " *
-        "above the $(round(weight_lb(ac.parg[igWfmax]), digits = 1))-lb capacity.")
+        "above the $(round(weight_lb(usable_fuel_capacity_N), digits = 1))-lb usable capacity.")
     return fuel_N
 end
 
@@ -286,7 +297,7 @@ function find_reference_sizing_payload(
     install_fixed_cfm56!(ac)
     ac.parg[igfreserve] = settings.fuel_reserve_fraction
     update_radius_dependent_weights!(ac, airframe.mtow_N)
-    bow_N = airframe.nonengine_bow_N + ac.parg[igWeng]
+    bow_N = component_bow_N(ac)
 
     function payload_fits(payload_N)
         trial = deepcopy(ac)
@@ -362,8 +373,6 @@ function size_radius_variant(
     install_fixed_cfm56!(reference)
     reference.parg[igfreserve] = settings.fuel_reserve_fraction
     update_radius_dependent_weights!(reference, airframe.mtow_N)
-    reference_fuse_N = reference.fuselage.weight
-    reference_gear_N = landing_gear_weight(reference)
     baseline_gear = BaselineGearGeometry(
         reference.landing_gear.nose_gear.length,
         reference.landing_gear.main_gear.length,
@@ -384,27 +393,22 @@ function size_radius_variant(
         reference_sizing_payload_N * payload_scale,
     )
     sizing_payload_N > 0.0 || error("Radius $radius_in in has no structural payload capacity.")
-    baseline_bow_N = airframe.nonengine_bow_N + ac.parg[igWeng]
     update_radius_dependent_weights!(
         ac,
         airframe.mtow_N;
         baseline_gear,
     )
-    initial_bow_N = baseline_bow_N +
-        (ac.fuselage.weight - reference_fuse_N) +
-        (landing_gear_weight(ac) - reference_gear_N)
+    initial_bow_N = component_bow_N(ac)
     mtow_N = max(
         airframe.mtow_N,
-        initial_bow_N + sizing_payload_N + ac.parg[igWfmax],
+        initial_bow_N + sizing_payload_N + ac.parg[igWfmax] * ac.parg[igrWfmax],
     )
     sizing_fuel_N = NaN
     bow_N = NaN
     converged = false
     for _ in 1:settings.mtow_closure_max_iterations
         update_radius_dependent_weights!(ac, mtow_N; baseline_gear)
-        delta_empty_N = (ac.fuselage.weight - reference_fuse_N) +
-            (landing_gear_weight(ac) - reference_gear_N)
-        bow_N = baseline_bow_N + delta_empty_N
+        bow_N = component_bow_N(ac)
         sizing_fuel_N = sizing_mission_fuel!(
             ac,
             bow_N,
@@ -423,8 +427,7 @@ function size_radius_variant(
     converged || error("MTOW mission closure did not converge for radius $radius_in in.")
 
     update_radius_dependent_weights!(ac, mtow_N; baseline_gear)
-    bow_N = baseline_bow_N + (ac.fuselage.weight - reference_fuse_N) +
-        (landing_gear_weight(ac) - reference_gear_N)
+    bow_N = component_bow_N(ac)
     sizing_fuel_N = sizing_mission_fuel!(
         ac,
         bow_N,

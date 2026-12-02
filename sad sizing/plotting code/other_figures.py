@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from plot_case_paths import result_root, select_result_root
+
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -9,7 +11,8 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.lines import Line2D
 
 pt = 1.0 / 72.27
 width = 345 * pt
@@ -17,7 +20,8 @@ plt.rcParams["axes.prop_cycle"] = plt.cycler(color=plt.get_cmap("Dark2").colors)
 
 def set_aiaa_style():
     plt.rcParams.update({
-        "text.usetex": False,
+        "text.usetex": True,
+        "text.latex.preamble": r"\usepackage{amsmath}",
         "font.family": "serif",
         "font.size": 10,
         "axes.labelsize": 9,
@@ -38,9 +42,13 @@ def set_aiaa_style():
 set_aiaa_style()
 
 
-ROOT = Path(__file__).resolve().parent
-OUTPUT_DIR = ROOT / "results" / "outputs"
-IMAGE_DIR = ROOT / "results" / "images"
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = result_root() / "outputs"
+IMAGE_DIR = result_root() / "images"
+OTHER_IMAGE_DIR = IMAGE_DIR / "other"
+# Full-throttle TASOPT values from the supplied UPDATED comparison workbook.
+ENGINE_DECK_FILE = ROOT / "data" / "cfm56_tasopt_updated_full_throttle.csv"
+SEMI_EMPIRICAL_THRUST_FILE = ROOT / "data" / "Strato_Thrust_Lapse.csv"
 
 
 # Presentation color palette
@@ -132,7 +140,7 @@ def plot_altitude_visual():
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
 
-    output_path = IMAGE_DIR / "altitude_visual_ladder.png"
+    output_path = OTHER_IMAGE_DIR / "altitude_visual_ladder.png"
     fig.savefig(output_path, dpi=350, bbox_inches="tight")
     plt.close(fig)
 
@@ -197,15 +205,141 @@ def plot_mission_profile():
     ax.spines["right"].set_visible(False)
     ax.spines["bottom"].set_visible(False)
     
-    output_path = IMAGE_DIR / "mission_profile.png"
+    output_path = OTHER_IMAGE_DIR / "mission_profile.png"
     fig.savefig(output_path, dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
+def plot_equations():
+    mission = " ".join([
+        r"$R_{\mathrm{mission}}=750\ \mathrm{nmi},\quad",
+        r"W_{\mathrm{pay,max}}=15{,}000\ \mathrm{lb}$",
+    ])
+    formula = " ".join([
+        r"$\begin{aligned}",
+        r"\max_{\mathbf{x}}\quad & h_{\mathrm{cruise}} \\[4pt]",
+        r"\mathrm{s.t.}\quad",
+        r"& \mathrm{ROC}_{\mathrm{top\ climb}} \ge 500\ \mathrm{ft/min} \\",
+        r"& W_{\mathrm{fuel,mission}} \le W_{\mathrm{fuel,usable}} \\",
+        r"& \mathrm{SM}_{\mathrm{aft}} \ge 0.05 \\",
+        r"& C_{L,v,\mathrm{OEI}} \le C_{L,v,\max}",
+        # r"& \mathbf{x}_{\min} \le \mathbf{x} \le \mathbf{x}_{\max}",
+        r"\end{aligned}$\\",
+    ])
+    variables = " ".join([
+        r"$\mathbf{x}=\left[\begin{aligned}",
+        r"&\ M_{\mathrm{cruise}},\ W_{\mathrm{pay,mission}},\ f_{T4,1},\ f_{T4,n}\\",
+        r"&\ AR,\ S_{\mathrm{ref}},\ \Lambda,\ x_{\mathrm{wbox}},\lambda_i,\ \lambda_o,\ (t/c)_r,\ (t/c)_b,\ r_{c_l,b},\ r_{c_l,t},\\",
+        r"&\ S_h,\ S_v,\ AR_h,\ AR_v,\ x_h,\ x_v\\",
+        r"\end{aligned}\right]^T$",
+    ])
+
+    fig = plt.figure(figsize=(12, 6.5), facecolor="white")
+    fig.text(0.05, 0.95, mission, va="top", fontsize=21)
+    fig.text(0.05, 0.82, formula, va="top", fontsize=23)
+    fig.text(0.05, 0.33, variables, va="top", fontsize=18)
+    plt.axis("off")
+    output_path = OTHER_IMAGE_DIR / "optimization_equations.png"
+    plt.savefig(output_path, dpi=350, bbox_inches="tight",
+                facecolor="white", pad_inches=0.25)
+    plt.close(fig)
+
+
+def plot_thrust_lapse():
+    """Compare full-throttle, per-engine thrust at shared altitudes."""
+    # Keep the AIAA font sizes and serif styling without requiring a TeX install.
+    with plt.rc_context({"text.usetex": False}):
+        _plot_thrust_lapse()
+
+
+def _plot_thrust_lapse():
+    # Preserve the original comparison's altitude spacing and Mach limits.
+    comparison_altitudes = np.arange(0, 35_001, 5_000)
+    mach_max = 0.8
+    semi = pd.read_csv(SEMI_EMPIRICAL_THRUST_FILE)
+    semi = semi.loc[
+        np.isfinite(semi[["altitude_ft", "mach", "thrust_per_engine_lbf"]]).all(axis=1)
+        & (semi["thrust_per_engine_lbf"] > 0)
+    ]
+
+    deck = pd.read_csv(ENGINE_DECK_FILE)
+    deck = deck.loc[
+        np.isclose(deck["throttle_command"], 1.0)
+        & deck["converged"].eq(True)
+        & deck["status"].eq("ok")
+    ]
+    if deck.empty:
+        raise ValueError("The engine deck has no converged full-throttle points")
+    altitudes = np.intersect1d(comparison_altitudes, semi["altitude_ft"].unique())
+    altitudes = np.intersect1d(altitudes, deck["altitude_ft"].unique())
+    if len(altitudes) == 0:
+        raise ValueError("The semi-empirical data and engine deck have no shared altitudes")
+
+    cmap = plt.get_cmap("viridis")
+    norm = Normalize(vmin=float(altitudes.min()), vmax=float(altitudes.max()))
+    fig, ax = plt.subplots(figsize=(width, 0.6 * width))
+    for altitude in altitudes:
+        color = cmap(norm(altitude))
+        semi_at_altitude = semi.loc[np.isclose(semi["altitude_ft"], altitude)]
+        semi_at_altitude = semi_at_altitude.sort_values("mach")
+        ax.plot(
+            semi_at_altitude["mach"], semi_at_altitude["thrust_per_engine_lbf"],
+            color=color, lw=0.8,
+        )
+
+        deck_at_altitude = deck.loc[np.isclose(deck["altitude_ft"], altitude)]
+        deck_at_altitude = deck_at_altitude.loc[
+            deck_at_altitude["mach"] <= mach_max
+        ]
+        deck_at_altitude = deck_at_altitude.sort_values("mach")
+        ax.plot(
+            deck_at_altitude["mach"],
+            deck_at_altitude["net_thrust_lbf_per_engine"],
+            color=color, lw=1.4, ls="--",
+        )
+    ax.set_ylim(5000, 30000)
+    ax.set_xlim(0, mach_max)
+    ax.set_xticks(np.arange(0, 0.9, 0.1))
+    ax.set_yticks(np.arange(5000, 30001, 5000))
+    ax.yaxis.set_major_formatter("{x:,.0f}")
+    ax.set_xlabel("Mach number [-]")
+    ax.set_ylabel(r"Net thrust [lbf/engine]")
+    ax.legend(
+        handles=[
+            Line2D([], [], color="0.25", lw=0.8, label="Semi-empirical"),
+            Line2D([], [], color="0.25", lw=1.4, ls="--", label="TASOPT"),
+        ],
+        loc="upper right",
+        frameon=False,
+    )
+    colorbar = fig.colorbar(
+        plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, pad=0.025
+    )
+    colorbar.set_label("Altitude [ft]")
+    colorbar.set_ticks(altitudes)
+    colorbar.ax.set_yticklabels([f"{altitude / 1000:g}k" for altitude in altitudes])
+
+    output_path = OTHER_IMAGE_DIR / "cfm56_thrust_lapse_comparison.png"
+    fig.savefig(output_path)
+    plt.close(fig)
+    print(f"Saved: {output_path.resolve()}")
+
+
 def main():
-    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
-    plot_altitude_visual()
-    plot_mission_profile()
+    global OUTPUT_DIR, IMAGE_DIR, OTHER_IMAGE_DIR
+    root = select_result_root()
+    OUTPUT_DIR = root / "outputs"
+    IMAGE_DIR = root / "images"
+    OTHER_IMAGE_DIR = IMAGE_DIR / "other"
+    OTHER_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    # plot_altitude_visual()
+    # plot_mission_profile()
+    plot_thrust_lapse()
+    try:
+        plot_equations()
+    except OSError:
+        plt.close("all")
+        print("Could not render optimization equations; check the TeX installation.")
 
 if __name__ == "__main__":
     main()

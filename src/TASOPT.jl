@@ -117,19 +117,38 @@ RSL = pSL / (ρSL * TSL)
 # ----------------------
 """
     size_aircraft!(ac::aircraft; iter=35, initwgt=false, Ldebug=false,
-        printiter=true, saveOD=false, fixed_geometry=false)
+        printiter=true, saveOD=false, fixed_geometry=false, payload_release=nothing)
 
 Sizes the given `aircraft` instance. A light wrapper around the `_size_aircraft!`
 function, which does the actual work.
+
+Pass `payload_release=(weight_N=..., duration_s=...)` to size a level-cruise
+payload release mission with a separate maximum zero-fuel payload load.
+
+Optional `propeller=(radius_m=..., hub_z_m=...)` supplies propeller geometry to
+historical landing-gear sizing. Omit it to retain the existing gear calculation.
+
+Optional `htail_tip_chord_m` sets the horizontal-tail tip chord during sizing;
+its root matches the vertical-tail tip. Tail area is preserved, deriving taper and AR.
+
+Pass `atmos_path` to load an atmosphere CSV for this call, or `atmos_profile` to
+reuse a profile loaded with `atmosphere.load_atmosphere`. CSV temperatures take
+precedence over the configured takeoff temperature.
 """
 function size_aircraft!(ac::aircraft; iter=35, initwgt=false, Ldebug=false,
-        printiter=true, saveOD=false, fixed_geometry=false)
+        printiter=true, saveOD=false, fixed_geometry=false, size_floor=true,
+        payload_release=nothing, atmos_path=nothing, atmos_profile=nothing,
+        initial_mtow_N=nothing, propeller=nothing, htail_tip_chord_m=nothing)
+
+    atmos_path === nothing || (atmos_profile = load_atmosphere(atmos_path))
 
     Ldebug && println("Max weight iterations = $iter")
 
     _size_aircraft!(ac, itermax=iter, initwgt=initwgt,
         Ldebug=Ldebug, printiter=printiter,
-        saveODperf=saveOD, fixed_geometry=fixed_geometry)
+        saveODperf=saveOD, fixed_geometry=fixed_geometry, size_floor=size_floor,
+        payload_release=payload_release, atmos_profile=atmos_profile,
+        initial_mtow_N=initial_mtow_N, propeller=propeller, htail_tip_chord_m=htail_tip_chord_m)
 
     ac.is_sized .= true
     ;

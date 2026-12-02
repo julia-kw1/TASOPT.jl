@@ -74,5 +74,5 @@ function unpack_ac_components(ac)
     vtail = ac.vtail
     landing_gear = ac.landing_gear
 
-    return parg, options, fuse, fuse_tank, wing, htail, vtail, engine, landing_gear
+    return parg, options, fuse, fuse_tank, wing, htail, vtail, ac.engine, landing_gear
 end

@@ -18,7 +18,9 @@ Base.@kwdef struct StudySettings
     enable_payload_recovery::Bool = true
     payload_reduction_step_lb::Float64 = 50.0
     pub_ranges_nmi::Vector{Float64} = [0.0, 950.0, 1_980.0, 2_270.0]
-    pub_zfw_lb::Vector{Float64} = [69_887.0, 69_887.0, 61_955.0, 47_399.0]
+    pub_oew_plus_payload_lb::Vector{Float64} = [69_887.0, 69_887.0, 61_955.0, 47_399.0]
+    pub_bow_lb::Float64 = 48_758.0
+    pub_oew_lb::Float64 = 47_399.0
 end
 
 Base.@kwdef struct Settings
@@ -34,7 +36,9 @@ Base.@kwdef struct Settings
     enable_payload_recovery::Bool = true
     payload_reduction_step_lb::Float64 = 50.0
     pub_ranges_nmi::Vector{Float64} = [0.0, 950.0, 1_980.0, 2_270.0]
-    pub_zfw_lb::Vector{Float64} = [69_887.0, 69_887.0, 61_955.0, 47_399.0]
+    pub_oew_plus_payload_lb::Vector{Float64} = [69_887.0, 69_887.0, 61_955.0, 47_399.0]
+    pub_bow_lb::Float64 = 48_758.0
+    pub_oew_lb::Float64 = 47_399.0
 end
 
 Base.@kwdef struct MissionResult
@@ -103,7 +107,7 @@ function build_settings(
             title = String(config.title),
             altitude_ft,
             mach,
-            data_file = WorkflowPaths.output_path(config.data_output),
+            data_file = WorkflowPaths.output_path("payload_range", config.data_output; isa=true),
             range_tolerance_nmi = study.range_tolerance_nmi,
             range_search_limit_nmi = study.range_search_limit_nmi,
             weight_tolerance_N = study.weight_tolerance_N,
@@ -111,7 +115,9 @@ function build_settings(
             enable_payload_recovery = study.enable_payload_recovery,
             payload_reduction_step_lb = study.payload_reduction_step_lb,
             pub_ranges_nmi = copy(study.pub_ranges_nmi),
-            pub_zfw_lb = copy(study.pub_zfw_lb),
+            pub_oew_plus_payload_lb = copy(study.pub_oew_plus_payload_lb),
+            pub_bow_lb = study.pub_bow_lb,
+            pub_oew_lb = study.pub_oew_lb,
         )
         for altitude_ft in study.altitude_ft, mach in study.mach
     ]
@@ -119,12 +125,11 @@ end
 
 include(joinpath(@__DIR__, "payload_range_solver.jl"))
 
-function save_payload_range_data_csv(payload_range_results, fallback_settings::Settings)
+function save_payload_range_data_csv(payload_range_results, fallback_settings::Settings, bow_lb::Float64)
     rows = NamedTuple[]
     for result in payload_range_results
         points = result.points
         settings = result.settings
-        oew_lb = lbf(points[1].WTO_N - points[1].payload_N)
         for point in points
             push!(rows, (
                 series_type = "model",
@@ -133,13 +138,15 @@ function save_payload_range_data_csv(payload_range_results, fallback_settings::S
                 mach = settings.mach,
                 point_label = point.label,
                 range_nmi = point.range_nmi,
-                oew_plus_payload_lb = oew_lb + lbf(point.payload_N),
+                bow_plus_payload_lb = bow_lb + lbf(point.payload_N),
             ))
         end
     end
 
     settings = isempty(payload_range_results) ? fallback_settings : first(payload_range_results).settings
-    for (range_nmi, oew_plus_payload_lb) in zip(settings.pub_ranges_nmi, settings.pub_zfw_lb)
+    # The published ordinates use OEW + payload; shift them to BOW + payload.
+    published_bow_offset_lb = settings.pub_bow_lb - settings.pub_oew_lb
+    for (range_nmi, oew_plus_payload_lb) in zip(settings.pub_ranges_nmi, settings.pub_oew_plus_payload_lb)
         push!(rows, (
             series_type = "published_reference",
             title = settings.title,
@@ -147,7 +154,7 @@ function save_payload_range_data_csv(payload_range_results, fallback_settings::S
             mach = NaN,
             point_label = "",
             range_nmi,
-            oew_plus_payload_lb,
+            bow_plus_payload_lb = oew_plus_payload_lb + published_bow_offset_lb,
         ))
     end
     mkpath(dirname(settings.data_file))
@@ -201,6 +208,7 @@ function run(
     if !ac.is_sized[1]
         TASOPT.size_aircraft!(ac; iter = 50, printiter = false)
     end
+    bow_lb = lbf(ac.parg[igWMTO] - ac.parg[igWfuel] - ac.parg[igWpay])
 
     payload_range_results = NamedTuple[]
     for settings in settings_list
@@ -215,7 +223,7 @@ function run(
     end
 
     isempty(payload_range_results) && @warn "No feasible payload-range cases were found; saving the published reference only" configuration
-    data_file = save_payload_range_data_csv(payload_range_results, first(settings_list))
+    data_file = save_payload_range_data_csv(payload_range_results, first(settings_list), bow_lb)
     println("Saved payload-range data to: $data_file")
     return payload_range_results
 end

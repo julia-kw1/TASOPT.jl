@@ -1,0 +1,2031 @@
+\n\n### PDF PAGE 1\n 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+NATIONAL TRANSPORTATION SAFETY BOARD 
+Office of Aviation Safety 
+Washington, D.C. 20594 
+ 
+May 11, 2021 
+ 
+ Attachment 2 – Embraer 175 Airport Planning Manual  
+OPERATIONAL FACTORS 
+ 
+DCA20IA014 
+\n\n### PDF PAGE 2\nAIRPORT PLANNING
+MANUAL
+APM-2259
+28 JUNE 2005
+REVISION 16 - 22 MAY 2020
+EMBRAER S.A
+12227-901 SAO JOSE DOS CAMPOS - S.P.
+BRAZIL
+PHONE: + 55 12 3927-7517
+http://www.embraer.com
+e-mail: distrib@embraer.com.br
+Copyright © 2020 by EMBRAER S.A. All rights reserved.
+In connection with the use of this document, Embraer does not provide any express or implied warranties and
+expressly disclaims any warranty of merchantability or fitness for a particular purpose.
+This document contains trade secrets, confidential, proprietary information of Embraer and technical data
+subject to U.S. Export Administration Regulation ( ″EAR″) and other countries export control laws and
+regulations. Diversion contrary to the EAR and other laws regulations is strictly forbidden. The above
+restrictions may apply to data on all pages of this document.\n\n### PDF PAGE 3\n\n\n### PDF PAGE 4\nTO: HOLDERS OF PUBLICATION No. APM-2259 - ″AIRPORT PLANNING MANUAL″.
+FRONT MATTER - REVISION No. 16 DATED MAY 22/2020
+Pages which have been added, revised, or deleted by the current revision are indicated by an asterisk,
+on the List of Effective Pages.
+This issue incorporates all preceding Temporary Revisions (if any).
+EMBRAER S.A.
+AV. BRIGADEIRO FARIA LIMA, 2.170 - PHONE: + 55 12 3927-7517
+CEP 12.227-901 - SÃO JOSÉ DOS CAMPOS - SÃO PAULO - BRASIL
+e-mail: distrib@embraer.com.br - http://www.embraer.com
+HIGHLIGHTS
+P a g e1o f2
+May 22/20\n\n### PDF PAGE 5\n\n\n### PDF PAGE 6\nREV
+No.
+ISSUE
+DATE
+DATE
+INSERTED BY REV
+No.
+ISSUE
+DATE
+DATE
+INSERTED BY
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+RECORD OF REVISIONS
+The user must update the Record of Revisions when a revision is put into the manual.
+RETAIN THIS RECORD IN THE FRONT OF MANUAL OR CHAPTER.
+ON RECEIPT OF REVISIONS, INSERT REVISED PAGES IN THE MANUAL, AND ENTER REVISION NUMBER, DATE
+INSERTED AND INITIALS.\n\n### PDF PAGE 7\n\n\n### PDF PAGE 8\nTemporary
+Rev. No.
+Page
+Number
+Issued
+Date By Date
+Removed By
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+RECORD OF TEMPORARY REVISIONS\n\n### PDF PAGE 9\n\n\n### PDF PAGE 10\nTEMPORARY REVISION STATUS REPORT
+This list is intended to show the operator which temporary revisions are applicable to his fleet.
+The list consists of the temporary revision number, the related issue date, the incorporation date, and
+the affected subject.
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL TR STATUS REPORT
+Page 1 / 2
+Oct 22/07
+S* INDICATES TR HAS BEEN SUPERSEDED BY THE TR REFERRED TO.\n\n### PDF PAGE 11\n\n\n### PDF PAGE 12\nLIST OF SERVICE BULLETINS
+This list is intended to let the operator know which Service Bulletins are incorporated to the APM.
+The list consists of the Service Bulletin numbers and the respective revisions (if applicable), the affected
+section (s) (APM Section Number), information on whether the Service Bulletin affects the manual, the
+aircraft (Effectivity) affected by the Service Bulletins and the incorporation date.
+A revision bar is placed on the left margin of the list whenever data are inserted or revised.
+NOTE:
+The effectivity is indicated by means of two numerical groups separated by a dash. The first
+group presented in the effectivity column corresponds to the last digits of the lowest aircraft
+designation number to indicate the beginning of the effectivity, and the second group corre-
+sponds to the last digits of the highest aircraft designation number to indicate the end of the
+effectivity.
+SERVICE BULLETIN
+NUMBER
+APM SECTION
+NUMBER
+INCORPORATION
+DATE EFFECTIVITY
+SB 170-00-0016/01 07-2 Oct 09/2015
+170:00171-00171,
+00176-00176, 00181-
+00181, 00186-00188,
+00192-00192, 00195-
+00195, 00197-00198,
+00201-00201, 00203-
+00203, 00205-00205,
+00207-00207, 00209-
+00210, 00213-00214,
+00218-00219, 00221-
+00222, 00225-00226,
+00229-00229, 00233-
+00233, 00235-00240,
+00242-00270, 00273-
+00273
+AIRPORT
+PLANNING MANUAL
+LIST OF SERVICE BULLETINS
+Page 1
+May 22/20
+w-apm2259\n\n### PDF PAGE 13\nSERVICE BULLETIN
+NUMBER
+APM SECTION
+NUMBER
+INCORPORATION
+DATE EFFECTIVITY
+SB 170-00-0016/02 07-2 May 22/2020
+170:00171-00171,
+00176-00176, 00181-
+00181, 00186-00188,
+00192-00192, 00195-
+00195, 00197-00198,
+00201-00201, 00203-
+00203, 00205-00205,
+00207-00207, 00209-
+00210, 00213-00214,
+00218-00219, 00221-
+00222, 00225-00226,
+00229-00229, 00233-
+00233, 00235-00240,
+00242-00270, 00273-
+00273, 00640-00640,
+00651-00652, 00657-
+00658, 00669-00669,
+00679-00680, 00683-
+00684, 00713-00713,
+00718-00719, 00726-
+00726, 00731-00731,
+00749-00749
+SB 170-57-0058/00 02-2 Oct 07/2014 170:00376-00390,
+00392-00393
+SB 170-57-0058/00 04-2 Oct 07/2014 170:00376-00390,
+00392-00393
+SB 170-57-0058/02 02-2 May 25/2018 170:00376-00390,
+00392-00393
+SB 170-57-0058/02 04-2 May 25/2018 170:00376-00390,
+00392-00393
+AIRPORT
+PLANNING MANUAL
+LIST OF SERVICE BULLETINS
+Page 2
+May 22/20
+w-apm2259\n\n### PDF PAGE 14\nTitle
+BLOCK
+PAGE REVISION
+TRList
+1 .................................... Oct 22/07
+2 Blank ............................ Oct 22/07
+SBList
+* 1 (rev) ............................. May 22/20
+* 2 (rev) ............................. May 22/20
+List of Effective Pages
+* 1 (rev) ............................. May 22/20
+* 2 (rev) ............................. May 22/20
+Table of Contents
+* 1 (rev) ............................. May 22/20
+2 .................................... May 1 1/07
+List of Tables
+* 1 (rev) ............................. May 22/20
+2 Blank ............................ Jun 28/05
+List of Figures
+* 1 (rev) ............................. May 22/20
+* 2 (rev) ............................. May 22/20
+* 3 (rev) ............................. May 22/20
+4 Blank ............................ Jun 29/06
+Section 1
+1-1 ................................. Jun 29/06
+1-2 ................................. Aug 09/19
+1-3 ................................. May 25/18
+1-4 Blank .......................... Jun 28/05
+Section 2
+2-1 ................................. May 25/18
+2-2 ................................. May 25/18
+2-3 ................................. May 25/18
+2-4 ................................. May 25/18
+2-5 ................................. May 25/18
+* 2-6 (rev) ........................... May 22/20
+* 2-7 (rev) ........................... May 22/20
+* 2-8 (rev) ........................... May 22/20
+* 2-9 (rev) ........................... May 22/20
+* 2-10 (rev) ......................... May 22/20
+* 2-11 (rev) ......................... May 22/20
+* 2-12 (rev) ......................... May 22/20
+* 2-13 (rev) ......................... May 22/20
+* 2-14 (rev) ......................... May 22/20
+* 2-15 (rev) ......................... May 22/20
+* 2-16 (rev) ......................... May 22/20
+* 2-17 (add) ......................... May 22/20
+* 2-18 (add) ......................... May 22/20
+* 2-19 (add) ......................... May 22/20
+* 2-20 Blank (add) ................. May 22/20
+Section 3
+3-1 ................................. Jun 29/06
+3-2 ................................. Jun 29/06
+3-3 ................................. Oct 31/12
+3-4 ................................. Oct 31/12
+3-5 ................................. Oct 31/12
+3-6 ................................. Oct 31/12
+3-7 ................................. Oct 31/12
+3-8 ................................. Oct 07/14
+3-9 ................................. Oct 07/14
+3-10 ................................ Oct 07/14
+3-1 1 ................................ Oct 07/14
+3-12 ................................ Oct 07/14
+3-13 ................................ Oct 07/14
+3-14 ................................ Oct 07/14
+3-15 ................................ Oct 07/14
+3-16 ................................ Oct 31/12
+3-17 ................................ Oct 31/12
+3-18 ................................ Oct 31/12
+3-19 ................................ Oct 31/12
+3-20 ................................ Oct 31/12
+Section 4
+4-1 ................................. Oct 07/08
+4-2 ................................. May 25/18
+4-3 ................................. May 25/18
+4-4 ................................. May 25/18
+4-5 ................................. May 25/18
+4-6 ................................. Oct 07/13
+4-7 ................................. Aug 09/19
+4-8 ................................. May 25/18
+4-9 ................................. May 25/18
+4-10 ................................ May 25/18
+4-1 1 ................................ May 25/18
+4-12 ................................ May 25/18
+4-13 ................................ May 25/18
+4-14 ................................ May 25/18
+4-15 ................................ May 25/18
+4-16 Blank ........................ May 25/18
+Section 5
+5-1 ................................. Jun 28/05
+5-2 ................................. Jun 28/05
+5-3 ................................. Jun 28/05
+5-4 ................................. Jun 28/05
+5-5 ................................. May 1 1/07
+5-6 ................................. Jun 28/05
+5-7 ................................. May 1 1/07
+5-8 ................................. May 1 1/07
+AIRPORT
+PLANNING MANUAL
+Pages revised or added by the current revision are indicated by an asterisk (*). Pages deleted by the current
+revision are indicated by * (del). Pages deleted by the previous revision are indicated by (del).
+EFFECTIVITY: ALL LIST OF EFFECTIVE PAGES
+REV. 16 Page 1
+May 22/20
+w-apm2259\n\n### PDF PAGE 15\n5-9 ................................. May 25/18
+5-10 ................................ Oct 06/11
+5-1 1 ................................ Oct 06/11
+5-12 ................................ Oct 06/11
+* 5-13 (rev) ......................... May 22/20
+5-14 Blank ........................ Oct 06/11
+Section 6
+6-1 ................................. Jun 28/05
+6-2 ................................. Jun 28/05
+6-3 ................................. Jun 28/05
+6-4 ................................. Jun 28/05
+6-5 ................................. Jun 28/05
+6-6 ................................. May 1 1/07
+6-7 ................................. May 1 1/07
+6-8 ................................. May 1 1/07
+6-9 ................................. May 1 1/07
+6-10 ................................ Oct 07/10
+6-1 1 ................................ Oct 07/10
+6-12 Blank ........................ Oct 07/10
+Section 7
+7-1 ................................. Jun 29/06
+7-2 ................................. Jun 29/06
+7-3 ................................. Jun 29/06
+7-4 ................................. Jun 29/06
+7-5 ................................. Jun 29/06
+7-6 ................................. Jun 29/06
+7-7 ................................. Jun 29/06
+7-8 ................................. Jun 29/06
+7-9 ................................. Jun 29/06
+7-10 ................................ Jun 29/06
+7-1 1 ................................ Jun 29/06
+7-12 ................................ Jun 29/06
+7-13 ................................ Jun 29/06
+7-14 ................................ Jun 29/06
+7-15 ................................ Sep 27/19
+7-16 ................................ Oct 31/12
+7-17 ................................ Oct 31/12
+* 7-18 (rev) ......................... May 22/20
+7-19 ................................ May 25/18
+7-20 ................................ May 25/18
+7-21 ................................ May 25/18
+* 7-22 (rev) ......................... May 22/20
+7-23 ................................ May 25/18
+7-24 Blank ........................ May 25/18
+Section 8
+8-1 ................................. Jun 28/05
+8-2 Blank .......................... Jun 28/05
+Section 9
+9-1 ................................. Jun 28/05
+9-2 ................................. Jun 28/05
+9-3 ................................. Jun 28/05
+9-4 ................................. Jun 28/05
+9-5 ................................. Jun 28/05
+9-6 ................................. Jun 28/05
+AIRPORT
+PLANNING MANUAL
+Pages revised or added by the current revision are indicated by an asterisk (*). Pages deleted by the current
+revision are indicated by * (del). Pages deleted by the previous revision are indicated by (del).
+EFFECTIVITY: ALL LIST OF EFFECTIVE PAGES
+REV. 16 Page 2
+May 22/20
+w-apm2259\n\n### PDF PAGE 16\nTABLE OF CONTENTS
+SECTION 1 - SCOPE
+1. Scope ........................................................................................................................ ...... 1-1
+1.1. Purpose .................................................................................................................... ....... 1-1
+1.2. Introduction ............................................................................................................... ...... 1-1
+1.3. Abbreviations .............................................................................................................. .... 1-2
+SECTION 2 - AIRCRAFT DESCRIPTION
+2. Aircraft Description .......................................................................................................... 2-1
+2.1. Aircraft Characteristics .................................................................................................... 2-1
+2.2. General Aircraft Dimensions ............................................................................................ 2-3
+2.3. Ground Clearances ......................................................................................................... 2-9
+2.4. Interior Arrangement ........................................................................................................ 2-13
+2.5. Passenger Cabin Cross Section ..................................................................................... 2-16
+2.6. Lower Compartment Containers ...................................................................................... 2-18
+2.7. Door Clearances ............................................................................................................. 2-19
+SECTION 3 - AIRCRAFT PERFORMANCE
+3. Aircraft Performance ....................................................................................................... 3-1
+3.1. General Information ......................................................................................................... 3-1
+3.2. Payload X Range ............................................................................................................ 3-2
+3.3. Takeoff Field Lengths ...................................................................................................... 3-7
+3.4. Landing Field Lengths ..................................................................................................... 3-16
+SECTION 4 - GROUND MANEUVERING
+4. Ground Maneuvering ....................................................................................................... 4-1
+4.1. General Information ......................................................................................................... 4-1
+4.2. Turning Radii ............................................................................................................... .... 4-1
+4.3. Minimum Turning Radii ................................................................................................... 4-4
+4.4. Visibility From Cockpit ..................................................................................................... 4-6
+4.5. Runway and Taxiway Dimensions ................................................................................... 4-7
+4.6. Runway Holding Bay ....................................................................................................... 4-14
+SECTION5-T ERMINAL SERVICING
+5. Terminal Servicing ........................................................................................................... 5-1
+5.1. Aircraft Servicing Arrangement ........................................................................................ 5-2
+5.2. Terminal Operations - Turnaround Station ....................................................................... 5-4
+5.3. Terminal Operations - En Route Station .......................................................................... 5-6
+5.4. Ground Servicing Connections ........................................................................................ 5-7
+5.5. Engine Starting Pneumatic Requirements ....................................................................... 5-9
+5.6. Ground Pneumatic Power Requirements ........................................................................ 5-10
+5.7. Preconditioned Airflow Requirements .............................................................................. 5-11
+5.8. Ground Towing Requirements ......................................................................................... 5-13
+AIRPORT
+PLANNING MANUAL
+EFFECTIVITY: ALL TABLE OF CONTENTS
+Page 1
+May 22/20
+w-apm2259\n\n### PDF PAGE 17\nSECTION 6 - OPERATING CONDITIONS
+6. Operating Conditions ....................................................................................................... 6-1
+6.1. Engine Exhaust Velocities and Temperatures .................................................................. 6-2
+6.2. Airport and Community Noise ......................................................................................... 6-8
+6.3. Hazard Areas ................................................................................................................ .. 6-9
+SECTION 7 - PAVEMENT DATA
+7. Pavement Data ............................................................................................................... 7-1
+7.1. General Information ......................................................................................................... 7-1
+7.2. Footprint .................................................................................................................. ........ 7-2
+7.3. Maximum Pavement Loads ............................................................................................. 7-3
+7.4. Landing Gear Loading on Pavement ............................................................................... 7-4
+7.5. Flexible Pavement Requirements, U.S. Corps of Engineers Design Method .................. 7-5
+7.6. Flexible Pavement Requirements, LCN Method .............................................................. 7-7
+7.7. Rigid Pavement Requirements, Portland Cement Association Design Method ............... 7-9
+7.8. Rigid Pavement Requirements, LCN Method .................................................................. 7-11
+7.9. ACN - PCN System - Flexible and Rigid Pavements ...................................................... 7-15
+SECTION 8 - POSSIBLE EMBRAER 175 DERIVATIVE AIRCRAFT
+8. Possible EMBRAER 175 Derivative Aircraft .................................................................... 8-1
+8.1. Not Applicable .............................................................................................................. ... 8-1
+SECTION 9 - SCALED DRAWINGS
+9. Scaled Drawings ............................................................................................................. 9-1
+9.1. General .................................................................................................................... ....... 9-1
+AIRPORT
+PLANNING MANUAL
+EFFECTIVITY: ALL TABLE OF CONTENTS
+Page 2
+May 11/07
+w-apm2259\n\n### PDF PAGE 18\nLIST OF TABLES
+TABLE TITLE SECTION PAGE
+1.1 APM Arrangement .................................................................................. 01 1
+2.1 Aircraft General Characteristics ............................................................. 02 2
+2.2 Ground Clearance - STD Aircraft Model ................................................ 02 10
+2.3 Ground Clearance - LR Aircraft Model................................................... 02 11
+2.4 Ground Clearance - AR Aircraft Model .................................................. 02 12
+2.5 Capacity of the Cargo Compartment ..................................................... 02 15
+3.1 ISA .......................................................................................................... 03 1
+4.1 Reference Codes.................................................................................... 04 7
+7.1 Pavement Evaluation.............................................................................. 07 15
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL LIST OF TABLES
+Page 1 / 2
+May 22/20\n\n### PDF PAGE 19\n\n\n### PDF PAGE 20\nLIST OF FIGURES
+FIGURE TITLE SHEET SECTION PAGE
+2.1 General Aircraft Dimensions ................................................. 02 4
+2.2 General Aircraft Dimensions ................................................. 02 5
+2.3 Passenger and Service Doors Dimensions .......................... 1 of 3 02 6
+2.3 Passenger and Service Doors Dimensions .......................... 2 of 3 02 7
+2.3 Passenger and Service Doors Dimensions .......................... 3 of 3 02 8
+2.4 Ground Clearances ............................................................... 02 9
+2.5 Typical Interior Arrangements ............................................... 02 14
+2.6 Economy Class Passenger Cabin Cross-Section................. 02 16
+2.7 First Class Passenger Cabin Cross-Section......................... 02 17
+2.8 Door Dimensions................................................................... 02 19
+3.1 Payload x Range - ISA Conditions ....................................... 03 3
+3.2 Payload x Range - ISA + 10 °C Conditions ......................... 03 4
+3.3 Payload x Range - ISA Conditions ....................................... 03 5
+3.4 Payload x Range - ISA + 10 °C Conditions ......................... 03 6
+3.5 Takeoff Field Lengths - ISA Conditions ................................ 03 8
+3.6 Takeoff Field Lengths - ISA + 15 °C Conditions................... 03 9
+3.7 Takeoff Field Lengths - ISA Conditions ................................ 03 10
+3.8 Takeoff Field Lengths - ISA + 15 °C Conditions................... 03 11
+3.9 Takeoff Field Lengths - ISA Conditions ................................ 03 12
+3.10 Takeoff Field Lengths - ISA + 15 °C Conditions................... 03 13
+3.11 Takeoff Field Lengths - ISA Conditions ................................ 03 14
+3.12 Takeoff Field Lengths - ISA + 15 °C Conditions................... 03 15
+3.13 Landing Field Lengths - Flaps 5 ........................................... 03 17
+3.14 Landing Field Lengths - Flaps Full ....................................... 03 18
+3.15 Landing Field Lengths - Flaps 5 ........................................... 03 19
+3.16 Landing Field Lengths - Flaps Full ....................................... 03 20
+4.1 Turning Radii - No Slip Angle ............................................... 04 2
+4.2 Turning Radii - No Slip Angle ............................................... 04 3
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL LIST OF FIGURES
+Page 1
+May 22/20\n\n### PDF PAGE 21\nFIGURE TITLE SHEET SECTION PAGE
+4.3 Minimum Turning Radius ...................................................... 04 4
+4.4 Minimum Turning Radius ...................................................... 04 5
+4.5 Visibility from Cockpit in Static Position................................ 04 6
+4.6 More than 90° Turn - Runway to Taxiway ............................ 04 9
+4.7 More than 90° Turn - Runway to Taxiway ............................ 04 10
+4.8 90° Turn - Runway to Taxiway.............................................. 04 11
+4.9 90° Turn - Runway to Taxiway.............................................. 04 12
+4.10 90° Turn - Taxiway to Taxiway .............................................. 04 13
+4.11 Runway Holding Bay............................................................. 04 14
+4.12 Runway Holding Bay............................................................. 04 15
+5.1 Aircraft Servicing Arrangement With Passenger Stairs ........ 05 2
+5.2 Aircraft Servicing Arrangement With Passenger Bridge....... 05 3
+5.3 Air Terminal Operation - Turnaround Station ........................ 05 5
+5.4 Ground Servicing Connections ............................................. 05 7
+5.5 Ground Servicing Connections ............................................. 05 8
+5.6 Engine Starting Pneumatic Requirements............................ 05 9
+5.7 Ground Pneumatic Power Requirements ............................. 05 10
+5.8 Preconditioned Airflow Requirements ................................... 05 12
+5.9 Ground Towing Requirements............................................... 05 13
+6.1 Jet Wake Velocity Profile - Takeoff Power ............................ 06 2
+6.2 Jet Wake Temperature Profile - Takeoff Power .................... 06 3
+6.3 Jet Wake Velocity Profile - Ground Idle................................ 06 4
+6.4 Jet Wake Temperature Profile - Ground Idle ........................ 06 5
+6.5 Jet Wake Velocity Profile - Breakaway Power...................... 06 6
+6.6 Jet Wake Temperature Profile - Breakaway Power.............. 06 7
+6.7 Hazard Areas - Takeoff Power .............................................. 06 9
+6.8 Hazard Areas - Ground Idle.................................................. 06 10
+6.9 Hazard Areas - Breakaway Power........................................ 06 11
+7.1 Footprint ................................................................................ 07 2
+7.2 Maximum Pavement Loads................................................... 07 3
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL LIST OF FIGURES
+Page 2
+May 22/20\n\n### PDF PAGE 22\nFIGURE TITLE SHEET SECTION PAGE
+7.3 Landing Gear Loading on Pavement.................................... 07 4
+7.4 Flexible Pavement Requirements - US Army Corps of En-
+gineers Design Method ......................................................... 07 6
+7.5 Flexible Pavement Requirements - LCN Method ................. 07 8
+7.6 Rigid Pavement Requirements - Portland Cement Associa-
+tion Design Method ............................................................... 07 10
+7.7 Radius of Relative Stiffness .................................................. 07 12
+7.8 Radius of Relative Stiffness (other values)........................... 07 13
+7.9 Rigid Pavement Requirements - LCN Method ..................... 07 14
+7.10 ACN For Flexible Pavement ................................................. 07 16
+7.11 ACN For Flexible Pavement ................................................. 07 17
+7.12 ACN For Flexible Pavement ................................................. 07 18
+7.13 ACN For Flexible Pavement ................................................. 07 19
+7.14 ACN For Rigid Pavement...................................................... 07 20
+7.15 ACN For Rigid Pavement...................................................... 07 21
+7.16 ACN For Rigid Pavement...................................................... 07 22
+7.17 ACN For Rigid Pavement...................................................... 07 23
+9.1 Scale: 1 Inch Equals 32 Feet................................................ 09 2
+9.2 Scale: 1 Inch Equals 50 Feet................................................ 09 3
+9.3 Scale: 1 Inch Equals 100 Feet.............................................. 09 4
+9.4 Scale: 1 to 500...................................................................... 09 5
+9.5 Scale: 1 to 1000.................................................................... 09 6
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL LIST OF FIGURES
+Page 3 / 4
+May 22/20\n\n### PDF PAGE 23\n\n\n### PDF PAGE 24\n1. SCOPE
+1.1. PURPOSE
+This document provides airplane characteristics for general airport planning. Since the operational
+practices vary among the airlines, specific data should be coordinated with the using airlines before the
+facility design is made.
+EMBRAER should be contacted for any additional information required.
+1.2. INTRODUCTION
+The APM has been prepared in accordance with NAS 3601.
+It provides aircraft characteristics for general airport planning, airport operators, airlines, and engineer-
+ing consultant organizations.
+The APM is arranged as shown in the table below:
+Table 1.1 - APM Arrangement
+ARRANGEMENTS CONTENTS
+Manual Front Matter
+Title Page
+Costumer Comment Form
+Highlights
+Record of Revision Sheet
+Temporary Revision Sheet
+List of Service Bulletins
+List of Effective Pages
+Table of Contents
+List of Tables
+List of Figures
+Section
+Scope
+Aircraft Description
+Aircraft Performance
+Ground Maneuvering
+Terminal Servicing
+Operating Conditions
+Pavement Data
+Possible Derivative Aircraft
+Scaled Drawings
+The front matter for the whole manual contains:
+• Title Page: Shows the manufacturer’s masthead, identification of the manual, the initial issue date,
+and revision number and date.
+• Highlights: Advises the operator on the revised pages.
+• Record of Revisions Sheet: Lists the successive revision numbers, issue date, insertion date and
+incorporators initials, which must be kept current by the operator.
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 1
+Page 1-1
+Jun 29/06\n\n### PDF PAGE 25\n• List of Service Bulletins: Lists the Service Bulletins, including all issued revisions, which affect the
+manual as well as the affected section(s) (APM Section Number), the aircraft affected by the Service
+Bulletin, and the date of incorporation of the SB in the manual.
+• Temporary Revision Sheet: Lists the temporary revision numbers, page number, issue date, person
+responsible for the insertion and insertion date.
+• List of Effective Pages: Lists all sections and their list of effective pages with the latest issue dates.
+• Queries concerning any printed material, including purchasing, copying, shipping and handling,
+complaints, or compliments may be addressed to:
+Technical Publications Distribution:
+Embraer S.A.
+Attention of: Technical Publications Department
+CEP. 12.227-901- São José dos Campos - SP - Brazil
+Phone: (55 12) 3927-7517
+http://www.embraer.com
+e-mail: distrib@embraer.com.br
+• For support regarding technical information contained in non-operational publication, please contact:
+Routine Issues: Contact Embraer Customer Support Service
+AOG Issues: Contact Embraer AOG group directly
+1.2.1. Revisions
+Embraer may revise this manual periodically as required to update information or provide information
+not available at the time of printing.
+Revised data may result from Embraer approved aircraft modifications and new available options.
+Changes to the text are indicated by a black bar in the page left-side margin, beside the revised, added,
+or deleted material.
+Relocated or rearranged text or illustrations will be indicated by a black bar beside the page number.
+1.3. ABBREVIATIONS
+This list gives all the abbreviations, acronyms and measurement units used in this manual with their
+definitions.
+Table 1.2 - List of Acronyms and Abbreviations used in the APM
+ACRONYMS AND ABBREVIATIONS DESCRIPTION
+°C Degree Celsius
+°F Degree Fahrenheit
+/DEL Liter
+ACN Aircraft Classification Number
+AFM Airplane Flight Manual
+AOM Airplane Operations Manual
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 1
+Page 1-2
+Aug 09/19\n\n### PDF PAGE 26\nTable 1.2 - List of Acronyms and Abbreviations used in the APM
+ACRONYMS AND ABBREVIATIONS DESCRIPTION
+APM Airport Planning Manual
+APU Auxiliary Power Unit
+AR Advanced Range
+ATTCS Automatic Takeoff-Thrust Control-System
+BOW Basic Operating Weight
+CBR California Bearing Ratio
+ECS Environmental Control System
+FAA Federal Aviation Administration
+FAR Federal Aviation Regulations
+FWD Forward
+GEAE General Electric Aircraft Engines
+ICAO International Civil Aviation Organization
+ISA International Standard Atmosphere
+JAR Joint Aviation Requirements
+LCN Load Classification Number
+LH Left-Hand
+LL Low Long Range
+LR Long Range
+MLW Maximum Landing Weight
+MRW Maximum Ramp Weight
+MTOW Maximum Takeoff Weight
+MZFW Maximum Zero Fuel Weight
+N Newton
+RBHA Requisitos Brasileiros de Homologação Aeronáutica
+RH Right-Hand
+STD Standard
+dBA A-Weighted Decibel
+ft Foot
+ft2 Square Foot
+ft3 Cubic Foot
+gal. Gallon
+in Inch
+in2 Square Inch
+inHg Inch of Mercury
+kPa Kilopascal
+kg Kilogram
+lb Pound
+lb/in3 Pound per Cubic Inch
+lbf Pound Force
+m Meter
+m2 Square Meter
+m3 Cubic Meter
+min Minute
+psi Pounds per Square Inch
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 1
+Page 1-3 / 4
+May 25/18\n\n### PDF PAGE 27\n\n\n### PDF PAGE 28\n2. AIRCRAFT DESCRIPTION
+2.1. AIRCRAFT CHARACTERISTICS
+The aircraft is:
+• Predominantly metallic;
+• Low winged;
+• Conventional tailed;
+• Monoplane;
+• Retractable tricycle-type with twin-wheeled landing-gear.
+There are two high bypass ratio turbofan GEAE CF34–8E with 63.2 kN (14200 lbf) maximum takeoff
+thrust (sea level, static and ISA + 15 °C) installed under the wings.
+The aircraft has two versions, with different ranges () as a function of the difference between the
+MTOWs:
+• The STD aircraft model - MTOW 37500 kg (82673 lb)
+• The LR aircraft model - MTOW 38790 kg (85517 lb)
+• The LL aircraft model - MTOW 38600 kg (85098 lb)
+• The AR aircraft model - MTOW 40370 kg (89000 lb)
+2.1.1. Definitions
+MRW
+It is the maximum allowed aircraft weight for taxiing or maneuvering on the ground.
+MLW
+It is the maximum allowed weight with which the aircraft can normally be landed.
+MTOW
+It is the maximum allowed total loaded aircraft weight at the start of the takeoff run.
+BOW
+It is the weight of the structure, powerplant, instruments, flight controls, hydraulic, electronic, electrical,
+air conditioning, oxygen, anti-icing and pressurization systems, interior furnishings, portable and emer-
+gency equipment and other items of equipment that are an integral part of the aircraft configuration. It
+also includes unusable fuel, total engine and APU oil, total hydraulic fluid, toilet fluid and water, potable
+water, crew and crew baggage, navigation kit (manuals, charts), catering (beverages and food) and
+removable service equipment for the galley.
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-1
+May 25/18\n\n### PDF PAGE 29\nMZFW
+It is the maximum allowed weight without usable fuel in the tanks.
+Maximum Payload
+It is the difference between the MZFW and the BOW.
+Maximum Seating Capacity
+It is the maximum number of passengers specifically certified or anticipated for certification.
+Maximum Cargo Volume
+It is the maximum space available for cargo.
+Usable Fuel
+Fuel available for the aircraft propulsion.
+Table 2.1 - Aircraft General Characteristics
+DESIGN
+WEIGHTS[1]
+AIRCRAFT MODELS
+STD LR LL AR
+MRW 37660 kg
+(83026 lb)
+38950 kg
+(85870 lb)
+38760 kg
+(85450 lb)
+40530 kg
+(89353 lb)
+MTOW 37500 kg
+(82673 lb)
+38790 kg
+(85517 lb)
+38600 kg
+(85098 lb)
+40370 kg
+(89000 lb)
+MLW 34000 kg (74957 lb) 34100 kg
+(75177 lb)
+BOW [2] 21500 kg (47399 lb) 22500 kg
+(49604 lb)
+MZFW 31700 kg (69886 lb) 31510 kg
+(69467 lb)
+32000 kg
+(70548 lb)
+Maximum Payload
+[2] 10200 kg (22487 lb)
+Maximum Seating
+Capacity 84 passengers 70 passengers 86 passengers
+1. Applicable for standard models. For further information, refer to AFM and AOM.
+2. Standard configuration (weights may vary according to optional equipment installed or interior layouts).
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-2
+May 25/18\n\n### PDF PAGE 30\nTable 2.1 - Aircraft General Characteristics
+DESIGN
+WEIGHTS[1]
+AIRCRAFT MODELS
+STD LR LL AR
+Maximum Cargo
+Volume [2] 17.12 m3 (604.59 ft3)
+Usable
+Fuel[3]
+9428 kg (20785 lb)
+11625/DEL(3071 gal.)
+1. Applicable for standard models. For further information, refer to AFM and AOM.
+2. Standard configuration (volume may vary according to optional equipment installed).
+3. Adopted fuel density of 0.811 kg//DEL(6.77 lb/gal.)
+2.2. GENERAL AIRCRAFT DIMENSIONS
+2.2.1. External Dimensions - On aircraft with winglet or Pre-Mod SB 0170-57-0058
+• Span over winglets - 26.00 m (85 ft 4 in.)
+• Height (maximum) - 9.86 m (32 ft 4 in.)
+• Overall length - 31.68 m (103 ft 11 in.)
+2.2.2. External Dimensions - On aircraft with extended wingtip or Post-Mod SB
+0170-57-0058
+• Span over wingtips - 28.65 m (93 ft 11 in.)
+• Height (maximum) - 9.86 m (32 ft 4 in.)
+• Overall length - 31.68 m (103 ft 11 in.)
+2.2.3. Wing
+• Reference area - 72.72 m 2 (783 ft2)
+• Reference aspect ratio - 8.6
+2.2.4. Fuselage
+• Total Length - 31.68 m (103 ft 11 in.)
+• Length of pressurized section - 24.52 m (80 ft 5 in.)
+2.2.5. Horizontal Tail
+• Span - 10.00 m (32 ft 9 in.)
+• Area - 23.25 m 2 (250 ft2 37 in2)
+2.2.6. Vertical Tail
+• Reference area - 16.20 m 2 (174 ft2 55 in2)
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-3
+May 25/18\n\n### PDF PAGE 31\n5.20 m
+(17 ft)
+20.00 m
+(65 ft 7.4 in.)
+7.66 m
+(22 ft 11.6 in.)
+11.40 m
+(37 ft 5 in.)
+4.71 m
+(15 ft 5.4 in.)
+23.04 m
+(75 ft 7 in.)
+10.00 m
+(32 ft 9 in.)
+26.00 m
+(85 ft 4 in.)
+4.27 m
+(14 ft )
+23.04 m
+(75 ft 7 in.)
+EM170APM020016C.DGN
+31.68 m
+(103 ft 11 in.)
+4.13 m
+(13 ft 6 in.)
+17.46 m
+(57 ft 3 in.)
+9.86 m
+(32 ft 4 in.)
+General Aircraft Dimensions
+Figure 2.1
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ON ACFT WITH WINGLET OR
+PRE-MOD SB 170-57-0058/02
+Section 2
+Page 2-4
+May 25/18\n\n### PDF PAGE 32\nEM170APM020025C.DGN
+20.00 m
+(65 ft 7.4 in.)
+7.66 m
+(22 ft 11.6 in.)
+11.40 m
+(37 ft 5 in.)
+4.71 m
+(15 ft 5.4 in.)
+23.04 m
+(75 ft 7 in.)
+10.00 m
+(32 ft 9 in.)
+4.27 m
+(14 ft )
+23.04 m
+(75 ft 7 in.)
+31.68 m
+(103 ft 11 in.)
+4.13 m
+(13 ft 6 in.)
+17.46 m
+(57 ft 3 in.)
+4.88 m
+(15 ft 12 in.)
+28.65 m
+(93 ft 11 in.)
+5.20 m
+(17 ft 1 in)
+9.86 m
+(32 ft 4 in.)
+General Aircraft Dimensions
+Figure 2.2
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ON ACFT WITH ENHANCED
+WINGTIP OR POST-MOD SB 170-57-0058/02
+Section 2
+Page 2-5
+May 25/18\n\n### PDF PAGE 33\nEM170APM020026A.IDR
+1.89 m
+(6 ft 2.4 in)
+0.85 m
+(2 ft 9.5 in)
+1.78 m
+(5 ft 10 in)
+0.76 m
+(2 ft 6 in)
+1.54 m
+(5 ft 0.7 in)
+1.40 m
+(4 ft 7.1 in)
+Passenger and Service Doors Dimensions
+Figure 2.3
+Sheet 1
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-6
+May 22/20\n\n### PDF PAGE 34\nEM170APM020027A.IDR
+1.89 m
+(6 ft 2.4 in)
+0.77 m
+(2 ft 6.3 in)
+1.58 m
+(5 ft 2.2 in)
+1.57 m
+(5 ft 1.8 in)
+0.76 m
+(2 ft 6 in)
+1.47 m
+(4 ft 10 in)
+Passenger and Service Doors Dimensions
+Figure 2.3
+Sheet 2
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-7
+May 22/20\n\n### PDF PAGE 35\nEM170APM020028A.IDR
+1.54 m
+(5 ft 0.7 in)
+0.50 m
+(1 ft 7.7 in) 0.76 m
+(2 ft 6 in)
+5.18 m
+(17 ft 0 in)
+0.77 m
+(2 ft 6.3 in)
+1.94 m
+(6 ft 4.4 in)
+CRITICAL
+CLEARENCE
+LIMIT
+0.74 m
+(2 ft 5.2 in)
+CRITICAL
+CLEARENCE
+LIMIT
+0.77 m
+(2 ft 6.3 in)
+1.58 m
+(5 ft 2.2 in)
+Passenger and Service Doors Dimensions
+Figure 2.3
+Sheet 3
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-8
+May 22/20\n\n### PDF PAGE 36\n2.3. GROUND CLEARANCES
+F
+G
+EM170APM020017A.DGN
+A
+(REF.)
+FUSLG ANGLE
+B
+C D
+E
+L
+M
+KJ
+H
+Ground Clearances
+Figure 2.4
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-9
+May 22/20\n\n### PDF PAGE 37\nTable 2.2 - Ground Clearance - STD Aircraft Model
+EFFECTIVITY: EMBRAER 175 STD ACFT MODEL
+WEIGHT CG
+(%MAC)
+FUS
+ANGLE
+(DEG)
+(A)
+NOSE
+(B)
+FOR-
+WARD
+SERVICE
+DOOR
+(C)
+FOR-
+WARD
+PASSEN-
+GER
+DOOR
+(D)
+FOR-
+WARD
+CARGO
+DOOR
+(E)
+NACELLE
+(F)
+WINGLET
+(G)
+AFT
+CARGO
+DOOR
+(H)
+AFT
+SERVICE
+DOOR
+(J)
+AFT
+PASSEN-
+GER
+DOOR
+(K)
+VERTI-
+CAL
+TAIL
+(L)
+TAIL SKID
+ANGU-
+LAR
+CLEAR-
+ANCE
+(DEG)
+(M)
+37660 kg
+83026 lb 10.1 0.4 2.14 m
+7f t
+2.54 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4f t9i n .
+0.47 m
+1f t7i n .
+4.48 m
+14 ft 8 in.
+1.45 m
+4 ft9 in.
+2.42 m
+7f t1 1i n .
+2.42 m
+7f t1 1i n .
+9.61 m
+31 ft 6 in. 11.7
+37660 kg
+83026 lb 25.6 0.6 2.20 m
+7f t3i n .
+2.58 m
+8f t6i n .
+2.58 m
+8f t6i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.45 m
+14 ft 7in.
+1.42 m
+4f t8i n .
+2.38 m
+7f t1 0i n .
+2.38 m
+7f t1 0i n .
+9.54 m
+31 ft 4 in. 11.4
+37500 kg
+82673 lb 10.1 0.4 2.14 m
+7f t
+2.54 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4 ft9 in.
+0.47 m
+1f t7i n .
+4.48 m
+14 ft 8 in.
+1.45 m
+4 ft9 in.
+2.42 m
+7f t1 1i n .
+2.42 m
+7f t1 1i n .
+9.61 m
+31 ft 6 in. 11.7
+37500 kg
+82673 lb 25.6 0.6 2.20 m
+7f t3i n .
+2.58 m
+8f t6i n .
+2.58 m
+8f t6i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.46 m
+14 ft 8 in.
+1.42 m
+4f t8i n .
+2.38 m
+7f t1 0i n .
+2.38 m
+7f t1 0i n .
+9.54 m
+31 ft 4 in. 11.4
+34000 kg
+74957 lb 7.0 0.3 2.14 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.47 m
+4f t1 0i n .
+0.48 m
+1f t7i n .
+4.50 m
+14 ft9 in.
+1.47 m
+4f t1 0i n .
+2.45 m
+8f t
+2.45 m
+8f t
+9.65 m
+31 ft 8 in. 11.9
+34000 kg
+74957 lb 27.0 0.6 2.21 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.59 m
+8f t6i n .
+1.50 m
+4f t1 1i n .
+0.49 m
+1f t7i n .
+4.47 m
+14 ft 8 in.
+1.44 m
+4 ft9 in.
+2.39 m
+7 ft10 in.
+2.39 m
+7 ft10 in.
+9.56 m
+31 ft 4 in. 11.5
+31700 kg
+69886 lb 7.1 0.3 2.14 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.48 m
+4f t1 0i n .
+0.49 m
+1f t7i n .
+4.52 m
+14 ft 10 in.
+1.49 m
+4 ft11 in.
+2.46 m
+8f t1i n .
+2.46 m
+8f t1i n .
+9.67 m
+31 ft9 in. 11.9
+31700 kg
+69886 lb 27.0 0.6 2.22 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.60 m
+8f t6i n .
+1.51 m
+4f t1 1i n .
+0.50 m
+1f t8i n .
+4.49 m
+14 ft 9 in.
+1.45 m
+4 ft9 in.
+2.41 m
+7f t1 1i n .
+2.41 m
+7f t1 1i n .
+9.57 m
+31 ft 5 in. 11.6
+27500 kg
+60627 lb 27.0 0.5 2.23 m
+7f t4i n .
+2.62 m
+8f t7i n .
+2.61 m
+8f t7i n .
+1.53 m
+5f t
+0.52 m
+1 ft8 in.
+4.52 m
+14 ft 10 in.
+1.48 m
+4f t1 0i n .
+2.44 m
+8f t
+2.44 m
+8f t
+9.61 m
+31 ft 6 in. 11.7
+22500 kg
+49604 lb 7.0 0.1 2.16 m
+7f t1i n .
+2.59 m
+8f t6i n .
+2.59 m
+8f t6i n .
+1.52 m
+5f t
+0.55 m
+1f t1 0i n .
+4.60 m
+15 ft1 in.
+1.58 m
+5f t2i n .
+2.56 m
+8 ft5 in.
+2.56 m
+8 ft5 in.
+9.79 m
+32 ft 1 in. 12.4
+22500 kg
+49604 lb 21.0 0.32 2.21 m
+7f t3i n .
+2.62 m
+8f t7i n .
+2.62 m
+8f t7i n .
+1.54 m
+5f t1 1i n .
+0.55 m
+1f t1 0i n .
+4.58 m
+15 ft
+1.54 m
+5f t1i n .
+2.52 m
+8 ft3 in.
+2.52 m
+8 ft3 in.
+9.72 m
+31 ft 11 in. 12.1
+22500 kg
+49604 lb 27.0 0.5 2.25 m
+7f t5i n .
+2.64 m
+8f t8i n .
+2.64 m
+8f t8i n .
+1.55 m
+5f t1i n .
+0.56 m
+1f t1 0i n .
+4.56 m
+14 ft11 in.
+1.53 m
+5f t
+2.59 m
+8f t6i n .
+2.59 m
+8f t6i n .
+9.68 m
+31 ft9 in. 12.0
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-10
+May 22/20\n\n### PDF PAGE 38\nTable 2.3 - Ground Clearance - LR Aircraft Model
+EFFECTIVITY: EMBRAER 175 LR ACFT MODEL
+WEIGHT CG
+(%MAC)
+FUS
+ANGLE
+(DEG)
+(A)
+NOSE
+(B)
+FOR-
+WARD
+SERVICE
+DOOR
+(C)
+FOR-
+WARD
+PASSEN-
+GER
+DOOR
+(D)
+FOR-
+WARD
+CARGO
+DOOR
+(E)
+NACELLE
+(F)
+WINGLET
+(G)
+AFT
+CARGO
+DOOR
+(H)
+AFT
+SERVICE
+DOOR
+(J)
+AFT
+PASSEN-
+GER
+DOOR
+(K)
+VERTI-
+CAL
+TAIL
+(L)
+TAIL SKID
+ANGU-
+LAR
+CLEAR-
+ANCE
+(DEG)
+(M)
+38950 kg
+85870 lb 11.2 0.4 2.15 m
+7 ft1 in.
+2.54 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4f t9i n .
+0.46 m
+1f t6i n .
+4.47 m
+14 ft 8 in.
+1.44 m
+4 ft9 in.
+2.41 m
+7f t1 1i n .
+2.41 m
+7f t1 1i n .
+9.59 m
+31 ft 6 in. 11.6
+38950 kg
+85870 lb 25.1 0.6 2.19 m
+7f t2i n .
+2.58 m
+8f t6i n .
+2.57 m
+8f t5i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.45 m
+14 ft 7in.
+1.41 m
+4f t8i n .
+2.37 m
+7f t9i n .
+2.37 m
+7f t9i n .
+9.53 m
+31 ft 3 in. 11.4
+38790 kg
+85517 lb 11.2 0.4 2.15 m
+7 ft1 in.
+2.55 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4 ft9 in.
+0.46 m
+1f t6i n .
+4.47 m
+14 ft 8 in.
+1.44 m
+4 ft9 in.
+2.41 m
+7f t1 1i n .
+2.41 m
+7f t1 1i n .
+9.59 m
+31 ft 6 in. 11.7
+38790 kg
+85517 lb 25.1 0.6 2.19 m
+7f t2i n .
+2.58 m
+8f t6i n .
+2.57 m
+8f t5i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.45 m
+14 ft 7 in.
+1.41 m
+4f t8i n .
+2.37 m
+7 ft9 in.
+2.37 m
+7f t9i n .
+9.53 m
+31 ft 3 in. 11.4
+34000 kg
+74957 lb 7.0 0.3 2.14 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.47 m
+4f t1 0i n .
+0.48 m
+1f t7i n .
+4.50 m
+14 ft9 in.
+1.47 m
+4f t1 0i n .
+2.45 m
+8f t
+2.45 m
+8f t
+9.65 m
+31 ft 8 in. 11.9
+34000 kg
+74957 lb 27.0 0.6 2.21 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.59 m
+8f t6i n .
+1.50 m
+4f t1 1i n .
+0.49 m
+1f t7i n .
+4.47 m
+14 ft 8 in.
+1.44 m
+4 ft9 in.
+2.39 m
+7 ft10 in.
+2.39 m
+7 ft10 in.
+9.56 m
+31 ft 4 in. 11.5
+31700 kg
+69886 lb 7.1 0.3 2.14 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.48 m
+4f t1 0i n .
+0.49 m
+1f t7i n .
+4.52 m
+14 ft 10 in.
+1.49 m
+4 ft11 in.
+2.46 m
+8f t1i n .
+2.46 m
+8f t1i n .
+9.67 m
+31 ft9 in. 11.9
+31700 kg
+69886 lb 27.0 0.6 2.22 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.60 m
+8f t6i n .
+1.51 m
+4f t1 1i n .
+0.50 m
+1f t8i n .
+4.49 m
+14 ft 9 in.
+1.45 m
+4 ft9 in.
+2.41 m
+7f t1 1i n .
+2.41 m
+7f t1 1i n .
+9.57 m
+31 ft 5 in. 11.6
+27500 kg
+60627 lb 27.0 0.5 2.23 m
+7f t4i n .
+2.62 m
+8f t7i n .
+2.61 m
+8f t7i n .
+1.53 m
+5f t
+0.52 m
+1 ft8 in.
+4.52 m
+14 ft 10 in.
+1.48 m
+4f t1 0i n .
+2.44 m
+8f t
+2.44 m
+8f t
+9.61 m
+31 ft 6 in. 11.7
+22500 kg
+49604 lb 7.0 0.1 2.16 m
+7f t1i n .
+2.59 m
+8f t6i n .
+2.59 m
+8f t6i n .
+1.52 m
+5f t
+0.55 m
+1f t1 0i n .
+4.60 m
+15 ft1 in.
+1.58 m
+5f t2i n .
+2.56 m
+8 ft5 in.
+2.56 m
+8 ft5 in.
+9.79 m
+32 ft 1 in. 12.4
+22500 kg
+49604 lb 21.0 0.32 2.21 m
+7f t3i n .
+2.62 m
+8f t7i n .
+2.62 m
+8f t7i n .
+1.54 m
+5f t1 1i n .
+0.55 m
+1f t1 0i n .
+4.58 m
+15 ft
+1.54 m
+5f t1i n .
+2.52 m
+8 ft3 in.
+2.52 m
+8 ft3 in.
+9.72 m
+31 ft 11 in. 12.1
+22500 kg
+49604 lb 27.0 0.5 2.25 m
+7f t5i n .
+2.64 m
+8f t8i n .
+2.64 m
+8f t8i n .
+1.55 m
+5f t1i n .
+0.56 m
+1f t1 0i n .
+4.56 m
+14 ft11 in.
+1.53 m
+5f t
+2.59 m
+8f t6i n .
+2.59 m
+8f t6i n .
+9.68 m
+31 ft9 in. 12.0
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-11
+May 22/20\n\n### PDF PAGE 39\nTable 2.4 - Ground Clearance - AR Aircraft Model
+WEIGHT CG
+(%MAC)
+FUS
+ANGLE
+(DEG)
+(A)
+NOSE
+(B)
+FOR-
+WARD
+SERVICE
+DOOR
+(C)
+FOR-
+WARD
+PASSEN-
+GER
+DOOR
+(D)
+FOR-
+WARD
+CARGO
+DOOR
+(E)
+NACELLE
+(F)
+WINGLET
+TIP (G)
+AFT
+CARGO
+DOOR
+(H)
+AFT
+SERVICE
+DOOR
+(J)
+AFT
+PASSEN-
+GER
+DOOR
+(K)
+VERTI-
+CAL
+TAIL
+(L)
+TAIL SKID
+ANGU-
+LAR
+CLEAR-
+ANCE
+(DEG)
+(M)
+40530 kg
+89385 lb 17.6 0.4 2.14 m
+7 ft1 in.
+2.54 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4f t9i n .
+0.48 m
+1f t6i n .
+4.50 m
+14 ft 8 in.
+1.46 m
+4 ft9 in.
+2.44 m
+7f t1 1i n .
+2.44 m
+7f t1 1i n .
+9.64 m
+31 ft 6 in. 11.8
+40530 kg
+89353 lb 27.5 0.6 2.19 m
+7f t2i n .
+2.58 m
+8f t6i n .
+2.57 m
+8f t5i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.44 m
+14 ft 7in.
+1.44 m
+4f t8i n .
+2.40 m
+7f t9i n .
+2.40 m
+7f t9i n .
+9.57 m
+31 ft 3 in. 11.6
+40370 kg
+89000 lb 17.6 0.4 2.14 m
+7 ft1 in.
+2.55 m
+8f t4i n .
+2.54 m
+8f t4i n .
+1.46 m
+4 ft9 in.
+0.48 m
+1f t6i n .
+4.450 m
+14 ft 8 in.
+1.47 m
+4 ft9 in.
+2.44 m
+7f t1 1i n .
+2.44 m
+7f t1 1i n .
+9.63 m
+31 ft 6 in. 11.8
+40370 kg
+89000 lb 27.5 0.6 2.19 m
+7f t2i n .
+2.58 m
+8f t6i n .
+2.57 m
+8f t5i n .
+1.48 m
+4f t1 0i n .
+0.47 m
+1f t7i n .
+4.44 m
+14 ft 7 in.
+1.44 m
+4f t8i n .
+2.40 m
+7 ft9 in.
+2.40 m
+7f t9i n .
+9.57 m
+31 ft 3 in. 11.6
+34100 kg
+75177 lb 12.1 0.3 2.13 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.47 m
+4f t1 0i n .
+0. 49 m
+1f t7i n .
+4.53 m
+14 ft9 in.
+1.50 m
+4f t1 0i n .
+2.48 m
+8f t
+2.48 m
+8f t
+9.70 m
+31 ft 8 in. 12
+34100 kg
+75177 lb 30 0.6 2.21 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.59 m
+8f t6i n .
+1.50 m
+4f t1 1i n .
+0.49 m
+1f t7i n .
+4.46 m
+14 ft 8 in.
+1.46 m
+4 ft9 in.
+2.43 m
+7 ft10 in.
+2.42 m
+7 ft10 in.
+9.60 m
+31 ft 4 in. 11.7
+32000 kg
+70548 lb 12.1 0.3 2.14 m
+7f t
+2.55 m
+8f t4i n .
+2.55 m
+8f t4i n .
+1.48 m
+4f t1 0i n .
+0.50 m
+1f t7i n .
+4.54 m
+14 ft 10 in.
+1.52 m
+4 ft11 in.
+2.50 m
+8f t1i n .
+2.50 m
+8f t1i n .
+9.72 m
+31 ft 9 in. 12.1
+32000 kg
+70548lb 30 0.6 2.21 m
+7f t3i n .
+2.60 m
+8f t6i n .
+2.60 m
+8f t6i n .
+1.51 m
+4f t1 1i n .
+0.51 m
+1f t8i n .
+4.51 m
+14 ft 9 in.
+1.48 m
+4 ft9 in.
+2.4 m
+7f t1 1i n .
+2.44 m
+7f t1 1i n .
+9.62 m
+31 ft 5 in. 11.8
+22500 kg
+49604 lb 20.0 0.32 2.16 m
+7f t3i n .
+2.59 m
+8f t7i n .
+2.59 m
+8f t7i n .
+1.53 m
+5f t1 1i n .
+0.56 m
+1f t1 0i n .
+4.63 m
+15 ft
+1.60 m
+5f t1i n .
+2.59 m
+8 ft3 in.
+2.59 m
+8 ft3 in.
+9.84 m
+31 ft 11 in. 12.6
+22500 kg
+49604 lb 26.0 0.5 2.21 m
+7f t5i n .
+2.62 m
+8f t8i n .
+2.62 m
+8f t8i n .
+1.55 m
+5f t1i n .
+0.56 m
+1f t1 0i n .
+4.60 m
+14 ft11 in.
+1.57 m
+5f t
+2.55 m
+8f t6i n .
+2.55 m
+8f t6i n .
+9.76 m
+31 ft 9 in. 12.3
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-12
+May 22/20\n\n### PDF PAGE 40\n2.4. INTERIOR ARRANGEMENT
+The interior arrangement provides accommodation for two pilots, one observer, two flight attendants,
+and 78 passengers in 32 in pitch standard configuration. One additional flight attendant seat is available
+as an option.
+2.4.1. Passenger Cabin
+The passenger cabin accommodates 78 passengers in 19 double seats on the LH side, and 20 double
+seats on the RH side.
+As an option, the passenger cabin can be provided with double first-class seats on the RH side and
+single first-class seats on the LH side.
+The main dimensions of the passenger cabin are presented below:
+• Height - 2.00 m (6 ft 7 in.)
+• Width - 2.74 m (9 ft)
+• Aisle width - 0.49 m (1 ft 7 in.)
+• Pitch - 0.82 m (32 in.)
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-13
+May 22/20\n\n### PDF PAGE 41\n2 − WARDROBE 7 − AFT LAVATORY
+9 − OVERHEAD BIN
+OVERHEAD BIN
+UNDERSEAT VOLUME
+0.06 m  / pax (2.0 ft  / pax)
+0.04 m  / pax (1.4 ft  / pax)
+3
+3
+3
+3
+8 − CARGO COMPARTMENT
+CARGO COMPARTMENT
+10 − PASSENGER SEAT
+3 − FWD RH G1 GALLEY
+4 − FWD RH G2 GALLEY
+5 − AFT RH GALLEY
+CARGO/BAGGAGE VOLUME
+1 − FLIGHT ATTENDANT SEAT
+1.85 m
+3
+4
+61 2
+3 41 0 5
+71
+8
+8
+59
+6 − FWD LAVATORY 
+21.34 m
+(70 ft)
+17.12 m  (604.59 ft  )3 3
+0.81 m
+(2 ft 8 in.)
+0.90 m
+(2 ft 11.4 in.)
+2.41 m
+6.26 m
+(20 ft 6.5 in.)
+2.66 m
+(8 ft 8.7 in.)
+0.88 m
+(2 ft 10.6 in.)
+0.78 m
+(2 ft 6.7 in.)
+2.27 m
+(7 ft 5.4 in.) (6 ft 0.8 in.)
+5.26 m
+(17 ft 3.1 in.)
+(7 ft 10.9 in.)
+EM170APM020018D.DGN
+Typical Interior Arrangements
+Figure 2.5
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-14
+May 22/20\n\n### PDF PAGE 42\n2.4.2. Cargo Compartments
+Two cargo compartments located underfloor are available, one forward of the wing, and the other aft of
+the wing.
+The cargo compartments comply with the FAR-25/JAR-25/RBHA-25 “class C” compartment classifica-
+tion.
+The table below contains the capacity of the cargo compartment:
+Table 2.5 - Capacity of the Cargo Compartment
+CARGO COMPARTMENT LOADING VOLUME
+FWD [1] 1500 kg (3307 lb) 9.92 m 3 (350.32 ft3)
+AFT 1150 kg (2535 lb) 7.2 m 3 (254.27 ft3)
+Total 2650 kg (5842 lb) 17.12 m 3 (604.59 ft3)
+1. Standard configuration (loading and volume may vary according to optional equipment installed).
+The cargo compartments are provided with the following features:
+• Optional vertical nets;
+• Door net at each cargo door.
+2.4.3. Cockpit
+The cockpit is acoustically and thermally insulated for appearance and durability. It follows the worldwide
+trend of rounded edges to avoid harm to the flight crew.
+The cockpit is separated from the passenger cabin by a bulkhead provided with a lockable door. The
+cockpit door has a locking system, which can only be opened from the cockpit side, a peep hole and an
+escape mechanism on the cockpit side.
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-15
+May 22/20\n\n### PDF PAGE 43\n2.5. PASSENGER CABIN CROSS SECTION
+2.00 m
+(6 ft 7 in.)
+1.44 m
+(4 ft 9 in.)
+0.94 m
+(3 ft 1 in.)
+0.78 m
+(2 ft 7 in.)
+0.46 m
+(1 ft 6 in.)
+0.49 m
+(1 ft 7 in.)
+2.74 m
+(9 ft)
+3.35 m
+(11 ft 0 in.)
+3.01 m
+(9 ft 11 in.)
+0.05 m
+(2.0 in.)
+1.66 m
+(5 ft 5 in.)
+2.72 m
+(8 ft 11 in.)
+0.75 m
+(2 ft 5 in.)
+0.45 m
+(1 ft 6 in.)
+EM170APM020001A.DGN
+Economy Class Passenger Cabin Cross-Section
+Figure 2.6
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-16
+May 22/20\n\n### PDF PAGE 44\n2.00 m
+(6 ft 7 in.)
+1.44 m
+(4 ft 9 in.)
+0.94 m
+(3 ft 1 in.)
+2.74 m
+(9 ft)
+3.35 m
+(11 ft 0 in.)
+3.01 m
+(9 ft 11 in.)
+1.66 m
+(5 ft 5 in.)
+2.72 m
+(8 ft 11 in.)
+0.75 m
+(2 ft 5 in.)
+0.45 m
+(1 ft 6 in.)
+0.86 m
+(3 ft)
+0.51 m
+(1 ft 8 in.)
+0.69 m
+(2 ft 3 in.)
+0.20 m
+(8 in.)
+0.07 m
+(3 in.)
+0.6 m
+(1 ft 10 in.)
+0.61 m
+(2 ft)
+1.1 m
+(3 ft 8 in.)
+EM170APM020002A.DGN
+First Class Passenger Cabin Cross-Section
+Figure 2.7
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-17
+May 22/20\n\n### PDF PAGE 45\n2.6. LOWER COMPARTMENT CONTAINERS
+Not applicable
+AIRPORT
+PLANNING MANUAL
+w-apm2259
+EFFECTIVITY: ALL Section 2
+Page 2-18
+May 22/20

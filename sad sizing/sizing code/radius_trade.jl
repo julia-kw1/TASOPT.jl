@@ -12,9 +12,9 @@ using ..WorkflowPaths
 
 include(TASOPT.__TASOPTindices__)
 
-const DATA_FILE = WorkflowPaths.output_path("e175_cfm56_radius_payload_ceiling_sweep.csv")
+sweep_output_path() = WorkflowPaths.output_path("radius_payload", "e175_cfm56_radius_payload_ceiling_sweep.csv")
 const REDUCED_RADIUS_MODEL = :hybrid_reduced_radius_no_interior
-const REDUCED_RADIUS_MODEL_FILE = WorkflowPaths.model_path(REDUCED_RADIUS_MODEL)
+reduced_radius_model_path() = WorkflowPaths.model_path(REDUCED_RADIUS_MODEL)
 
 Base.@kwdef struct Settings
     design_so2_payload_lb::Float64 = 10_000.0
@@ -31,7 +31,7 @@ Base.@kwdef struct Settings
     mtow_closure_relaxation::Float64 = 1.0
     mtow_closure_mission_iterations::Int = 35
     reference_payload_tolerance_lb::Float64 = 10.0
-    service_ceiling_roc_fpm::Float64 = 100.0
+    service_ceiling_roc_fpm::Float64 = 500.0
     ceiling_lower_ft::Float64 = 35_000.0
     ceiling_initial_upper_ft::Float64 = 60_000.0
     ceiling_search_limit_ft::Float64 = 70_000.0
@@ -78,8 +78,8 @@ function configure_ceiling_mission!(ac, total_payload_lb, altitude_ft, settings:
     ac.parm[imWpay, im] = total_payload_lb * lbf_to_N
     ac.para[iaMach, ipclimbn:ipdescent1, im] .= settings.cruise_mach
     ac.para[iaalt, ipclimbn:ipcruise1, im] .= altitude_ft * ft_to_m
-    TASOPT.set_ambient_conditions!(ac, ipclimbn; im)
-    TASOPT.set_ambient_conditions!(ac, ipcruise1; im)
+    TASOPT.set_ambient_conditions!(ac, ipclimbn; atmos_profile = WorkflowPaths.atmos_profile(), im)
+    TASOPT.set_ambient_conditions!(ac, ipcruise1; atmos_profile = WorkflowPaths.atmos_profile(), im)
     return ac
 end
 
@@ -104,7 +104,7 @@ function ceiling_trial(variant, so2_payload_lb, altitude_ft, settings::Settings)
             redirect_stderr(devnull) do
                 TASOPT.fly_mission!(
                     ac,
-                    2;
+                    2; atmos_profile = WorkflowPaths.atmos_profile(),
                     itermax = settings.mission_iterations,
                     initializes_engine = true,
                     opt_prescribed_cruise_parameter = "altitude",
@@ -129,7 +129,7 @@ function ceiling_trial(variant, so2_payload_lb, altitude_ft, settings::Settings)
     feasible = engine_converged &&
         all(isfinite, (roc_fpm, specific_excess_thrust, fuel_lb, mtow_margin_lb)) &&
         roc_fpm >= settings.service_ceiling_roc_fpm &&
-        fuel_lb <= weight_lb(variant.ac.parg[igWfmax]) &&
+        fuel_lb <= weight_lb(variant.ac.parg[igWfmax] * variant.ac.parg[igrWfmax]) &&
         mtow_margin_lb >= 0.0
 
     reason = feasible ? "" : "ROC, fuel reserve, MTOW, or engine-convergence constraint"
@@ -146,7 +146,7 @@ function find_max_payload_capacity(variant, settings::Settings)
             variant, so2_payload_lb, settings.payload_reference_altitude_ft, settings
         )
         return trial.payload_feasible && isfinite(trial.fuel_lb) &&
-            trial.fuel_lb <= weight_lb(variant.ac.parg[igWfmax]) &&
+            trial.fuel_lb <= weight_lb(variant.ac.parg[igWfmax] * variant.ac.parg[igrWfmax]) &&
             trial.mtow_margin_lb >= 0.0
     end
 
@@ -176,7 +176,9 @@ function find_service_ceiling(variant, so2_payload_lb, settings::Settings)
     end
     best.feasible || return (; altitude_ft = NaN, result = best)
 
-    high = max(settings.ceiling_initial_upper_ft, low + 5_000.0)
+    low >= settings.ceiling_search_limit_ft && return (; altitude_ft = low, result = best)
+    high = min(settings.ceiling_search_limit_ft,
+        max(settings.ceiling_initial_upper_ft, low + 5_000.0))
     while true
         trial = ceiling_trial(variant, so2_payload_lb, high, settings)
         !trial.feasible && break
@@ -219,7 +221,7 @@ function save_sweep_data_csv(
     settings::Settings,
     radius_grid_mode::String,
     payload_grid_mode::String,
-    data_file::String = DATA_FILE,
+    data_file::String = sweep_output_path(),
 )
     rows = NamedTuple[]
     for (i, radius) in pairs(radius_in), (j, payload) in pairs(so2_payload_lb)
@@ -319,6 +321,7 @@ function run(;
     payload_values_lb = nothing,
     settings::Settings = Settings(),
 )
+    WorkflowPaths.check_altitude_range(0.0, settings.ceiling_search_limit_ft * ft_to_m)
     isnothing(radius_values_in) && error("Provide a radius grid in run_sad_sizing.jl.")
     isnothing(payload_values_lb) && error("Provide a payload grid in run_sad_sizing.jl.")
     radius_in_values = Float64.(collect(radius_values_in))
@@ -482,14 +485,14 @@ function run(;
     quicksave_radius_variant(
         selected_variant,
         base_ac.engine,
-        REDUCED_RADIUS_MODEL_FILE,
+        reduced_radius_model_path(),
         settings,
     )
 
     println("Saved sweep data to: $data_path")
     @printf("Saved reduced-radius model selected by highest %.0f-lb-SO2 ceiling: radius %.1f in, ceiling %.0f ft, MTOW %.0f lb -> %s\n",
         settings.design_so2_payload_lb, selected_radius_in, selected_design_ceiling_ft,
-        weight_lb(selected_variant.mtow_N), REDUCED_RADIUS_MODEL_FILE)
+        weight_lb(selected_variant.mtow_N), reduced_radius_model_path())
     tank_mass_lb = map(tank -> tank.tank_mass_lb, tank_sizing)
     total_payload_lb = map(tank -> tank.total_payload_lb, tank_sizing)
     tank_installed_diameter_m = map(tank -> tank.installed_diameter_m, tank_sizing)
@@ -511,7 +514,7 @@ function run(;
         selected = (radius_in = selected_radius_in,
             design_service_ceiling_ft = selected_design_ceiling_ft,
             mtow_lb = weight_lb(selected_variant.mtow_N),
-            filepath = REDUCED_RADIUS_MODEL_FILE))
+            filepath = reduced_radius_model_path()))
 end
 
 end

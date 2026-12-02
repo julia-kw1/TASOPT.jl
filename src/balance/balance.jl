@@ -709,7 +709,7 @@ This function determines the CG shift due to varying passenger and fuel load con
     - `xcgB` : Most rearward CG location.
 
 """
-function CG_limits(ac; Ldebug::Bool = false)
+function CG_limits(ac; Ldebug::Bool = false, Wpaycenter=0.0)
       parg, options, fuse, fuse_tank, wing, htail, vtail, engine, landing_gear = unpack_ac_components(ac)
 
       Wpay = parg[igWpay]
@@ -837,6 +837,16 @@ function CG_limits(ac; Ldebug::Bool = false)
       #      xcgF = xcg[1]
       #      xcgB = xcg[2]
 
+      if Wpaycenter > 0.0
+            xcg_center = (xWe + xcabin * Wpaycenter) / (We + Wpaycenter)
+            for i in 1:2
+                  if sgn[i] * xcg_center > sgn[i] * xcg[i]
+                        xcg[i] = xcg_center
+                        rf[i] = 0.0
+                        rpay[i] = Wpaycenter / Wpay
+                  end
+            end
+      end
       return rf[1], rf[2], rpay[1], rpay[2], xcg[1], xcg[2]
 end # CG_limits
 

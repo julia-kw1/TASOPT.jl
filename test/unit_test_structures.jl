@@ -506,4 +506,51 @@ TASOPT.size_landing_gear!(ac)
 
 @test ac.landing_gear.main_gear.weight.W ≈ 31787.399917196755
 @test ac.landing_gear.nose_gear.weight.W ≈ 4854.384534273811
+
+# Omitted propeller geometry retains the original nacelle-based result.
+TASOPT.size_landing_gear!(ac; propeller=nothing)
+@test ac.landing_gear.main_gear.weight.W ≈ 31787.399917196755
+@test ac.landing_gear.nose_gear.weight.W ≈ 4854.384534273811
+
+# Optional propeller geometry sizes legs below the fuselage belly.
+ac.fuselage.layout.cross_section.radius = 3ft_to_m
+ac.wing.layout.z = 3ft_to_m
+ac.landing_gear.tailstrike_angle = ac.landing_gear.wing_dihedral_angle = 0.0
+ac.landing_gear.engine_ground_clearance = ft_to_m
+propeller = (radius_m=9ft_to_m, hub_z_m=3.5ft_to_m,
+    minimum_wing_height_m=10ft_to_m, minimum_leg_length_m=ft_to_m)
+TASOPT.size_landing_gear!(ac; propeller)
+@test ac.landing_gear.nose_gear.length ≈ 4ft_to_m
+@test ac.landing_gear.main_gear.length ≈ 4ft_to_m
+gear_weight = ac.landing_gear.main_gear.weight.W + ac.landing_gear.nose_gear.weight.W
+TASOPT.size_landing_gear!(ac; propeller=(;propeller...,radius_m=12ft_to_m))
+@test ac.landing_gear.nose_gear.length ≈ 6.5ft_to_m
+@test ac.landing_gear.main_gear.weight.W + ac.landing_gear.nose_gear.weight.W > gear_weight
+
+# Resolve changing hub geometry on every gear-sizing call.
+propeller_at_wing = trial -> (;propeller..., hub_z_m=trial.wing.layout.z+0.5ft_to_m)
+TASOPT.size_landing_gear!(ac; propeller=propeller_at_wing)
+@test ac.landing_gear.nose_gear.length ≈ 4ft_to_m
+ac.wing.layout.z = 4ft_to_m
+TASOPT.size_landing_gear!(ac; propeller=propeller_at_wing)
+@test ac.landing_gear.nose_gear.length ≈ 3ft_to_m
+end
+
+@testset "Fixed propulsion mass balance" begin
+    fixed = TASOPT.load_default_model()
+    model = fixed.engine.model
+    fixed.engine = TASOPT.engine.Engine(TASOPT.engine.TurbofanModel(model.model_name,
+        model.enginecalc!,"fixed_installed",model.engineweight!,model.has_BLI_cores),
+        fixed.engine.data,fixed.engine.heat_exchangers)
+    fixed.parg[igWMTO] = 100_000.0
+    fixed.parg[igWeng] = 4_630lbf_to_N
+    fixed.parg[igWpay] = 1_000lbf_to_N
+    component_weight = fixed.parg[igWpay]+fixed.fuselage.weight+fixed.wing.weight+
+        fixed.wing.strut.weight+fixed.htail.weight+fixed.vtail.weight+fixed.parg[igWeng]+
+        fixed.parg[igWfuel]+fixed.parg[igWtesys]+fixed.parg[igWftank]+
+        fixed.landing_gear.nose_gear.weight.W+fixed.landing_gear.main_gear.weight.W
+    @test TASOPT.unpack_ac_components(fixed)[8] === fixed.engine
+    TASOPT.update_weights!(fixed,1.0)
+    @test fixed.parg[igWeng]/lbf_to_N ≈ 4_630
+    @test fixed.parg[igWMTO]*(1-fixed.fuselage.HPE_sys.W) ≈ component_weight
 end

@@ -10,7 +10,7 @@ include(__TASOPTindices__)
 
 const ENGINE_MODEL = "CFM56-7B27"
 const RATED_THRUST_LBF = 27_300.0
-const OUTPUT_FILE = WorkflowPaths.output_path("e175_cfm56_7b27_engine_deck.csv")
+deck_output_path() = WorkflowPaths.output_path("summary", "e175_cfm56_7b27_engine_deck.csv")
 
 # Deck limits stay fixed while the runner controls grid spacing.
 const MAX_ALTITUDE_FT = 45_000.0
@@ -64,7 +64,8 @@ function condition_aircraft(base, altitude_ft::Float64, mach::Float64)
     ac = deepcopy(base)
     ac.para[iaalt, ENGINE_POINT, IMISSION] = altitude_ft * ft_to_m
     ac.para[iaMach, ENGINE_POINT, IMISSION] = mach
-    TASOPT.set_ambient_conditions!(ac, ENGINE_POINT, mach; im = IMISSION)
+    TASOPT.set_ambient_conditions!(ac, ENGINE_POINT, mach;
+        atmos_profile = WorkflowPaths.atmos_profile(), im = IMISSION)
     ac.pare[ieConvFail, ENGINE_POINT, IMISSION] = 0.0
     return ac
 end
@@ -219,7 +220,7 @@ function output_row(ac, altitude_ft, mach, throttle, endpoints, tt4)
 end
 
 function generate_deck(
-    output_file::AbstractString = OUTPUT_FILE;
+    output_file::AbstractString = deck_output_path();
     altitude_step_ft::Float64 = DEFAULT_ALTITUDE_STEP_FT,
     mach_step::Float64 = DEFAULT_MACH_STEP,
     throttle_step::Float64 = DEFAULT_THROTTLE_STEP,
@@ -256,4 +257,3 @@ function generate_deck(
 end
 
 end
-

@@ -5,7 +5,7 @@
       bv, λv,nvtail,
       xhtail,xvtail,
       xwing,xwbox,cbox,
-      xeng)
+      xeng; size_floor::Bool=true)
 
 `fusew` sizes the fuselage and calculates the component weights and structural properties.
 It takes inputs related to geometry, fixed weights, material properties, and more to compute the fuselage dimensions, weights, and other parameters.
@@ -56,7 +56,7 @@ function fusew!(fuse,Nland,Wpay,Weng, nftanks,
       bv, λv,nvtail,
       xhtail,xvtail,
       xwing,xwbox,cbox,
-      xeng)
+      xeng; size_floor::Bool=true)
 
       layout = fuse.layout
 
@@ -83,9 +83,15 @@ function fusew!(fuse,Nland,Wpay,Weng, nftanks,
 
 #--------------------------------------------------------------------
 #--- floor structural sizing
-      P = (Wpay+fuse.seat.W) * Nland / fuse.n_decks #Total load is distributed across all decks
-      floor_half_width = layout.bubble_center_y_offset + layout.radius
-      xWfloor = size_floor!(fuse, P, layout.l_floor, floor_half_width, mid_span_support = false)
+      if size_floor
+            P = (Wpay+fuse.seat.W) * Nland / fuse.n_decks #Total load is distributed across all decks
+            floor_half_width = layout.bubble_center_y_offset + layout.radius
+            xWfloor = size_floor!(fuse, P, layout.l_floor, floor_half_width, mid_span_support = false)
+      else
+            fuse.floor.weight.W = 0.0
+            fuse.floor.thickness = 0.0
+            xWfloor = 0.0
+      end
 
 #--------------------------------------------------------------------
 #--- size tailcone to withstand vertical-tail torsion Qv

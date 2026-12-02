@@ -323,8 +323,8 @@ function stickfig(ac::aircraft; plot_obj = nothing, label_fs = 16,
     end
     
     # Plot wing (upper and lower surfaces)
-    plot!(plot_obj, xw, yw, label = "", color = :black)
-    plot!(plot_obj, xw, -yw, label = "", color = :black)
+    plot!(plot_obj, xw, yw, label = "wing_outline", color = :black)
+    plot!(plot_obj, xw, -yw, label = "wing_outline", color = :black)
 
     # Panel break (alpha transparency and line width)
     plot!(plot_obj, xw[[2, 5]], yw[[2, 5]], label = "", color = :black, linewidth = 1.0, alpha = 0.5)
@@ -409,11 +409,14 @@ function stickfig(ac::aircraft; plot_obj = nothing, label_fs = 16,
 
     tanL = tan(wing.layout.sweep*π/180.0)
     @. xi = tanL * (yi - bo/2) - 0.4ci + wing.layout.box_x - 1.0
-    xlocations = vec(hcat([xi, xi, xi.+lnace, xi.+lnace, xi]...)) #hcat is to avoid this being an array of arrays
-    ylocations = vec(hcat([yi.-D/2, yi.+D/2, yi.+D/3, yi.-D/3, yi.-D/2]...))
-    
-    # Plot engine locations
-    plot!(plot_obj, xlocations, ylocations, color=:red, linewidth=1.5)
+    # Plot each nacelle on both sides without connecting separate engines.
+    for (xengine, yengine) in zip(xi, yi)
+        xoutline = [xengine, xengine, xengine + lnace, xengine + lnace, xengine]
+        youtline = [yengine - D/2, yengine + D/2, yengine + D/3,
+                    yengine - D/3, yengine - D/2]
+        plot!(plot_obj, xoutline, youtline, label="engine_nacelle", color=:red, linewidth=1.5)
+        plot!(plot_obj, xoutline, -youtline, label="engine_nacelle", color=:red, linewidth=1.5)
+    end
 
     # Plot NP and annotate
     scatter!(plot_obj, [parg[igxNP]], [0.0], color=:blue, marker=:circle, z_order=15, label="NP")

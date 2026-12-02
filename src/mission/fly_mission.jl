@@ -3,6 +3,14 @@
 
 Runs the aircraft through the specified mission, computing and converging the fuel weight. Formerly, `fly_offdesign_mission!()`.
 
+Use `atmos_path` for a CSV atmosphere, or pass an already loaded `atmos_profile`
+through repeated mission calls. CSV temperatures override the takeoff temperature.
+Pass `payload_release=(weight_N=..., duration_s=...)` for a level-cruise
+dispersion mission. `climb_power=(bottom, top)` overrides the design mission's
+climb temperature fractions without changing the installed engine.
+Set `require_convergence=true` to reject a mission whose fuel iteration fails
+to converge within `itermax`.
+
 !!! details "🔃 Inputs and Outputs"
 **Inputs:**
 - `ac::aircraft`: Aircraft with first mission being the design mission
@@ -15,10 +23,12 @@ Runs the aircraft through the specified mission, computing and converging the fu
 
 """
 function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true, 
-        opt_prescribed_cruise_parameter = "altitude")
+        opt_prescribed_cruise_parameter = "altitude", atmos_path=nothing, atmos_profile=nothing,
+        payload_release=nothing, climb_power=nothing, require_convergence=false)
     if ~ac.is_sized[1]
         error("Aircraft not sized. Please size the aircraft before running the mission.")
     end
+    atmos_path === nothing || (atmos_profile = load_atmosphere(atmos_path))
     
     #Extract aircraft components and storage arrays
     parg, parm, para, pare, options, fuse, fuse_tank, wing, htail, vtail, engine = unpack_ac(ac, imission)
@@ -61,14 +71,15 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
         para[iaCfnace,ip] = parad[iaCfnace,ip]
     end
 
-    #Calculate sea level temperature corresponding to TO conditions
-    altTO = parm[imaltTO] 
-    T_std,_,_,_,_ = atmos(altTO/1e3)
-    ΔTatmos = parm[imT0TO] - T_std #temperature difference such that T(altTO) = T0TO
-    parm[imDeltaTatm] = ΔTatmos
+    set_atmosphere!(ac, imission; atmos_profile)
+    if atmos_profile !== nothing
+        for ip in (ipstatic, iprotate, ipcruise1)
+            set_ambient_conditions!(ac, ip; im=imission, atmos_profile)
+        end
+    end
 
     # Calculates surface velocities, boundary layer, wake 
-    fuselage_drag!(fuse, parm, para, ipcruise1)
+    fuselage_drag!(fuse, parm, para, ipcruise1; atmos_profile)
     broadcast_fuselage_drag!(para, ipcruise1) #Broadcast fuselage drag to all flight points
 
 # ===================================================================
@@ -85,6 +96,19 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
           parg[igWpay]+
           parm[imWpay]
 
+    released_weight = payload_release === nothing ? 0.0 : payload_release.weight_N
+    if payload_release !== nothing
+        0.0 < released_weight <= parm[imWpay] <= parg[igWpaymax] ||
+            throw(ArgumentError("Released weight must fit within the mission and maximum payload"))
+        isfinite(payload_release.duration_s) && payload_release.duration_s > 0.0 ||
+            throw(ArgumentError("Payload release duration must be positive and finite"))
+        Rangetot = parm[imRange] = pare[ieu0, ipcruise1] * payload_release.duration_s
+    end
+    if climb_power !== nothing
+        length(climb_power) == 2 && all(x -> isfinite(x) && 0.0 <= x <= 1.0, climb_power) ||
+            throw(ArgumentError("Climb power must contain two temperature fractions between zero and one"))
+    end
+
 # ===================================================================
 # ---- initial fuel and gross takeoff weight estimates from Breguet, R ~ ln(1+f)
     gmax = log(1.0 + parg[igWfuel]/Wzero)
@@ -97,7 +121,7 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
 
 #---- scale initial weight fractions by takeoff and descent weight ratios
     rTO = WTO/WMTO
-    rDE = Wzero/(WMTO-parg[igWfuel])
+    rDE = (Wzero - released_weight)/(WMTO-parg[igWfuel])
 
     para[iafracW, ipstatic ] = parad[iafracW,ipstatic ]*rTO
     para[iafracW, iprotate ] = parad[iafracW,iprotate ]*rTO
@@ -239,7 +263,7 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
     end
 
     # Calculate start-of-cruise altitude or CL from each other by ensuring L=W
-    calculate_cruise_altitude_or_CL!(opt_prescribed_cruise_parameter, WMTO, ac, imission)
+    calculate_cruise_altitude_or_CL!(opt_prescribed_cruise_parameter, WMTO, ac, imission; atmos_profile)
     
     if !(options.has_wing_fuel) #If fuel is stored in the fuselage
         #Analyze pressure evolution in tank and store the vented mass flow rate
@@ -248,7 +272,8 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
     end
 
     # Calling mission
-    time_propsys += _mission_iteration!(ac, imission, false, calculate_cruise = true) #Calculate start of cruise too
+    time_propsys += _mission_iteration!(ac, imission, false; calculate_cruise = true,
+        atmos_profile, payload_release, climb_power) #Calculate start of cruise too
     # println(parm[imWfuel,:])
 
     #Simulate heat exchanger performance if the engine contains any
@@ -285,12 +310,25 @@ function fly_mission!(ac, imission = 1; itermax = 35, initializes_engine = true,
 
     end
 
+    require_convergence && !Lconv &&
+        error("Mission fuel sizing did not converge in $itermax iterations")
+
     #Check if all engine points have converged
     if check_engine_convergence_failure(pare)
         @warn "Some engine points did not converge"
     end
 
 return 
+end
+
+"""Recover a completed mission's climb temperature fractions from its engine states."""
+function climb_temperature_fractions(ac, imission=1)
+    takeoff_T = ac.pare[ieTt4, iptakeoff, imission]
+    cruise_T = ac.pare[ieTt4, ipcruise1, imission]
+    takeoff_T == cruise_T && return (0.0, 0.0)
+    fractions = (takeoff_T .- ac.pare[ieTt4, [ipclimb1, ipclimbn], imission]) ./
+        (takeoff_T - cruise_T)
+    return Tuple(clamp.(fractions, 0.0, 1.0))
 end
 
 """
@@ -312,13 +350,12 @@ from the weight and density. If "CL" is selected, it calculates the altitude fro
 **Outputs:**
     - No explicit outputs. Computed quantities are saved to `par` arrays of `aircraft` model for the mission selected
 """
-function calculate_cruise_altitude_or_CL!(opt_prescribed_cruise_parameter, WMTO, ac, imission)
+function calculate_cruise_altitude_or_CL!(opt_prescribed_cruise_parameter, WMTO, ac, imission;
+        atmos_profile=nothing)
     parg, parm, para, pare, _, fuse, _, wing, _, _, _ = unpack_ac(ac, imission)
 
-    #Calculate ΔT for the atmosphere
-    altTO = parm[imaltTO] 
-    T_std,_,_,_,_ = atmos(altTO/1e3)
-    ΔTatmos = parm[imT0TO] - T_std #temperature difference such that T(altTO) = T0TO
+    # Density-to-altitude inversion intentionally retains the ISA model.
+    ΔTatmos = parm[imDeltaTatm]
 
     ρ0 = pare[ierho0, ipcruise1]
     ρcab = max(parg[igpcabin], pare[iep0, ipcruise1]) / (RSL * TSL)
@@ -339,9 +376,9 @@ function calculate_cruise_altitude_or_CL!(opt_prescribed_cruise_parameter, WMTO,
         ρ0 = BW / (0.5*u0^2*S*CL) #Find density from L=W
         para[iaalt, ip] = find_altitude_from_density(ρ0, ΔTatmos) * 1e3 #Store altitude
 
-        set_ambient_conditions!(ac, ipcruise1, im = imission)
+        set_ambient_conditions!(ac, ipcruise1; im = imission, atmos_profile)
         #Update fuselage drag for the new altitude
-        fuselage_drag!(fuse, parm, para, ipcruise1)
+        fuselage_drag!(fuse, parm, para, ipcruise1; atmos_profile)
         broadcast_fuselage_drag!(para, ipcruise1) 
     end
 end
