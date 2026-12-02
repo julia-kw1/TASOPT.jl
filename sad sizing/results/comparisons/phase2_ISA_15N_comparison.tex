@@ -1,0 +1,60 @@
+% Table fragment for inclusion in a LaTeX document. No extra packages required.
+% Aircraft properties come from the current saved Phase 2 models.
+% Ceiling, payload, and Mach come from the maximum finite ceiling in each sweep.
+% Source roots relative to sad sizing/results:
+% ISA, 15N/mean, 15N/max_pressure, 15N/min_pressure, 15N/hot, 15N/cold.
+% Model filename under models/:
+% e175_cfm56_reduced_radius_composite_no_interior_wing_optimized.toml
+% Sweep filename under outputs/payload_mach/:
+% e175_cfm56_reduced_radius_composite_no_interior_wing_optimized_payload_mach_sweep.csv
+
+\begin{table}[htbp]
+    \centering
+    \caption{Maximum service-ceiling sweep results and saved Phase 2 aircraft
+    properties for ISA and the 15$^\circ$N atmospheric cases.}
+    \label{tab:phase2-atmosphere-comparison}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{lrrrrrrrrr}
+        \hline
+        Case & \shortstack{Ceiling\\(ft)}
+             & \shortstack{SO$_2$ payload\\(lb)}
+             & Mach
+             & \shortstack{$W_{\mathrm{DG}}$\\(lb)}
+             & \shortstack{$S$\\(ft$^2$)}
+             & \shortstack{$W_{\mathrm{DG}}/S$\\(lb/ft$^2$)}
+             & AR
+             & \shortstack{Cruise\\$L/D$}
+             & \shortstack{$(T/W)_{\max}$\\static} \\
+        \hline
+        ISA$^\dagger$       & 59{,}932 & 2{,}000 & 0.77 & 55{,}356 & 1395.9 & 39.66 & 10.04 & 15.74 & 0.984 \\
+        15N mean$^\dagger$  & 64{,}094 & 2{,}500 & 0.78 & 55{,}980 & 1198.9 & 46.69 &  9.01 & 11.33 & 0.923 \\
+        15N max. pressure  & 62{,}492 & 5{,}000 & 0.78 & 56{,}997 & 1175.7 & 48.48 &  9.51 & 10.72 & 0.912 \\
+        15N min. pressure  & 61{,}594 & 5{,}000 & 0.78 & 56{,}578 & 1179.9 & 47.95 & 10.91 & 12.24 & 0.909 \\
+        15N hot            & 61{,}281 & 5{,}000 & 0.77 & 56{,}293 & 1197.2 & 47.02 &  9.43 & 11.12 & 0.897 \\
+        15N cold           & 61{,}164 & 7{,}500 & 0.77 & 53{,}949 & 1205.2 & 44.76 &  8.93 & 12.52 & 1.007 \\
+        \hline
+    \end{tabular}
+
+    \vspace{4pt}
+    \begin{minipage}{\linewidth}
+        \footnotesize
+        Ceiling, SO$_2$ payload, and Mach correspond to each case's best sampled
+        service-ceiling point, with a 500~ft/min climb-rate requirement.
+        $W_{\mathrm{DG}}$ is the saved design gross weight (MTOW).
+        $S$ and AR describe the saved wing geometry.
+        Wing loading is $W_{\mathrm{DG}}/S$.
+        Cruise $L/D$ is evaluated at the saved design mission's start of cruise,
+        which can differ from the maximum-ceiling sweep condition.
+        $(T/W)_{\max}$ is the total modeled static thrust of both engines divided
+        by MTOW, using the saved static engine point in each case.\par
+        The ISA sweep uses a fixed 1024~nmi mission and a different sampling grid.
+        The 15N sweeps use SO$_2$ dispersion at 0.5~kg/s, with half the SO$_2$
+        payload plus the full tank used to estimate cruise fuel.
+        All cases use a 5\% fuel reserve.\par
+        $^\dagger$The ISA and mean ceiling sweeps predate their current model
+        files. Their historical ceiling results are paired here with current
+        saved aircraft properties.
+    \end{minipage}
+\end{table}

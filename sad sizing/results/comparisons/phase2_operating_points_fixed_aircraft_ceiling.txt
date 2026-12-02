@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Phase II maximum sampled ceiling points for equatorial injection at 15$^\circ$N}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrc}
+\hline
+ & \multicolumn{3}{c}{TASOPT} & Semi-empirical \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortstack{Mean \\\% change} \\
+\hline
+Ceiling [ft] & 61,500 & 61,797 & 47,047 & +7.57\% \\
+SO$_2$ payload [lbs] & 6,000 & 5,000 & 7,000 & 0.00\% \\
+Tank [lbs] & 276.7 & 230.5 & 322.8 & -45.44\% \\
+Mach & 0.76 & 0.76 & 0.71 & 0.00\% \\
+Mission fuel [lbs] & 6,686 & 6,091 & 6,748 & +5.34\% \\
+Mission range [nmi] & 907 & 811 & 872 & +20.68\% \\
+$L/D$ & 14.94 & 14.97 & 13.47 & -0.03\% \\
+\hline
+\end{tabular}
+\end{table}

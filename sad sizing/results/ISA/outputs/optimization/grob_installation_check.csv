@@ -1,0 +1,6 @@
+altitude_ft,mach,payload_lb,mission_completed,engine_converged,feasible,roc_fpm,fuel_lb,mtow_lb,installed_weight_lb,failure,required_thrust_lb_per_engine,available_thrust_lb_per_engine
+66174.72146871687,0.5154433246051248,2148.3722137436393,false,false,false,NaN,NaN,NaN,4630.0,Missing or invalid engine deck point,,
+65000.0,0.4,1000.0,false,false,false,NaN,NaN,NaN,4630.0,"DomainError with 9885.599503527901:
+Required per-engine thrust exceeds deck maximum 2267.16755879497 N",2222.3709840758625,509.679498639
+55000.0,0.35,1000.0,false,false,false,NaN,NaN,NaN,4630.0,"DomainError with 3529.73948764097:
+Required per-engine thrust exceeds deck maximum 2651.6165525079796 N",793.5169350003147,596.107063116

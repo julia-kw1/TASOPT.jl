@@ -1,0 +1,13 @@
+series_type,title,altitude_ft,mach,point_label,range_nmi,bow_plus_payload_lb
+model,E175,35000.0,0.78,Origin,0.0,70536.61663562815
+model,E175,35000.0,0.78,Max Payload,930.05859375,70536.61663562815
+model,E175,35000.0,0.78,Usable Fuel,2235.234375,60356.41778007386
+model,E175,35000.0,0.78,Ferry,2468.232421875,48049.61663562815
+model,E175,41000.0,0.78,Origin,0.0,70536.61663562815
+model,E175,41000.0,0.78,Max Payload,965.830078125,70536.61663562815
+model,E175,41000.0,0.78,Usable Fuel,2294.208984375,60356.41778007386
+model,E175,41000.0,0.78,Ferry,2737.96875,48049.61663562815
+published_reference,E175,NaN,NaN,,0.0,71246.0
+published_reference,E175,NaN,NaN,,950.0,71246.0
+published_reference,E175,NaN,NaN,,1980.0,63314.0
+published_reference,E175,NaN,NaN,,2270.0,48758.0

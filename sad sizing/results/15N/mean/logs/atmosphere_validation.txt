@@ -1,0 +1,27 @@
+Atmosphere integration validation - 2026-11-05
+
+Selected CSV: data/atmosphere/15N/tasopt_mean_atmosphere_15N.csv
+Julia: 1.10.10
+
+PASS: Julia syntax checks for 114 source/workflow/test files.
+PASS: Python syntax and imports for all four plotting scripts and shared case paths.
+PASS: 371 isolated atmosphere checks using the current atmosphere source directly.
+PASS: 506 integration checks:
+  465 profile interpolation, endpoint, bounds, temperature-offset, and ISA inversion checks.
+  8 case-path and cached-profile checks.
+  10 ambient setup and payload/range ISA checks.
+  23 checks in one sizing run (35 iterations maximum) and one mission (35 maximum).
+No iteration-cap message or failed engine point in the final smoke test.
+Fixed CFM56 geometry, map, cooling settings, and engine weight preserved.
+
+Runtime integration checks reused the existing TASOPT sysimage for dependencies,
+then explicitly reloaded the current atmosphere, sizing, mission, drag, balance,
+structure, and public sizing-wrapper source before loading all SAD workflow modules.
+A fresh package-precompile run was not completed in the agent environment.
+
+No complete SAD workflow, optimization, ceiling search, payload/Mach grid, or
+payload/range study was run. Smoke aircraft were in-memory fixtures only; no
+CSV-sized aircraft or sweep results were saved.
+
+Existing ISA artifacts were moved to results/ISA without rebuilding the E175
+or B737 baseline. New derived models will be built under results/15N/mean.

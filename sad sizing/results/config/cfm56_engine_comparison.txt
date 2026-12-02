@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{CFM56--7B27 engine parameter comparison per engine. TASOPT cruise SFC is from the saved ISA design mission at 35,000 ft and Mach 0.78.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\hline
+Parameter & Manufacturer data & TASOPT \\
+\hline
+Rated static thrust [lbf] & 27,300 & 27,551 \\
+Static bypass ratio & 5.10 & 5.33 \\
+Static overall pressure ratio & 32.70 & 35.07 \\
+Fan diameter [in] & 61.0 & 61.0 \\
+Bare engine weight [lbs] & 5,359.0 & 5,359.0 \\
+Cruise SFC [$\mathrm{lbs}\,\mathrm{lbf}^{-1}\,\mathrm{hr}^{-1}$] & 0.545 & 0.607 \\
+\hline
+\end{tabular}
+\end{table}

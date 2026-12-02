@@ -1,0 +1,6 @@
+maximum_height_ft = 27.0
+total_evaluations = 50
+height_constraint_enforced = true
+fully_feasible_aircraft_found = false
+lowest_tested_height_ft = 24.700729829706432
+production_model_replaced = false

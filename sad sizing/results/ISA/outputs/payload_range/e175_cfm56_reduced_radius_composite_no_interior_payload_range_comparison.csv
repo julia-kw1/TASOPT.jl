@@ -1,0 +1,13 @@
+series_type,title,altitude_ft,mach,point_label,range_nmi,bow_plus_payload_lb
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",35000.0,0.78,Origin,0.0,62330.4954788805
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",35000.0,0.78,Max Payload,119.140625,62330.4954788805
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",35000.0,0.78,Usable Fuel,1638.61083984375,46690.9517175527
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",35000.0,0.78,Ferry,1418.88427734375,43241.0366934232
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",41000.0,0.78,Origin,0.0,62330.4954788805
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",41000.0,0.78,Max Payload,169.921875,62330.4954788805
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",41000.0,0.78,Usable Fuel,2242.034912109375,46690.9517175527
+model,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",41000.0,0.78,Ferry,1999.786376953125,43241.0366934232
+published_reference,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",NaN,NaN,,0.0,71246
+published_reference,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",NaN,NaN,,950.0,71246
+published_reference,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",NaN,NaN,,1980.0,63314
+published_reference,"E175 with CFM56, Composites, Without Interior (radius 47 in.)",NaN,NaN,,2270.0,48758

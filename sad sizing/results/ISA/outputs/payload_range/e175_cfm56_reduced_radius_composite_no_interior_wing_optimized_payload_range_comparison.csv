@@ -1,0 +1,9 @@
+series_type,title,altitude_ft,mach,point_label,range_nmi,bow_plus_payload_lb
+model,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",35000.0,0.7,Origin,0.0,59220.80542744051
+model,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",35000.0,0.7,Max Payload,401.3671875,59220.80542744051
+model,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",35000.0,0.7,Usable Fuel,2361.6219520568848,44220.80542744051
+model,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",35000.0,0.7,Ferry,2370.4339742660522,44220.80542744051
+published_reference,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",NaN,NaN,,0.0,71246.0
+published_reference,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",NaN,NaN,,950.0,71246.0
+published_reference,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",NaN,NaN,,1980.0,63314.0
+published_reference,"E175 with CFM56, Optimized Wing and Tail (radius 47 in.)",NaN,NaN,,2270.0,48758.0

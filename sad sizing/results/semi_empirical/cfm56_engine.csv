@@ -1,0 +1,7 @@
+metric,manufacturer
+static_thrust_lbf,27300
+static_bypass_ratio,5.1
+static_opr,32.7
+fan_diameter_in,61
+bare_engine_weight_lb,5359
+cruise_tsfc_lb_lbf_hr,0.545

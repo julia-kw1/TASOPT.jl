@@ -1,0 +1,8 @@
+algorithm = "NELDERMEAD"
+converged = true
+evaluations = 159
+feasible_saved = true
+maximum_height_ft = 25.0
+minimum_altitude_ft = 65000.0
+payload_tolerance_lb = 25.0
+status = "FTOL_REACHED"

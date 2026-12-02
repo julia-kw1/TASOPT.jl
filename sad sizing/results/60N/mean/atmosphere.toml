@@ -1,0 +1,4 @@
+scenario = "mean"
+latitude = "60N"
+csv_path = "c:\\Users\\Julia\\Documents\\TASOPT.jl\\data\\atmosphere\\60N\\tasopt_mean_atmosphere_60N.csv"
+csv_sha256 = "d7e5299f76695edaad005eb65af0dad353be00b2b19220c6565770d5c2964472"

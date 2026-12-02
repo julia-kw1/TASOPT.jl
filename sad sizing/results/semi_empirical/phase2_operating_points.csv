@@ -1,0 +1,6 @@
+condition,ceiling_ft,so2_payload_lb,tank_mass_lb,mach,fuel_lb_at_ceiling,range_nmi,cruise_cl,cruise_cd,cruise_lift_to_drag
+mean,,,,,,,,,
+hot,,,,,,,,,
+cold,,,,,,,,,
+max_pressure,,,,,,,,,
+min_pressure,,,,,,,,,

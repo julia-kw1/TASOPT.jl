@@ -1,0 +1,4 @@
+scenario = "cold"
+latitude = "60N"
+csv_path = "c:\\Users\\Julia\\Documents\\TASOPT.jl\\data\\atmosphere\\60N\\tasopt_cold_atmosphere_60N.csv"
+csv_sha256 = "2ae81358b92e32c28c44c4b4bd74656fa745e61b38268aa89f6d12f079759cd7"

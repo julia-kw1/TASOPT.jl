@@ -1,0 +1,370 @@
+# Nominal Phase 2.5 design input; operating performance is in the quicksave.
+["Aircraft Description"]
+aircraft_type = "Narrow Body Aircraft"
+description = """    This model file describes a basic single-aisle aircraft to \n    demonstrate how to define a model file. The contents of this file are \n    also loaded by the `TASOPT.jl` package as default if no other details are \n    provided by the user.\n    """
+is_sized = [false]
+name = "Phase 2.5 high-wing T-tail"
+
+[Fuel]
+fuel_density = 811.2
+fuel_enthalpy_vaporization = 0.0
+fuel_in_wing = true
+fuel_in_wingcen = true
+fuel_temp = 280.0
+fuel_type = "Jet-A"
+fuel_usability_factor = 0.95
+
+    [Fuel.Storage]
+
+[Fuselage]
+cabin_pressure = 75205.03615879624
+cabin_pressure_altitude = "8000.0 ft"
+
+    [Fuselage.Aero]
+    BLI_frac = 0.0
+    CL_zero_fuse_moment = 0.195
+    excrescence_drag_factor = 1.3
+    fuse_moment_volume_deriv = 24.824531436243625
+    wingbreak_fuse_overspeed = 0.014
+    wingroot_fuse_overspeed = 0.018
+    wingtip_fuse_overspeed = 0.0045
+
+    [Fuselage.Geometry]
+    HT_load_fuse_bend_relief = 0.4
+    Nwebs = 0
+    VT_load_fuse_bend_relief = 0.7
+    a_nose = 1.65
+    aisle_halfwidth = 0.2413
+    b_tail = 1.7
+    calculate_cabin_length = false
+    dRadius = 0.0
+    double_decker = false
+    floor_depth = 0.17779999999999999
+    floor_distance = "0 in"
+    front_seat_offset = "10 ft"
+    min_top_cabin_height = "2 m"
+    number_of_bubbles = 1
+    radius = 0.9146265314956704
+    rear_seat_offset = "5 ft"
+    seat_height = "45 in"
+    seat_pitch = 0.762
+    seat_width = 0.4826
+    tailcone_taper = 0.1
+    tapers_to = "point"
+    unit_load_device = "LD3"
+    x_APU = 13.91464154213681
+    x_HPE_sys = 9.27642769475787
+    x_cone_end = 12.3202555321003
+    x_end = 15.062599469363093
+    x_end_cylinder = 11.160702070255562
+    x_engines = 3.9528692264969845
+    x_fixed_weight = 2.4640511064200603
+    x_nose_tip = 0.0
+    x_pressure_shell_aft = 11.885422983908523
+    x_pressure_shell_fwd = 2.0292185582282842
+    x_start_cylinder = 2.1451739044127582
+    y_critical_engines = 2.4146265314956703
+    y_offset = 0.0
+
+    [Fuselage.Weights]
+    APU_weight_fraction = 0.0
+    HPE_sys_weight_fraction = 0.022
+    add_payload_weight_fraction = 0.0
+    additional = 0.25
+    fixed_weight = 4448.222000000001
+    floor_weight_per_area = 60.0
+    frame = 0.25
+    seat_weight_fraction = 0.0
+    stringer = 0.35
+    window_insul_per_area = 22.0
+    window_per_length = 0.0
+
+[LandingGear]
+LG_main_number_struts = 2
+LG_main_weight_fraction = 0.04360466929849149
+LG_main_wheels_per_strut = 2
+LG_nose_number_struts = 1
+LG_nose_weight_fraction = 0.009470554431681898
+LG_nose_wheels_per_strut = 2
+engine_ground_clearance = "23 in"
+landing_gear_model = "mass_fractions"
+tailstrike_angle = "10 deg"
+wing_dihedral_angle = "6 deg"
+x_main_landing_gear_offset = 0.4660686641791501
+x_nose_landing_gear = 4.202590007554645
+y_main_landing_gear_halfspan_fraction = 0.2
+
+[Mission]
+N_missions = 1
+Nlift = 3.2
+Vne = 77.1666666666
+exit_limit = 2
+fuel_reserves = 0.05
+max_pax = 17.856198846172216
+max_payload = 13700.434913787305
+payload = 13700.434913787305
+range = 1.8372773297630562e6
+weight_per_pax = 767.264916336
+
+    [Mission.Climb]
+    minimum_top-of-climb_gradient = 0.015
+
+    [Mission.Cruise]
+    cruise_CL = 0.9469980129432943
+    cruise_alt = 20116.8
+    cruise_mach = 0.4712164567727952
+
+    [Mission.Descent]
+    descent_angle_bottom-of-descent = -0.017453292519943295
+    descent_angle_top-of-descent = -0.017453292519943295
+
+    [Mission.Takeoff]
+    CD_dead_engine = 0.5
+    CD_landing_gear = 0.015
+    CD_spoilers = 0.11
+    CL_max_perp = 2.25
+    Nland = 6.5
+    braking_resistance_coeff = 0.35
+    max_balanced_field_length = 1767.8400000000001
+    rolling_resistance_coeff = 0.027
+    takeoff_T = 288.2
+    takeoff_alt = 0.0
+    takeoff_obstacle_height = 10.668000000000001
+
+[Options]
+engine_location = "wing"
+prop_sys_arch = "TF"
+
+[Propulsion]
+T_max_metal = 1280.0
+Tt4_cruise = 1550.3535861081548
+Tt4_frac_bottom_of_climb = 0.24556782425769155
+Tt4_frac_top_of_climb = 3.7998933972644373
+Tt4_takeoff = 1356.9932091341293
+core_in_clean_flow = true
+number_of_engines = 2.0
+
+    [Propulsion.Combustor]
+    combustion_efficiency = 0.98
+
+    [Propulsion.Cooling]
+    HPT_efficiency_derivative_with_cooling = 0.0
+    M41 = 0.9
+    M_turbine_blade_exit = 1.0
+    St = 0.09
+    baseline_cooling_fraction = 0.0
+    cooling_air_V_ratio = 0.15
+    e_film_cooling = 0.7
+    hot_streak_T_allowance = 200.0
+    t_film_cooling = 0.3
+
+    [Propulsion.HeatExchangers]
+
+    [Propulsion.Nacelles]
+    nacelle_local_velocity_ratio = 1.02
+    nacelle_pylon_wetted_area_ratio = 16.0
+
+    [Propulsion.Nozzles.core_nozzle_area]
+    climbend = 1.0
+    climbstart = 1.0
+    cutback = 1.0
+    descentend = 1.0
+    descentstart = 1.0
+    rotation = 1.0
+    static = 1.0
+
+    [Propulsion.Nozzles.fan_nozzle_area]
+    climbend = 1.0
+    climbstart = 1.0
+    cutback = 1.0
+    descentend = 1.0
+    descentstart = 1.0
+    rotation = 1.0
+    static = 1.0
+
+    [Propulsion.Offtakes]
+    LPC_mass_offtake_per_max_mass = 0.0
+    LPC_mass_offtake_per_pax = 0.0
+    Low_spool_power_offtake_per_max_mass = 0.0
+    Low_spool_power_offtake_per_pax = 0.0
+    Pt_offtake_air = 30000.0
+    Tt_offtake_air = 300.0
+
+    [Propulsion.Turbomachinery]
+    BPR = 8.006868500271958
+    FPR0 = 0.0
+    Fan_PR = 1.60041969595907
+    HPC_eta_poly = 0.87
+    HPT_eta_poly = 0.92
+    HTR_HPC = 0.8
+    HTR_LPC = 0.6
+    HTR_fan = 0.3
+    Kf_polyeff = 0.0
+    LPC_PR = 1.5
+    LPC_eta_poly = 0.88
+    LPT_eta_poly = 0.92
+    M2 = 0.5
+    M25 = 0.5
+    OPR = 24.85256403998917
+    burner_PR = 0.97
+    core_nozzle_PR = 0.989
+    diffuser_PR = 0.998
+    fan_eta_poly = 0.8948
+    fan_nozzle_PR = 0.98
+    gear_ratio = 1.0
+    high_spool_loss = 0.022
+    low_spool_loss = 0.01
+
+    [Propulsion.Weight]
+    engine_access_weight_fraction = 0.0
+    pylon_weight_fraction = 0.0
+    weight_model = "fitzgerald_basic"
+
+[Sizing]
+initial_mtow_lb = 17541.006833869193
+structural_density_factor = 0.85
+
+[Stabilizers]
+Re_ref = 1.0e7
+excrescence_drag_factor = 1.15
+lowspeed_cdf = 0.007
+lowspeed_cdp = 0.0035
+
+    [Stabilizers.Htail]
+    AR_Htail = 5.469510629512371
+    CD_Htail_from_center = 0.1
+    CLh_at_max_forward_CG = -0.7
+    CLh_max = 2.0
+    CLh_spec = -0.02
+    SM_min = 0.061
+    Vh = 0.5008845631216948
+    added_weight_fraction = 0.4
+    box_height_chord = 0.1
+    box_width_to_chord = 0.45
+    center_box_halfspan = 0.0
+    downwash_factor = 0.6
+    max_tail_download = -0.5
+    multi_section = false
+    nacelle_lift_curve_slope = 3.8
+    number_Htails = 2.0
+    opt_move_wing = "fixed"
+    opt_sizing = "fixed_Vh"
+    sweep = 30.0
+    taper = 0.35
+    web_height_hbox = 0.75
+    x_Htail = 13.104461538345891
+    z_Htail = 5.487578511773611
+
+    [Stabilizers.Vtail]
+    AR_Vtail = 1.5780816668579067
+    CLv_at_engine_out = 0.5
+    CLv_max = 2.6
+    Vv = 0.030558152166161753
+    added_weight_fraction = 0.3
+    box_height_chord = 0.12
+    box_width_to_chord = 0.5
+    center_box_halfspan = 0.0
+    number_Vtails = 1.0
+    opt_sizing = "fixed_Vv"
+    sweep = 0.0
+    taper = 0.25
+    web_height_hbox = 0.75
+    x_Vtail = 13.104461538345891
+
+[Structures]
+E_struts = 6.894757889515779e10
+E_wing_spar_cap = 6.894757889515779e10
+bending_material = "TASOPT-Al"
+bending_max_avg_stress = 1.1
+bending_safety_factor = 1.5
+caps_material = "TASOPT-Al"
+caps_max_avg_stress = 1.1
+caps_safety_factor = 1.5
+cone_material = "TASOPT-Al"
+cone_max_avg_stress = 1.1
+cone_safety_factor = 2.0
+floor_material = "TASOPT-Al"
+floor_max_avg_stress = 1.1
+floor_safety_factor = 1.5
+fuse_shell_modulus_ratio = 1.0
+fuse_stringer_density = 2295.0
+sigma_caps = 2.0684848484848484e8
+sigma_fuse_bending = 2.0684848484848484e8
+sigma_fuse_skin = 1.0342424242424242e8
+sigma_struts = 2.0684848484848484e8
+skin_density = 2295.0
+skin_material = "TASOPT-Al"
+skin_max_avg_stress = 1.1
+skin_safety_factor = 3.0
+stress_factor = 0.9
+strut_density = 2295.0
+tau_webs = 2.0684848484848484e8
+webs_material = "TASOPT-Al"
+webs_max_avg_stress = 1.1
+webs_safety_factor = 1.5
+wing_tail_cap_density = 2295.0
+wing_tail_web_density = 2295.0
+
+[Wing]
+AR = 16.06453156057305
+airfoil = "C.air"
+box_width_to_chord = 0.5
+center_box_halfspan = 0.9146265314956704
+has_strut = false
+hweb_to_hbox = 0.75
+inner_panel_taper_ratio = 0.7862856809513455
+maxSpan = 51.816
+outer_panel_taper_ratio = 0.09723135513405765
+panel_break_location = 0.35
+root_thickness_to_chord = 0.1445906335932568
+spanbreak_thickness_to_chord = 0.14552480553875324
+spar_box_x_c = 0.4
+strut_local_velocity_ratio = 1.0
+strut_toc = 0.15
+sweep = 7.205327019614664
+x_wing_box = 4.9528692264969845
+z_strut = "154 in"
+z_wing = 0.9146265314956704
+
+    [Wing.Aero]
+    BLI_frac = 0.0
+    Re_ref = 2.0e7
+    Reynolds_scaling = -0.1
+    excrescence_drag_factor = 1.2
+    fuselage_lift_carryover_loss_factor = -0.2
+    lowspeed_cdf = 0.0085
+    lowspeed_cdp = 0.1
+    strut_Re_ref = 1.0e6
+    strut_lowspeed_cdf = 0.009
+    strut_lowspeed_cdp = 0.004
+    wing_tip_lift_rolloff_factor = -0.05
+
+        [Wing.Aero.Climb]
+        cls_clo = 1.201581918032771
+        clt_clo = 0.7578410353508114
+        cm_o = -0.06
+        cm_s = -0.06
+        cm_t = -0.06
+
+        [Wing.Aero.Landing]
+        cls_clo = 1.1
+        clt_clo = 0.5
+        cm_o = -0.35
+        cm_s = -0.35
+        cm_t = -0.02
+
+        [Wing.Aero.Takeoff]
+        cls_clo = 1.3
+        clt_clo = 0.8
+        cm_o = -0.2
+        cm_s = -0.2
+        cm_t = -0.02
+
+    [Wing.Weightfracs]
+    aileron = 0.04
+    attachments = 0.04
+    flap = 0.2
+    leading_trailing_edge = 0.1
+    ribs = 0.15
+    slat = 0.1
+    spoilers = 0.02

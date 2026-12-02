@@ -1,0 +1,4 @@
+scenario = "max_pressure"
+latitude = "60N"
+csv_path = "c:\\Users\\Julia\\Documents\\TASOPT.jl\\data\\atmosphere\\60N\\tasopt_max_p_atmosphere_60N.csv"
+csv_sha256 = "fd2e755c2346052aeb39d848053d2babb09f5605f9f7ccdc305e891303873821"

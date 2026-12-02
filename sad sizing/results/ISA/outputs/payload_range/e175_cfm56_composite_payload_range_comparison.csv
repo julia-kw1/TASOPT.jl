@@ -1,0 +1,13 @@
+series_type,title,altitude_ft,mach,point_label,range_nmi,bow_plus_payload_lb
+model,"E175 with CFM56, Composites",35000.0,0.78,Origin,0.0,66848.6113078811
+model,"E175 with CFM56, Composites",35000.0,0.78,Max Payload,217.40341186523438,66848.6113078811
+model,"E175 with CFM56, Composites",35000.0,0.78,Usable Fuel,2442.392349243164,55256.7267235795
+model,"E175 with CFM56, Composites",35000.0,0.78,Ferry,2510.064125061035,51257.0390422561
+model,"E175 with CFM56, Composites",41000.0,0.78,Origin,0.0,67068.2109172561
+model,"E175 with CFM56, Composites",41000.0,0.78,Max Payload,267.58289337158203,67068.2109172561
+model,"E175 with CFM56, Composites",41000.0,0.78,Usable Fuel,2740.396499633789,55256.7267235795
+model,"E175 with CFM56, Composites",41000.0,0.78,Ferry,2854.010581970215,51257.0390422561
+published_reference,"E175 with CFM56, Composites",NaN,NaN,,0.0,71246
+published_reference,"E175 with CFM56, Composites",NaN,NaN,,950.0,71246
+published_reference,"E175 with CFM56, Composites",NaN,NaN,,1980.0,63314
+published_reference,"E175 with CFM56, Composites",NaN,NaN,,2270.0,48758

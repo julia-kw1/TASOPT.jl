@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Phase I sampled ceiling points for a 12.5 km mission at 60$^\circ$N}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrc}
+\hline
+ & \multicolumn{3}{c}{TASOPT} & Semi-empirical \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortstack{Mean \\\% change} \\
+\hline
+Ceiling [ft] & 41,297 & 41,539 & 41,230 & +23.68\% \\
+SO$_2$ payload [lbs] & 16,000 & 16,000 & 18,000 & 0.00\% \\
+Tank [lbs] & 737.7 & 737.7 & 830.0 & -43.85\% \\
+Mach & 0.70 & 0.71 & 0.71 & 0.00\% \\
+Mission fuel [lbs] & 14,726 & 15,332 & 15,348 & +0.54\% \\
+Mission range [nmi] & 1,837 & 1,918 & 1,969 & +8.40\% \\
+$L/D$ & 13.49 & 13.49 & 13.71 & -1.41\% \\
+\hline
+\end{tabular}
+\end{table}

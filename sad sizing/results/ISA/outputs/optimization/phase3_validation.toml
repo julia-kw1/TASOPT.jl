@@ -1,0 +1,11 @@
+climb_fpm = 534.7509226544512
+payload_lb = 1575.0
+syntax_passed = true
+oei_cl = 0.9529640270196676
+oei_cl_limit = 2.6
+static_margin = 0.13267818383164856
+evaluations = 60
+geometry_and_engine_checks_passed = true
+optimizer_lines = 262
+mach = 0.4767164567727954
+altitude_ft = 66135.0

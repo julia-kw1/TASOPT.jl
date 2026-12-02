@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Aircraft weight limits and fuel capacity comparison across design phases.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\hline
+ & \multicolumn{3}{c}{Semi-empirical} & \multicolumn{3}{c}{TASOPT} \\
+\cline{2-4}\cline{5-7}
+Parameter & Phase 1 & Phase 2 & Phase 3 & Phase 1 & Phase 2 & Phase 3 \\
+\hline
+BOW [lbs] &  &  &  & 46,824.8 & 38,942.8 &  \\
+Maximum structural payload [lbs] &  &  &  & 30,190.7 & 11,000.0 &  \\
+Maximum usable fuel [lbs] &  &  &  & 20,696.1 & 40,420.1 &  \\
+\textbf{Design MTOW [lbs]} &  &  &  & 81,052.5 & 54,465.3 &  \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{Baseline BOW validation and component-weight distribution}
+\label{tab:baseline_mass_validation_comparison}
+\small
+\begin{tabular}{lcc}
+\hline
+\textbf{Component} & \textbf{Semi-empirical [lbs]} & \textbf{TASOPT [lbs]} \\
+\hline
+Fuselage & 8,078.6 & 8,127.6 \\
+Wing & 7,766.7 & 8,060.9 \\
+Horizontal and vertical tails & 1,932.2 & 1,965.7 \\
+Engines & 6,097.7 & 5,415.2 \\
+Nacelle & 1,356.0 & 1,460.3 \\
+Landing gear & 3,397.8 & 3,726.1 \\
+Electrical system & 1,548.6 & 1,783.2 \\
+APU & 598.9 & 592.0 \\
+Furnishings, systems, installations & 15,815.2 & 16,918.7 \\
+\hline
+\textbf{Total BOW} & \textbf{46,591.7} & \textbf{48,049.6} \\
+\textbf{Reference BOW error [\%]} & \textbf{-1.70} & \textbf{1.37} \\
+\hline
+\textbf{Design payload} & \textbf{14,489.0} & \textbf{14,489.0} \\
+\textbf{Design fuel (including reserve)} & \textbf{20,785.0} & \textbf{18,513.9} \\
+\textbf{Maximum usable fuel} & \textbf{20,785.0} & \textbf{20,696.1} \\
+\textbf{Maximum takeoff weight} & \textbf{81,865.7} & \textbf{81,052.5} \\
+\textbf{Reference MTOW error [\%]} & \textbf{-0.98} & \textbf{-1.96} \\
+\hline
+\end{tabular}
+\end{table}

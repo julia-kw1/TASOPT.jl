@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Baseline E175 geometry comparison.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\hline
+Parameter & Reference & TASOPT \\
+\hline
+Wing reference area, $S$ [ft$^2$] & 782.8 & 785.0 \\
+Aspect ratio, $AR$ & 8.830 & 8.797 \\
+Wing span, $b$ [ft] & 83.14 & 83.10 \\
+Wing sweep [$^\circ$] & 26.29 & 22.67 \\
+Average taper ratio & 0.410 & 0.425 \\
+Horizontal tail area [ft$^2$] & 250.3 & 231.4 \\
+Vertical tail area [ft$^2$] & 174.4 & 189.5 \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,7 @@
+mach,so2_payload_lb,ceiling_ft,engine_deck_lookup
+0.45,0.0,72625.0,interpolation; nearest valid row for gaps; thrust capped at available
+0.45,500.0,71101.5625,interpolation; nearest valid row for gaps; thrust capped at available
+0.45,1000.0,69718.75,interpolation; nearest valid row for gaps; thrust capped at available
+0.5,0.0,74000.0,interpolation; nearest valid row for gaps; thrust capped at available
+0.5,500.0,73687.5,interpolation; nearest valid row for gaps; thrust capped at available
+0.5,1000.0,72562.5,interpolation; nearest valid row for gaps; thrust capped at available

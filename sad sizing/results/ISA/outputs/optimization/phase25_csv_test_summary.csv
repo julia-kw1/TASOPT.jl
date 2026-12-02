@@ -1,0 +1,14 @@
+case,evaluations,feasible,best_so2_lb
+bodies,18,3,1500.0
+climb_margin,6,0,0.0
+continuation,6,0,0.0
+continuity,6,0,0.0
+cycles,9,0,0.0
+final_optimizer,499,348,2661.0864410365602
+first_optimizer,29,22,1250.0
+gas_diagnostics,18,0,0.0
+input_replay,1,1,2661.0864410365593
+mach_sensitivity,6,0,0.0
+ratings,18,0,0.0
+refined_optimizer,49,24,1286.028150274851
+reuse_diagnostics,12,0,0.0

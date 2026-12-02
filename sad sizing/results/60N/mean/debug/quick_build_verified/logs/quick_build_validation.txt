@@ -1,0 +1,36 @@
+Quick SAD build validation - 2026-11-05
+
+Atmosphere: 60N / mean
+CSV: data/atmosphere/60N/tasopt_mean_atmosphere_60N.csv
+
+Requested models built, saved, and reloaded:
+  hybrid
+  hybrid_no_interior
+  hybrid_reduced_radius_composite_no_interior
+  wing_optimized
+
+Missing prerequisites were built automatically in this case:
+  hybrid_composite_no_interior
+  hybrid_reduced_radius_no_interior
+ISA E175 and B737 baseline models were loaded without rebuilding them.
+
+Debug limits:
+  Wing optimizer: 10 evaluations, one pass, 40,000-45,000 ft.
+  Radius trade: 41 and 47 in, one 10,000-lb SO2 payload; 2 grid points.
+  Radius ceiling search capped at 45,000 ft; coarse 500-ft ceiling tolerance.
+  No payload/Mach sweep, payload/range study, engine deck, or figure run.
+
+PASS: All four requested quicksaves contain finite parameters and positive MTOW.
+PASS: Their saved cruise T, p, and density match the selected 60N CSV.
+PASS: Feasible wing model saved within the 10-evaluation budget.
+PASS: Two-row radius table and seven-row configuration summary exported.
+PASS: 114 Julia source/workflow/test files passed syntax checks.
+PASS: 496 focused regression assertions, including missing dependencies,
+      isolated paths, configured wing bounds, and capped radius searches.
+PASS: BUILD_MODELS list and the VS Code || isinteractive() guard preserved.
+
+The native test process reused the existing sysimage with current modified
+source and aero exports reloaded before running the workflow. Normal result
+folders were not overwritten. All artifacts here are debug results, not a
+converged optimization or a resolved radius trade. Summary ceiling/sweep fields
+are blank because no payload/Mach sweep was requested.
