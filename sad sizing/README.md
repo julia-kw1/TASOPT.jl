@@ -314,10 +314,10 @@ the one with the highest service ceiling at the design SO2 payload; lower MTOW
 breaks ties within the altitude-search tolerance. The downstream payload-Mach
 sweep also treats its payload grid as SO2 mass and adds the corresponding tank
 mass before each mission evaluation. Liquid properties are specified at 303.15 K
-with 4% ullage. The design pressure is the NIST Antoine-correlation saturation
-pressure plus 5 bar. The aluminum barrel and hemispherical heads are sized from
-their pressure membrane stresses using the configured allowable stress and weld
-efficiency. The aspect ratio increases from its configured minimum when required
+with 4% ullage. The nominal design pressure is the supplied 4.7486 bar saturation
+pressure plus 5 bar. The barrel and hemispherical heads use one wall thickness
+from the Python solver's Lamé stresses and von Mises criterion. The aspect ratio
+increases from its configured minimum when required
 to satisfy fuselage diameter and radial clearance. Tank mass is bare shell mass;
 no installation allowance is applied.
 

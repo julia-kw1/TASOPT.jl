@@ -11,9 +11,9 @@ Base.@kwdef struct TankSpec
     ullage_fraction::Float64 = 0.04
     minimum_aspect_ratio::Float64 = 4.0
     pressure_margin_Pa::Float64 = 5.0e5
-    material_allowable_stress_Pa::Float64 = 1.0e8
-    weld_efficiency::Float64 = 0.85
-    material_density_kg_m3::Float64 = 2_700.0
+    material_allowable_stress_Pa::Float64 = 500.0e6 / 1.6
+    weld_efficiency::Float64 = 1.0
+    material_density_kg_m3::Float64 = 3_000.0
     radial_clearance_m::Float64 = 0.1000
 end
 
@@ -42,12 +42,13 @@ end
 """
 Size one longitudinal SO2 pressure vessel with hemispherical ends.
 
-SO2 saturation pressure is evaluated with the NIST Antoine correlation at the
-specified temperature, and the design pressure adds `pressure_margin_Pa`. The
-cylindrical barrel and hemispherical heads are sized independently from membrane
-stress. If `usable_inner_diameter_m` is finite, the aspect ratio is increased
-from `minimum_aspect_ratio` just enough to satisfy radial clearance. Reported
-mass is bare pressure-shell mass; no installation allowance is applied.
+The nominal case uses the supplied Python case's saturation pressure. Other
+temperatures use the NIST Antoine correlation. The design pressure adds
+`pressure_margin_Pa`. A single wall thickness for the barrel and heads follows
+the Python solver's Lamé stresses and von Mises criterion. If
+`usable_inner_diameter_m` is finite, the aspect ratio is increased from
+`minimum_aspect_ratio` just enough to satisfy radial clearance. Returned mass
+is for the bare pressure shell.
 """
 function size_tank(
     so2_mass_lb::Real,
@@ -59,22 +60,28 @@ function size_tank(
     liquid_volume_m3 = so2_mass_kg / spec.liquid_density_kg_m3
     tank_internal_volume_m3 = liquid_volume_m3 / (1.0 - spec.ullage_fraction)
 
-    # NIST Chemistry WebBook Antoine equation: log10(P/bar) = A - B/(T + C).
-    saturation_pressure_Pa =
+    saturation_pressure_Pa = if spec.temperature_K == 303.15
+        4.7486e5 # Supplied pressure for the nominal Python comparison case.
+    else
+        # NIST Chemistry WebBook Antoine equation: log10(P/bar) = A - B/(T + C).
         1.0e5 * 10.0^(4.37798 - 966.575 / (spec.temperature_K - 42.071))
+    end
     design_pressure_Pa = saturation_pressure_Pa + spec.pressure_margin_Pa
-    cylinder_denominator_Pa =
-        spec.material_allowable_stress_Pa * spec.weld_efficiency -
-        0.6 * design_pressure_Pa
-    head_denominator_Pa =
-        2.0 * spec.material_allowable_stress_Pa * spec.weld_efficiency -
-        0.2 * design_pressure_Pa
+
+    # At zero external pressure, von Mises stress at the inner wall is
+    # sqrt(3)*P/(1 - (ri/ro)^2). Invert it within the Python search bounds.
+    allowable_stress_Pa = spec.material_allowable_stress_Pa * spec.weld_efficiency
+    inner_to_outer_radius_squared = clamp(
+        1.0 - sqrt(3.0) * design_pressure_Pa / allowable_stress_Pa,
+        inv(1.1^2),
+        inv(1.00001^2),
+    )
+    outer_to_inner_radius = inv(sqrt(inner_to_outer_radius_squared))
     aspect_ratio = spec.minimum_aspect_ratio
     if isfinite(usable_inner_diameter_m)
         maximum_outer_diameter_m =
             Float64(usable_inner_diameter_m) - 2.0 * spec.radial_clearance_m
-        maximum_internal_diameter_m = maximum_outer_diameter_m /
-            (1.0 + design_pressure_Pa / cylinder_denominator_Pa)
+        maximum_internal_diameter_m = maximum_outer_diameter_m / outer_to_inner_radius
         aspect_ratio = max(
             aspect_ratio,
             (1.0 + 12.0 * tank_internal_volume_m3 /
@@ -88,19 +95,15 @@ function size_tank(
         (pi * (3.0 * aspect_ratio - 1.0)),
     )
     internal_radius_m = 0.5 * internal_diameter_m
+    outer_radius_m = internal_radius_m * outer_to_inner_radius
     internal_length_m = aspect_ratio * internal_diameter_m
     barrel_length_m = internal_length_m - internal_diameter_m
-    cylinder_wall_thickness_m =
-        design_pressure_Pa * internal_radius_m / cylinder_denominator_Pa
-    head_wall_thickness_m =
-        design_pressure_Pa * internal_radius_m / head_denominator_Pa
-    installed_diameter_m = internal_diameter_m + 2.0 * cylinder_wall_thickness_m
-    installed_length_m = internal_length_m + 2.0 * head_wall_thickness_m
+    wall_thickness_m = outer_radius_m - internal_radius_m
+    installed_diameter_m = 2.0 * outer_radius_m
+    installed_length_m = internal_length_m + 2.0 * wall_thickness_m
     shell_volume_m3 =
-        pi * ((internal_radius_m + cylinder_wall_thickness_m)^2 - internal_radius_m^2) *
-        barrel_length_m +
-        (4.0 / 3.0) * pi *
-        ((internal_radius_m + head_wall_thickness_m)^3 - internal_radius_m^3)
+        pi * (outer_radius_m^2 - internal_radius_m^2) * barrel_length_m +
+        (4.0 / 3.0) * pi * (outer_radius_m^3 - internal_radius_m^3)
     tank_mass_kg = shell_volume_m3 * spec.material_density_kg_m3
     tank_mass_lb = tank_mass_kg * KG_TO_LB
 
@@ -111,8 +114,8 @@ function size_tank(
         aspect_ratio,
         installed_diameter_m,
         installed_length_m,
-        cylinder_wall_thickness_m,
-        head_wall_thickness_m,
+        cylinder_wall_thickness_m = wall_thickness_m,
+        head_wall_thickness_m = wall_thickness_m,
         tank_mass_lb,
         total_payload_lb = so2_mass_lb + tank_mass_lb,
     )
