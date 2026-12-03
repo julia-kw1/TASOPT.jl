@@ -28,7 +28,8 @@ settings =
     payload_max_lb=maximum(payload_values_lb),
     altitude_initial_upper_ft=45_500.0, 
     altitude_search_limit_ft=70_000.0,
-    altitude_lower_ft=35_000.0)
+    altitude_lower_ft=35_000.0,
+    ps_altitude_ft=65_000.0)
 
 ParallelPayloadMach.run(models; latitudes, scenarios, payload_values_lb, mach_values,
     settings, worker_count, model_directory, results_root)

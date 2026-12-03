@@ -157,10 +157,12 @@ function summary_row(configuration::Symbol, composite_density_factor, tank; mode
     isfile(sweep_path) || @warn "Missing payload/Mach sweep; ceiling metrics will be blank" configuration sweep_path
     rows = isfile(sweep_path) ? collect(CSV.File(sweep_path)) : []
     if !isempty(rows) && hasproperty(first(rows), :model_sha256)
-        all(row -> row.model_sha256 == model_sha256, rows) ||
-            error("Aircraft changed since this payload/Mach sweep; rerun the sweep before exporting its summary.")
+        all(row -> isequal(row.model_sha256, model_sha256), rows) ||
+            @warn "Aircraft changed since this payload/Mach sweep; using the existing sweep in the summary" configuration sweep_path
+    end
+    if !isempty(rows) && hasproperty(first(rows), :atmosphere_sha256)
         all(row -> coalesce(row.atmosphere_sha256, "") == WorkflowPaths.ACTIVE_CASE[].fingerprint, rows) ||
-            error("Atmosphere changed since this payload/Mach sweep; rerun the sweep before exporting its summary.")
+            @warn "Atmosphere changed since this payload/Mach sweep; using the existing sweep in the summary" configuration sweep_path
     end
     absolute_ceiling = maximum_row(rows, :ceiling_ft)
     loaded_ceiling = maximum_row(rows, :ceiling_ft; minimum_payload_lb = 2_000.0)

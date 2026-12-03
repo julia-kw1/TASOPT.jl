@@ -29,6 +29,7 @@ Base.@kwdef struct Settings
     weight_tolerance_N::Float64 = 10.0
     mission_itermax::Int = 75
     ceiling_requires_mission_feasibility::Bool = true
+    climb_power::Union{Nothing,NTuple{2,Float64}} = nothing
     tank::SO2Payload.TankSpec = SO2Payload.TankSpec()
 end
 
@@ -51,14 +52,15 @@ function restore_mission!(ac, state)
     return ac
 end
 
-function mission_workspace(base, payload_lb, mach, settings; package=payload_package(base, payload_lb, settings))
+function mission_workspace(base, payload_lb, mach, settings;
+        package=payload_package(base, payload_lb, settings), climb_power=settings.climb_power)
     ac = deepcopy(base)
     ac.parg[igfTt4CL1], ac.parg[igfTt4CLn] =
         TASOPT.climb_temperature_fractions(base, min(size(base.pare, 3), 2))
     ac.parg[igfreserve] = settings.fuel_reserve_fraction
     @views ac.pare[:, :, 2] .= ac.pare[:, :, 1]
     initial = mission_state(ac)
-    return (; base, payload_lb, mach, settings, package, ac, initial,
+    return (; base, payload_lb, mach, settings, package, climb_power, ac, initial,
         warm_starts=Dict{Float64,typeof(initial)}())
 end
 
@@ -145,11 +147,14 @@ function save_sweep_data_csv(
     cruise_cd,
     cruise_tsfc_lb_lbf_hr,
     specific_excess_power_fpm,
+    ceiling_takeoff_weight_lb,
     ceiling_fuel_lb,
     ceiling_mtow_margin_lb,
     ceiling_toc_roc_fpm,
     ceiling_total_range_nmi,
     ceiling_cruise_range_nmi,
+    ceiling_mission_duration_s,
+    ceiling_cruise_duration_s,
     ceiling_thrust_lbf,
     ceiling_drag_lbf,
     payload_packages;
@@ -166,7 +171,7 @@ function save_sweep_data_csv(
         tank = package.tank
         fit = package.fit
         push!(rows, (
-            schema_version = 8,
+            schema_version = 9,
             configuration = String(configuration),
             input_file = basename(config.input_file),
             model_sha256,
@@ -187,6 +192,8 @@ function save_sweep_data_csv(
             configured_mach_max = settings.mach_max,
             range_nmi = ceiling_total_range_nmi[j, i],
             cruise_range_nmi = ceiling_cruise_range_nmi[j, i],
+            mission_duration_s_at_ceiling = ceiling_mission_duration_s[j, i],
+            cruise_duration_s_at_ceiling = ceiling_cruise_duration_s[j, i],
             fuel_reserve_fraction = settings.fuel_reserve_fraction,
             service_ceiling_roc_fpm = settings.minimum_roc_fpm,
             altitude_tolerance_ft = settings.altitude_tolerance_ft,
@@ -224,6 +231,7 @@ function save_sweep_data_csv(
             cruise_cd = cruise_cd[j, i],
             cruise_tsfc_lb_lbf_hr = cruise_tsfc_lb_lbf_hr[j, i],
             specific_excess_power_fpm = specific_excess_power_fpm[j, i],
+            takeoff_weight_lb_at_ceiling = ceiling_takeoff_weight_lb[j, i],
             fuel_lb_at_ceiling = ceiling_fuel_lb[j, i],
             mtow_margin_lb_at_ceiling = ceiling_mtow_margin_lb[j, i],
             toc_roc_fpm_at_ceiling = ceiling_toc_roc_fpm[j, i],
@@ -279,7 +287,8 @@ end
 One second of padding gives the solver a positive cruise segment even at zero
 payload. Failure returns false so the sweep can mark the point unavailable.
 """
-function fly_dispersion_mission!(ac, duration_s, settings::Settings; match_cruise = true)
+function fly_dispersion_mission!(ac, duration_s, settings::Settings;
+        match_cruise=true, climb_power=settings.climb_power)
     isfinite(duration_s) && duration_s >= 0.0 || return false
     for adjustment in 1:(match_cruise ? 5 : 1)
         range_m = ac.parm[imRange, 2]
@@ -289,7 +298,8 @@ function fly_dispersion_mission!(ac, duration_s, settings::Settings; match_cruis
                 TASOPT.fly_mission!(ac, 2; atmos_profile = WorkflowPaths.atmos_profile(),
                     itermax = settings.mission_itermax,
                     initializes_engine = false,
-                    opt_prescribed_cruise_parameter = "altitude")
+                    opt_prescribed_cruise_parameter = "altitude",
+                    climb_power)
             end
         end
         match_cruise || return true
@@ -336,7 +346,7 @@ end
 
 function evaluate_mission(workspace, altitude_ft;
         minimum_roc_fpm=workspace.settings.minimum_roc_fpm, use_warm_start=true)
-    (; base, mach, settings, package) = workspace
+    (; base, mach, settings, package, climb_power) = workspace
     so2_payload_lb = workspace.payload_lb
     duration_s = dispersion_time_s(so2_payload_lb, settings)
     if !package.feasible
@@ -346,6 +356,7 @@ function evaluate_mission(workspace, altitude_ft;
             mtow_margin_lb = -Inf, total_thrust_available_lbf = NaN,
             drag_lbf = NaN, cruise_range_m = 0.0, fuel_N = Inf,
             takeoff_weight_N = Inf, total_range_nmi = NaN,
+            mission_duration_s = NaN, cruise_duration_s = NaN,
             reached_altitude_ft = 0.0,
             mission_completed = false, engine_converged = false, package)
     end
@@ -367,6 +378,8 @@ function evaluate_mission(workspace, altitude_ft;
     mtow_margin_lb = -Inf
     cruise_range_m = 0.0
     total_range_nmi = NaN
+    mission_duration_s = NaN
+    cruise_duration_s = NaN
     total_thrust_available_lbf = NaN
     drag_lbf = NaN
     warm_start_ft = min(altitude_ft, max(settings.altitude_lower_ft, 55_000.0))
@@ -392,7 +405,7 @@ function evaluate_mission(workspace, altitude_ft;
                     weight_N / (dynamic_pressure_Pa * ac.wing.layout.S)
 
                 if !fly_dispersion_mission!(ac, duration_s, settings;
-                    match_cruise = at_target)
+                    match_cruise = at_target, climb_power)
                     reason = "dispersion cruise duration/range did not converge at $step_altitude_ft ft"
                     break
                 end
@@ -430,6 +443,8 @@ function evaluate_mission(workspace, altitude_ft;
         cruise_range_m = ac.para[iaRange, ipcruisen, 2] -
             ac.para[iaRange, ipcruise1, 2]
         total_range_nmi = ac.parm[imRange, 2] / nmi_to_m
+        mission_duration_s = ac.para[iatime, ipdescentn, 2]
+        cruise_duration_s = ac.para[iatime, ipcruisen, 2] - ac.para[iatime, ipcruise1, 2]
         performance = ceiling_performance(ac)
         total_thrust_available_lbf = performance.total_thrust_available_lbf
         drag_lbf = performance.drag_lbf
@@ -452,7 +467,7 @@ function evaluate_mission(workspace, altitude_ft;
             average = ac
             average.parm[imWpay, 2] =
                 (package.tank.tank_mass_lb + 0.5 * so2_payload_lb) * lbf_to_N
-            matched = fly_dispersion_mission!(average, duration_s, settings)
+            matched = fly_dispersion_mission!(average, duration_s, settings; climb_power)
             engine_converged = sum(average.pare[ieConvFail, 1:ipcruisen, 2]) == 0.0
             average_cruise_fuel_N = cruise_fuel_N(average)
             if !matched || !engine_converged ||
@@ -471,6 +486,10 @@ function evaluate_mission(workspace, altitude_ft;
                     average.para[iaRange, ipcruise1, 2]
                 total_range_nmi += (average_range_m - cruise_range_m) / nmi_to_m
                 cruise_range_m = average_range_m
+                average_cruise_duration_s = average.para[iatime, ipcruisen, 2] -
+                    average.para[iatime, ipcruise1, 2]
+                mission_duration_s += average_cruise_duration_s - cruise_duration_s
+                cruise_duration_s = average_cruise_duration_s
                 cruise_cl = average.para[iaCL, ipcruise1, 2]
                 cruise_cd = average.para[iaCD, ipcruise1, 2]
                 cruise_tsfc_lb_lbf_hr = average.pare[ieTSFC, ipcruise1, 2] * 3600.0
@@ -495,13 +514,14 @@ function evaluate_mission(workspace, altitude_ft;
         fuel_lb, toc_roc_fpm, cruise_cl, cruise_cd, cruise_tsfc_lb_lbf_hr, mtow_margin_lb,
         total_thrust_available_lbf, drag_lbf,
         cruise_range_m, fuel_N, takeoff_weight_N = wto_N,
-        total_range_nmi, reached_altitude_ft,
+        total_range_nmi, mission_duration_s, cruise_duration_s, reached_altitude_ft,
         mission_completed, engine_converged, package)
 end
 
 """Own all cached states/results for exactly one aircraft, payload, Mach, and case."""
-function mission_evaluator(base, payload_lb, mach, settings; package=payload_package(base, payload_lb, settings))
-    workspace = mission_workspace(base, payload_lb, mach, settings; package)
+function mission_evaluator(base, payload_lb, mach, settings;
+        package=payload_package(base, payload_lb, settings), climb_power=settings.climb_power)
+    workspace = mission_workspace(base, payload_lb, mach, settings; package, climb_power)
     first_result = evaluate_mission(workspace, settings.altitude_lower_ft)
     results = Dict(settings.altitude_lower_ft => first_result)
     function evaluate(altitude_ft; minimum_roc_fpm=settings.minimum_roc_fpm)
@@ -583,6 +603,10 @@ function prepare_sweep(
     isnothing(mach_values) && error("Provide a Mach grid in run_sad_sizing.jl.")
     WorkflowPaths.check_altitude_range(0.0, settings.altitude_search_limit_ft * ft_to_m)
     config = active_configuration(configuration; model_directory)
+    climb_power = settings.climb_power
+    if isnothing(climb_power) && configuration === :wing_optimized
+        climb_power = (1.0, 0.0)
+    end
     model_sha256 = bytes2hex(open(sha256, config.input_file))
     base = ensure_off_design_mission!(TASOPT.quickload_aircraft(config.input_file))
     config = resolve_configuration_title(config, base)
@@ -607,12 +631,15 @@ function prepare_sweep(
         settings.dispersion_rate_kg_s, 100 * settings.fuel_reserve_fraction,
         settings.minimum_roc_fpm)
     println("  Full-payload climb/ceiling; half SO2 plus full tank for cruise fuel")
+    if !isnothing(climb_power)
+        println("  Climb turbine-temperature fractions (bottom, top) = $climb_power")
+    end
     config.model in (:phase25_grob,:phase3) &&
         println("  CSV approximation: nearest valid thrust/fuel for gaps; unavailable thrust is capped.")
     @printf("  Specific-excess-power reference altitude: %.0f ft\n",
         settings.ps_altitude_ft)
 
-    return (; config, model_sha256, base, settings, payload_lb, mach, payload_packages,
+    return (; config, model_sha256, base, settings, climb_power, payload_lb, mach, payload_packages,
         atmosphere=WorkflowPaths.ACTIVE_CASE[], results_dir=WorkflowPaths.RESULTS_DIRECTORY[],
         root=WorkflowPaths.result_root())
 end
@@ -637,7 +664,7 @@ end
 """Compute one Mach column without writing any files."""
 function run_column(sweep, current_mach)
     activate_sweep!(sweep)
-    (; config, base, settings, payload_lb, payload_packages, atmosphere) = sweep
+    (; config, base, settings, climb_power, payload_lb, payload_packages, atmosphere) = sweep
     @printf("  [%s/%s, %s] Mach %.2f\n", atmosphere.latitude,
         atmosphere.scenario, config.model, current_mach)
     rejected = findfirst(package -> !package.feasible, payload_packages)
@@ -645,7 +672,7 @@ function run_column(sweep, current_mach)
     column = map(1:last_payload) do i
         payload, package = payload_lb[i], payload_packages[i]
         ceiling = try_point(sweep, current_mach, payload, "ceiling") do
-            evaluate = mission_evaluator(base, payload, current_mach, settings; package)
+            evaluate = mission_evaluator(base, payload, current_mach, settings; package, climb_power)
             return (; evaluate, outcome=find_service_ceiling(evaluate, settings))
         end
         isnothing(ceiling) && return nothing
@@ -690,11 +717,14 @@ function finish_sweep(sweep, columns)
     cruise_cd = fill(NaN, length(mach), length(payload_lb))
     cruise_tsfc_lb_lbf_hr = fill(NaN, length(mach), length(payload_lb))
     specific_excess_power_fpm = fill(NaN, length(mach), length(payload_lb))
+    ceiling_takeoff_weight_lb = fill(NaN, length(mach), length(payload_lb))
     ceiling_fuel_lb = fill(NaN, length(mach), length(payload_lb))
     ceiling_mtow_margin_lb = fill(NaN, length(mach), length(payload_lb))
     ceiling_toc_roc_fpm = fill(NaN, length(mach), length(payload_lb))
     ceiling_total_range_nmi = fill(NaN, length(mach), length(payload_lb))
     ceiling_cruise_range_nmi = fill(NaN, length(mach), length(payload_lb))
+    ceiling_mission_duration_s = fill(NaN, length(mach), length(payload_lb))
+    ceiling_cruise_duration_s = fill(NaN, length(mach), length(payload_lb))
     ceiling_thrust_lbf = fill(NaN, length(mach), length(payload_lb))
     ceiling_drag_lbf = fill(NaN, length(mach), length(payload_lb))
     for (j, column) in pairs(columns)
@@ -706,11 +736,14 @@ function finish_sweep(sweep, columns)
                 cruise_cl[j, i] = outcome.result.cruise_cl
                 cruise_cd[j, i] = outcome.result.cruise_cd
                 cruise_tsfc_lb_lbf_hr[j, i] = outcome.result.cruise_tsfc_lb_lbf_hr
+                ceiling_takeoff_weight_lb[j, i] = weight_lb(outcome.result.takeoff_weight_N)
                 ceiling_fuel_lb[j, i] = outcome.result.fuel_lb
                 ceiling_mtow_margin_lb[j, i] = outcome.result.mtow_margin_lb
                 ceiling_toc_roc_fpm[j, i] = outcome.result.toc_roc_fpm
                 ceiling_total_range_nmi[j, i] = outcome.result.total_range_nmi
                 ceiling_cruise_range_nmi[j, i] = outcome.result.cruise_range_m / nmi_to_m
+                ceiling_mission_duration_s[j, i] = outcome.result.mission_duration_s
+                ceiling_cruise_duration_s[j, i] = outcome.result.cruise_duration_s
                 ceiling_thrust_lbf[j, i] = outcome.result.total_thrust_available_lbf
                 ceiling_drag_lbf[j, i] = outcome.result.drag_lbf
             end
@@ -730,11 +763,14 @@ function finish_sweep(sweep, columns)
         cruise_cd,
         cruise_tsfc_lb_lbf_hr,
         specific_excess_power_fpm,
+        ceiling_takeoff_weight_lb,
         ceiling_fuel_lb,
         ceiling_mtow_margin_lb,
         ceiling_toc_roc_fpm,
         ceiling_total_range_nmi,
         ceiling_cruise_range_nmi,
+        ceiling_mission_duration_s,
+        ceiling_cruise_duration_s,
         ceiling_thrust_lbf,
         ceiling_drag_lbf,
         payload_packages;
@@ -747,8 +783,9 @@ function finish_sweep(sweep, columns)
     println("Saved sweep data to: $data_path")
     return (; payload_lb, so2_payload_lb = payload_lb, mach, ceiling_ft, cruise_cl, cruise_cd,
         cruise_tsfc_lb_lbf_hr,
-        specific_excess_power_fpm, ceiling_fuel_lb, ceiling_mtow_margin_lb,
+        specific_excess_power_fpm, ceiling_takeoff_weight_lb, ceiling_fuel_lb, ceiling_mtow_margin_lb,
         ceiling_toc_roc_fpm, ceiling_total_range_nmi, ceiling_cruise_range_nmi,
+        ceiling_mission_duration_s, ceiling_cruise_duration_s,
         ceiling_thrust_lbf, ceiling_drag_lbf,
         tank_mass_lb, total_payload_lb,
         tank_installed_diameter_m, tank_installed_length_m,
