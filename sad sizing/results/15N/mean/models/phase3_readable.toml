@@ -1,20 +1,20 @@
 # Inspection export; load the quicksave to retain the fixed CSV engine.
 [Wing]
 spar_box_x_c = 0.4
-x_wing_box = 8.447328162712125
+x_wing_box = 8.419526562663112
 maxSpan = 51.816
 hweb_to_hbox = 0.75
-outer_panel_taper_ratio = 0.36895690219365584
-sweep = 2.6133238162302863
-panel_break_location = 0.32081961838680495
+outer_panel_taper_ratio = 0.3636108199570728
+sweep = 2.5297373948818054
+panel_break_location = 0.32139103758679466
 box_width_to_chord = 0.5
-spanbreak_thickness_to_chord = 0.14391062128894158
+spanbreak_thickness_to_chord = 0.14272995264724284
 center_box_halfspan = 0.0015240000000000002
 has_strut = false
-AR = 15.372243263977538
-inner_panel_taper_ratio = 0.7881843194360538
-root_thickness_to_chord = 0.15446991072827856
-z_wing = 0.9633829963156479
+AR = 15.379099243756158
+inner_panel_taper_ratio = 0.7864536675383602
+root_thickness_to_chord = 0.1522521420393825
+z_wing = 0.9506669669533986
 
     [Wing.Weightfracs]
     spoilers = 0.02
@@ -53,10 +53,10 @@ z_wing = 0.9633829963156479
         cm_s = -0.2
 
         [Wing.Aero.Climb]
-        clt_clo = 0.5080713466226703
+        clt_clo = 0.5248307803941494
         cm_o = -0.06
         cm_t = -0.06
-        cls_clo = 1.0544081158555911
+        cls_clo = 1.0858432832340366
         cm_s = -0.06
 
 ["Aircraft Description"]
@@ -66,10 +66,10 @@ is_sized = [true]
 
 [Mission]
 N_missions = 1
-payload = 12340.851907756778
-max_pax = 16.084212434330155
+payload = 12689.976661657705
+max_pax = 16.53923748039656
 weight_per_pax = 767.264916336
-range = 1.8734574722458632e6
+range = 1.9051096571333306e6
 fuel_reserves = 0.05
 Nlift = 3.2
 Vne = 77.1666666666
@@ -95,9 +95,9 @@ Vne = 77.1666666666
     minimum_top-of-climb_gradient = 0.015
 
     [Mission.Cruise]
-    cruise_mach = 0.44336470892091817
-    cruise_CL = 0.8144745376112035
-    cruise_alt = 19870.82296726233
+    cruise_mach = 0.4444647342174406
+    cruise_CL = 0.8151474686533178
+    cruise_alt = 19871.81994581841
 
 [Fuselage]
 cabin_pressure = 75205.03615879624
@@ -107,7 +107,7 @@ cabin_pressure = 75205.03615879624
     excrescence_drag_factor = 1.3
     wingbreak_fuse_overspeed = 0.014
     wingroot_fuse_overspeed = 0.018
-    fuse_moment_volume_deriv = 36.38002180469497
+    fuse_moment_volume_deriv = 35.34216079013716
     wingtip_fuse_overspeed = 0.0045
     BLI_frac = 0.0
 
@@ -127,30 +127,30 @@ cabin_pressure = 75205.03615879624
     [Fuselage.Geometry]
     HT_load_fuse_bend_relief = 0.4
     a_nose = 1.65
-    x_cone_end = 16.27388518374848
-    x_end = 19.896260568178143
+    x_cone_end = 16.235382959907458
+    x_end = 19.84918820227745
     double_decker = false
     tapers_to = "point"
     VT_load_fuse_bend_relief = 0.7
-    x_pressure_shell_aft = 15.699512765498534
-    x_APU = 18.379917383998286
-    radius = 0.9633829963156479
-    y_critical_engines = 4.3931711226696235
+    x_pressure_shell_aft = 15.66236944367543
+    x_APU = 18.336432519424896
+    radius = 0.9506669669533986
+    y_critical_engines = 4.563734275268077
     seat_pitch = 0.762
     aisle_halfwidth = 0.2413
     calculate_cabin_length = false
-    x_start_cylinder = 3.029675233369304
-    x_engines = 6.340702293148568
-    x_HPE_sys = 12.253278255998856
+    x_start_cylinder = 3.0225073547291577
+    x_engines = 6.31959310378912
+    x_HPE_sys = 12.224288346283263
     seat_width = 0.4826
     tailcone_taper = 0.2
     y_offset = 0.0
     dRadius = 0.0
-    x_fixed_weight = 3.2547770367496978
+    x_fixed_weight = 3.247076591981493
     b_tail = 1.7
     floor_depth = 0.17779999999999999
-    x_pressure_shell_fwd = 2.4788251909385215
-    x_end_cylinder = 13.771251060769565
+    x_pressure_shell_fwd = 2.47296056296022
+    x_end_cylinder = 13.738669794223444
     Nwebs = 0
     x_nose_tip = 0.0
 
@@ -165,37 +165,37 @@ Re_ref = 1.0e7
     opt_move_wing = "fixed"
     nacelle_lift_curve_slope = 3.8
     downwash_factor = 0.6
-    AR_Htail = 3.413822064605658
-    sweep = 17.350634629567658
+    AR_Htail = 3.4870543450270333
+    sweep = 18.513778875905565
     opt_sizing = "fixed_Vh"
-    x_Htail = 18.64258966098265
+    x_Htail = 18.626741224575998
     SM_min = 0.02
     box_width_to_chord = 0.45
     added_weight_fraction = 0.4
-    Vh = 0.4232580876153394
+    Vh = 0.4399962628239715
     CD_Htail_from_center = 0.1
     CLh_max = 2.0
     center_box_halfspan = 0.0
     max_tail_download = -0.5
     CLh_spec = -0.02
     web_height_hbox = 0.75
-    z_Htail = 5.222467411541513
-    taper = 0.5843405398421322
+    z_Htail = 5.150278328017512
+    taper = 0.5808910978491847
 
     [Stabilizers.Vtail]
-    x_Vtail = 17.258694844347364
+    x_Vtail = 17.221542144663623
     box_height_chord = 0.12
-    Vv = 0.03471323585716638
+    Vv = 0.03444072395333129
     number_Vtails = 1.0
-    sweep = 16.645018569965863
+    sweep = 17.108724672080918
     opt_sizing = "fixed_Vv"
     box_width_to_chord = 0.5
     added_weight_fraction = 0.3
     center_box_halfspan = 0.0
     web_height_hbox = 0.75
     CLv_max = 2.8
-    AR_Vtail = 1.418736963598937
-    taper = 0.5440694708740245
+    AR_Vtail = 1.3849612923676062
+    taper = 0.5447048892244258
 
 [Fuel]
 fuel_type = "Jet-A"
@@ -307,7 +307,7 @@ number_of_engines = 2.0
     cooling_air_V_ratio = 0.15
 
 [Landing_gear]
-x_nose_landing_gear = 5.551221488800869
-LG_main_weight_fraction = 0.04539900999937086
+x_nose_landing_gear = 5.538087908838885
+LG_main_weight_fraction = 0.04564541187361308
 x_main_landing_gear_offset = 0.4660686641791501
-LG_nose_weight_fraction = 0.01392927871212481
+LG_nose_weight_fraction = 0.01402090162189725
