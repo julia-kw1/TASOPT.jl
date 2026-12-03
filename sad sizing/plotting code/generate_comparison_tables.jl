@@ -147,3 +147,6 @@ for (phase, latitude, stem) in TABLES
     write_table(phase, latitude, stem)
 end
 write_table(TABLES[2]...; ceiling_floor=41_000)
+
+# Generate the manuscript configuration and mission tables from the same saved runs.
+include(joinpath(@__DIR__, "generate_results_tables.jl"))

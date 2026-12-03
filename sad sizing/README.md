@@ -194,8 +194,8 @@ each selected case's `models` folder.
 Ceiling searches use a 100 ft altitude tolerance. Intermediate mission states and
 altitude results are reused only within one aircraft/payload/Mach evaluation;
 each new point and sweep starts with fresh caches. New CSVs save ceiling thrust
-and drag so summaries do not rerun those missions. Aircraft and atmosphere hashes
-prevent a summary from combining new sweep data with a changed model or profile.
+and drag so summaries do not rerun those missions. If the aircraft or atmosphere
+hash differs, the exporter warns and writes the summary using the existing sweep.
 Older CSVs retain the existing mission-based summary calculation.
 
 ## Repeating the wing optimization

@@ -42,6 +42,7 @@ PLOT_CONFIG = {
     "colormap": "viridis",
     "num_contour_levels": 13,
     "target_ceiling_ft": 41_000,
+    "phase3_target_ceiling_ft": 65_000,
 
     # X-Axis (Mach)
     "x_label": "Mach",
@@ -78,7 +79,7 @@ BUILD_CONFIG = {
     "phase3": {
         "file_prefix": "phase3",
         "title": "Phase III",
-        "ylim_by_lat": {"15N": (0, 2500)},
+        "ylim_by_lat": {"15N": (0, 3000)},
     },
 }
 
@@ -203,11 +204,11 @@ def annotate_build_peaks(ax, data: pd.DataFrame, payload_col: str,
         # Callout 1: Max ceiling at heaviest valid payload
         at_max_load = valid.loc[valid[payload_col] == valid[payload_col].max()]
         loaded_peak = at_max_load.loc[at_max_load["ceiling_ft"].idxmax()]
-        add_callout(
-            ax, loaded_peak["mach"], loaded_peak[payload_col],
-            f"{loaded_peak['ceiling_ft']:,.0f} ft\nat {loaded_peak[payload_col]:,.0f} lb",
-            color="black", above=False,
-        )
+        # add_callout(
+        #     ax, loaded_peak["mach"], loaded_peak[payload_col],
+        #     f"{loaded_peak['ceiling_ft']:,.0f} ft\nat {loaded_peak[payload_col]:,.0f} lb",
+        #     color="black", above=False,
+        # )
 
         # Callout 2: Overall (or 1000 lb reference) peak
         ref = valid.loc[valid[payload_col] == 1000] if latitude == "15N" else valid
@@ -224,12 +225,22 @@ def annotate_build_peaks(ax, data: pd.DataFrame, payload_col: str,
 
     if build_key == "hybrid_no_interior":
         target_ft = PLOT_CONFIG["target_ceiling_ft"]
-        valid = data.loc[np.isfinite(data["ceiling_ft"])]
-        if not valid.empty:
-            closest = valid.loc[(valid["ceiling_ft"] - target_ft).abs().idxmin()]
+        candidates = data.loc[data["ceiling_ft"].between(target_ft, target_ft + 500)]
+        if not candidates.empty:
+            selected = candidates.sort_values([payload_col, "ceiling_ft"], ascending=[False, True]).iloc[0]
             add_callout(
-                ax, closest["mach"], closest[payload_col],
-                f"{closest[payload_col]:,.0f} lb\nat {closest['ceiling_ft']:,.0f} ft",
+                ax, selected["mach"], selected[payload_col],
+                f"{selected[payload_col]:,.0f} lb\nat {selected['ceiling_ft']:,.0f} ft",
+                color="black", above=False,
+            )
+    if build_key == "phase3":
+        target_ft = PLOT_CONFIG["phase3_target_ceiling_ft"]
+        candidates = data.loc[data["ceiling_ft"].between(target_ft, target_ft + 500)]
+        if not candidates.empty:
+            selected = candidates.sort_values([payload_col, "ceiling_ft"], ascending=[False, True]).iloc[0]
+            add_callout(
+                ax, selected["mach"], selected[payload_col],
+                f"{selected[payload_col]:,.0f} lb\nat {selected['ceiling_ft']:,.0f} ft",
                 color="black", above=False,
             )
 
@@ -274,7 +285,7 @@ def plot_comparison(latitude: str, build_key: str):
             np.ma.masked_invalid(ceiling_grid.to_numpy().T),
             levels=levels,
             cmap=PLOT_CONFIG["colormap"],
-            corner_mask=False,
+            corner_mask=True,
         )
 
         custom_ylim = BUILD_CONFIG[build_key].get("ylim_by_lat", {}).get(latitude)
