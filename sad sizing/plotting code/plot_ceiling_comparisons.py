@@ -43,6 +43,7 @@ PLOT_CONFIG = {
     "num_contour_levels": 13,
     "target_ceiling_ft": 41_000,
     "phase3_target_ceiling_ft": 65_000,
+    "phase2_target_ceiling_ft": 61_000,
 
     # X-Axis (Mach)
     "x_label": "Mach",
@@ -235,6 +236,16 @@ def annotate_build_peaks(ax, data: pd.DataFrame, payload_col: str,
             )
     if build_key == "phase3":
         target_ft = PLOT_CONFIG["phase3_target_ceiling_ft"]
+        candidates = data.loc[data["ceiling_ft"].between(target_ft, target_ft + 500)]
+        if not candidates.empty:
+            selected = candidates.sort_values([payload_col, "ceiling_ft"], ascending=[False, True]).iloc[0]
+            add_callout(
+                ax, selected["mach"], selected[payload_col],
+                f"{selected[payload_col]:,.0f} lb\nat {selected['ceiling_ft']:,.0f} ft",
+                color="black", above=False,
+            )
+    if build_key == "wing_optimized":
+        target_ft = PLOT_CONFIG["phase2_target_ceiling_ft"]
         candidates = data.loc[data["ceiling_ft"].between(target_ft, target_ft + 500)]
         if not candidates.empty:
             selected = candidates.sort_values([payload_col, "ceiling_ft"], ascending=[False, True]).iloc[0]

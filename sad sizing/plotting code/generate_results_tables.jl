@@ -45,11 +45,15 @@ const WEIGHTS = (
     (:other_unallocated_weight_lb, "Sizing closure residual [lbs]", 1),
     (:bow_lb, raw"\textbf{Total BOW [lbs]}", 1),
 )
-const BUDGET = (
+const DESIGN_METRICS = (
     (:bow_lb, "BOW [lbs]", 1),
     (:structural_payload_limit_lb, "Maximum structural payload [lbs]", 1),
     (:usable_fuel_capacity_lb, "Usable fuel capacity [lbs]", 1),
     (:mtow_lb, raw"\textbf{Design MTOW [lbs]}", 1),
+    (:wing_area_ft2, raw"Wing area [ft$^2$]", 1),
+    (:wing_aspect_ratio, raw"Wing aspect ratio, $AR$", 2),
+    (:design_wing_loading_lb_ft2, raw"Wing loading [lb/ft$^2$]", 2),
+    (:static_thrust_to_weight, raw"Static thrust-to-weight, $T/W$", 3),
 )
 
 finite_value(value) = !ismissing(value) && isfinite(value)
@@ -95,6 +99,7 @@ function configuration(path)
         vertical_tail_area_ft2=ac.vtail.layout.S / TASOPT.ft_to_m^2,
         structural_payload_limit_lb=ac.parg[igWpaymax] / TASOPT.lbf_to_N,
         usable_fuel_capacity_lb=ac.parg[igWfmax] * ac.parg[igrWfmax] / TASOPT.lbf_to_N,
+        static_thrust_lbf=ac.parg[igneng] * ExportSummary.engine_point_metrics(ac, ipstatic).thrust_lbf_per_engine,
     )
     return merge(ExportSummary.weight_breakdown(ac), geometry)
 end
@@ -140,6 +145,7 @@ function semi_configuration(phase)
     limits = (;
         bow_lb,
         mtow_lb=value("weight.MTOW"),
+        static_thrust_lbf=value("powertrain.T_TO"),
         # The installed SO2 tank is already included in the reported BOW.
         structural_payload_limit_lb=value("weight.MZFW") - bow_lb,
         usable_fuel_capacity_lb=only(unique(row.fuel_capacity_lb for row in semi_sweep(phase))),
@@ -148,26 +154,43 @@ function semi_configuration(phase)
     return merge(geometry, components, limits)
 end
 
+function semi_phase3_design()
+    path = joinpath(DATA, "semi_phase3_saved_state.csv")
+    isfile(path) || return (;)
+    state = only(CSV.File(path))
+    @assert isapprox(state.AR, state.b_ft^2 / state.S_ref_ft2; rtol=1e-4) "Inconsistent semi-empirical wing geometry: $path"
+    return (mtow_lb=state.MTOW_lb, wing_area_ft2=state.S_ref_ft2, wing_aspect_ratio=state.AR)
+end
+
 function write_configurations()
     tasopt = (
         configuration(joinpath(RESULTS, "60N", "mean", "models", PHASE1 * ".toml")),
         configuration(joinpath(RESULTS, "15N", "mean", "models", PHASE2 * ".toml")),
         configuration(joinpath(RESULTS, "15N", "mean", "models", PHASE3 * "_quicksave.jld2")),
     )
-    columns = (semi_configuration(1), semi_configuration(2), (;), tasopt...)
+    semi = (semi_configuration(1), semi_configuration(2))
+    columns = (semi..., (;), tasopt...)
+    design_columns = map((semi..., semi_phase3_design(), tasopt...)) do column
+        mtow = get(column, :mtow_lb, missing)
+        merge(column, (
+            design_wing_loading_lb_ft2=mtow / get(column, :wing_area_ft2, missing),
+            static_thrust_to_weight=get(column, :static_thrust_lbf, missing) / mtow,
+        ))
+    end
     headers = ["Parameter", "Phase I", "Phase II", "Phase III", "Phase I", "Phase II", "Phase III"]
     groups = (raw" & \multicolumn{3}{c}{Semi-empirical} & \multicolumn{3}{c}{TASOPT}",
               raw"\cline{2-4}\cline{5-7}")
     zero_payload_fuel(ac) = number(ac.mtow_lb - ac.bow_lb, 1)
-    weight_note = raw"Semi-empirical BOW includes the installed SO$_2$ tank. Its structural payload limit is MZFW minus BOW. " *
+    design_note = raw"Wing loading and static $T/W$ use design MTOW. Static thrust is summed over all engines. " *
+        raw"Semi-empirical BOW includes the installed SO$_2$ tank. Its structural payload limit is MZFW minus BOW. " *
         "At zero payload, TASOPT design MTOW limits fuel to $(zero_payload_fuel(tasopt[2])) lb in Phase II and $(zero_payload_fuel(tasopt[3])) lb in Phase III."
-    for (name, title, metrics, note) in (
-        ("geometry", "geometry comparison", GEOMETRY, ""),
-        ("structural_weights", "component-weight buildup comparison", WEIGHTS,
+    for (name, title, metrics, table_columns, note) in (
+        ("geometry", "geometry comparison", GEOMETRY, columns, ""),
+        ("structural_weights", "component-weight buildup comparison", WEIGHTS, columns,
          raw"The installed SO$_2$ tank is included in semi-empirical systems and installations."),
-        ("weight_budget", "weight allocation and fuel capacity", BUDGET, weight_note),
+        ("weight_budget", "weights and sizing parameters", DESIGN_METRICS, design_columns, design_note),
     )
-        rows = [vcat(label, [number(get(column, key, missing), digits) for column in columns])
+        rows = [vcat(label, [number(get(column, key, missing), digits) for column in table_columns])
                 for (key, label, digits) in metrics]
         write_table(joinpath(RESULTS, "config", name * ".txt"),
             "Aircraft $title across design phases.", headers, rows; groups, note, label="tab:phase_$name")
@@ -242,6 +265,10 @@ function write_operating_points(phase, latitude, stem, suffix, caption;
         push!(notes, "Each column reports the highest sampled payload with a ceiling between $floor_ft and $upper_ft ft. Ties use the ceiling closest to $floor_ft ft.")
     end
     if phase == 3
+        if minimum_payload_lb > 0
+            push!(notes, raw"Each column reports the highest sampled ceiling with at least " *
+                number(minimum_payload_lb, 0) * raw" lb of SO$_2$ payload.")
+        end
         rates = unique(p.service_ceiling_roc_fpm for p in selected if p !== nothing)
         isempty(rates) || push!(notes, "The TASOPT sweep uses a service-ceiling climb-rate criterion of $(number(only(rates), 0)) ft/min.")
     elseif semi !== nothing
@@ -307,4 +334,7 @@ write_operating_points(2, "15N", PHASE2, "fixed_aircraft_ceiling",
 write_operating_points(3, "15N", PHASE3, "sampled_ceiling",
     raw"Phase III sampled ceiling points for a 65,000-ft mission at 15$^\circ$N";
     ceiling_window=(65_000, 65_500))
+write_operating_points(3, "15N", PHASE3, "maximum_ceiling",
+    raw"Phase III maximum sampled ceiling points for equatorial injection at 15$^\circ$N";
+    minimum_payload_lb=2_000)
 end
