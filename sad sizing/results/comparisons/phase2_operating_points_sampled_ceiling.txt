@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Phase II maximum sampled ceiling points for equatorial injection at 15$^\circ$N}
+\label{tab:phase2_sampled_ceiling}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrc}
+\hline
+ & \multicolumn{3}{c}{TASOPT} & Semi-empirical \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortstack{Mean \\\% change} \\
+\hline
+Ceiling [ft] & 61,719 & 61,797 & 60,547 & --- \\
+SO$_2$ payload [lbs] & 5,750 & 5,000 & 7,000 & --- \\
+Mach & 0.77 & 0.76 & 0.79 & --- \\
+Mission fuel [lbs] & 6,613 & 6,091 & 7,792 & --- \\
+Mission range [nmi] & 889 & 811 & 1,016 & --- \\
+$L/D$ & 14.69 & 14.97 & 13.31 & --- \\
+\hline
+\end{tabular}
+\par\vspace{4pt}{\footnotesize The semi-empirical sweep has no feasible match at 5,750 lb and Mach 0.77.\par}
+\end{table}

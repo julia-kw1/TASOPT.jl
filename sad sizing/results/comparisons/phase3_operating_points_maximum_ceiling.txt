@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Phase III maximum sampled ceiling points for equatorial injection at 15$^\circ$N}
+\label{tab:phase3_maximum_ceiling}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrc}
+\hline
+ & \multicolumn{3}{c}{TASOPT} & Semi-empirical \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortstack{Mean \\\% change} \\
+\hline
+Ceiling [ft] & 66,688 & 67,188 & 66,250 & --- \\
+SO$_2$ payload [lbs] & 2,000 & 2,000 & 2,000 & --- \\
+Mach & 0.46 & 0.47 & 0.45 & --- \\
+Mission fuel [lbs] & 1,495 & 1,516 & 1,477 & --- \\
+Mission range [nmi] & 916 & 932 & 899 & --- \\
+$L/D$ & 20.23 & 20.07 & 20.42 & --- \\
+\hline
+\end{tabular}
+\par\vspace{4pt}{\footnotesize Each column reports the highest sampled ceiling with at least 2,000 lb of SO$_2$ payload. The TASOPT sweep uses a service-ceiling climb-rate criterion of 500 ft/min.\par}
+\end{table}

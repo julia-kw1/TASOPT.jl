@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Phase III sampled ceiling points for a 65,000-ft mission at 15$^\circ$N}
+\label{tab:phase3_sampled_ceiling}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrc}
+\hline
+ & \multicolumn{3}{c}{TASOPT} & Semi-empirical \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortstack{Mean \\\% change} \\
+\hline
+Ceiling [ft] & 65,156 & 65,234 & 65,078 & --- \\
+SO$_2$ payload [lbs] & 2,700 & 2,700 & 2,600 & --- \\
+Mach & 0.44 & 0.44 & 0.44 & --- \\
+Mission fuel [lbs] & 1,499 & 1,487 & 1,504 & --- \\
+Mission range [nmi] & 934 & 938 & 921 & --- \\
+$L/D$ & 20.58 & 20.53 & 20.63 & --- \\
+\hline
+\end{tabular}
+\par\vspace{4pt}{\footnotesize Each column reports the highest sampled payload with a ceiling between 65,000 and 65,500 ft. Ties use the ceiling closest to 65,000 ft. The TASOPT sweep uses a service-ceiling climb-rate criterion of 500 ft/min.\par}
+\end{table}

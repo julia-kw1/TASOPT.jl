@@ -1,6 +1,7 @@
 \begin{table}[htbp]
 \centering
-\caption{Phase II maximum sampled ceiling points for equatorial injection at 15$^\circ$N}
+\caption{Phase II maximum sampled ceiling points in the fixed-aircraft sweep at 15$^\circ$N}
+\label{tab:phase2_fixed_aircraft_ceiling}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrc}
@@ -11,11 +12,11 @@ Parameter & \shortstack{Mean} & \shortstack{Hot} & \shortstack{Cold} & \shortsta
 \hline
 Ceiling [ft] & 61,500 & 61,797 & 47,047 & +7.57\% \\
 SO$_2$ payload [lbs] & 6,000 & 5,000 & 7,000 & 0.00\% \\
-Tank [lbs] & 276.7 & 230.5 & 322.8 & -45.44\% \\
 Mach & 0.76 & 0.76 & 0.71 & 0.00\% \\
 Mission fuel [lbs] & 6,686 & 6,091 & 6,748 & +5.34\% \\
 Mission range [nmi] & 907 & 811 & 872 & +20.68\% \\
 $L/D$ & 14.94 & 14.97 & 13.47 & -0.03\% \\
 \hline
 \end{tabular}
+\par\vspace{4pt}{\footnotesize Semi-empirical changes are relative to the TASOPT mean at the same payload and Mach.\par}
 \end{table}

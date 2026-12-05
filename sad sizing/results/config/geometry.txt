@@ -1,23 +1,24 @@
 \begin{table}[htbp]
 \centering
 \caption{Aircraft geometry comparison across design phases.}
+\label{tab:phase_geometry}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrr}
 \hline
  & \multicolumn{3}{c}{Semi-empirical} & \multicolumn{3}{c}{TASOPT} \\
 \cline{2-4}\cline{5-7}
-Parameter & Phase 1 & Phase 2 & Phase 3 & Phase 1 & Phase 2 & Phase 3 \\
+Parameter & Phase I & Phase II & Phase III & Phase I & Phase II & Phase III \\
 \hline
-Fuselage length [ft] &  &  &  & 103.9 & 103.9 &  \\
-Fuselage diameter [ft] &  &  &  & 9.83 & 6.83 &  \\
-Wing area [ft$^2$] &  &  &  & 785.0 & 1,170.1 &  \\
-Wing span [ft] &  &  &  & 83.1 & 101.8 &  \\
-Wing aspect ratio &  &  &  & 8.80 & 8.86 &  \\
-Wing LE sweep [$^\circ$] &  &  &  & 22.67 & 19.90 &  \\
-Wing tip/root taper ratio &  &  &  & 0.255 & 0.144 &  \\
-Horizontal tail area [ft$^2$] &  &  &  & 231.4 & 194.9 &  \\
-Vertical tail area [ft$^2$] &  &  &  & 189.5 & 155.3 &  \\
+Fuselage length [ft] & 103.9 & 103.9 & --- & 103.9 & 103.9 & 65.1 \\
+Fuselage width [ft] & 9.87 & 8.88 & --- & 9.83 & 6.83 & 6.24 \\
+Wing area [ft$^2$] & 783.0 & 773.5 & --- & 785.0 & 1,170.1 & 1,083.8 \\
+Wing span [ft] & 82.1 & 118.0 & --- & 83.1 & 101.8 & 129.1 \\
+Wing aspect ratio & 8.60 & 18.00 & --- & 8.80 & 8.86 & 15.38 \\
+Wing LE sweep [$^\circ$] & 25.23 & 18.25 & --- & 22.67 & 19.90 & 2.53 \\
+Wing tip/root taper ratio & 0.402 & 0.350 & --- & 0.255 & 0.144 & 0.364 \\
+Horizontal tail area [ft$^2$] & 268.8 & 268.8 & --- & 231.4 & 194.9 & 126.7 \\
+Vertical tail area [ft$^2$] & 206.6 & 206.6 & --- & 189.5 & 155.3 & 162.0 \\
 \hline
 \end{tabular}
 \end{table}

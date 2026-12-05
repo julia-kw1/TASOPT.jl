@@ -1,18 +1,24 @@
 \begin{table}[htbp]
 \centering
-\caption{Aircraft weight limits and fuel capacity comparison across design phases.}
+\caption{Aircraft weights and sizing parameters across design phases.}
+\label{tab:phase_weight_budget}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrr}
 \hline
  & \multicolumn{3}{c}{Semi-empirical} & \multicolumn{3}{c}{TASOPT} \\
 \cline{2-4}\cline{5-7}
-Parameter & Phase 1 & Phase 2 & Phase 3 & Phase 1 & Phase 2 & Phase 3 \\
+Parameter & Phase I & Phase II & Phase III & Phase I & Phase II & Phase III \\
 \hline
-BOW [lbs] &  &  &  & 46,824.8 & 38,942.8 &  \\
-Maximum structural payload [lbs] &  &  &  & 30,190.7 & 11,000.0 &  \\
-Maximum usable fuel [lbs] &  &  &  & 20,696.1 & 40,420.1 &  \\
-\textbf{Design MTOW [lbs]} &  &  &  & 81,052.5 & 54,465.3 &  \\
+BOW [lbs] & 41,563.1 & 35,447.0 & --- & 46,824.8 & 38,942.8 & 10,790.8 \\
+Maximum structural payload [lbs] & 28,322.9 & 11,000.0 & --- & 30,190.7 & 11,000.0 & 2,852.8 \\
+Usable fuel capacity [lbs] & 20,785.0 & 9,247.7 & --- & 20,696.1 & 40,420.1 & 30,909.6 \\
+\textbf{Design MTOW [lbs]} & 82,673.0 & 55,694.8 & 17,702.7 & 81,052.5 & 54,465.3 & 15,053.0 \\
+Wing area [ft$^2$] & 783.0 & 773.5 & 1,435.1 & 785.0 & 1,170.1 & 1,083.8 \\
+Wing aspect ratio, $AR$ & 8.60 & 18.00 & 18.00 & 8.80 & 8.86 & 15.38 \\
+Wing loading [lb/ft$^2$] & 105.58 & 72.00 & 12.34 & 103.25 & 46.55 & 13.89 \\
+Static thrust-to-weight, $T/W$ & 0.660 & 0.980 & --- & 0.680 & 0.949 & 0.492 \\
 \hline
 \end{tabular}
+\par\vspace{4pt}{\footnotesize Wing loading and static $T/W$ use design MTOW. Static thrust is summed over all engines. Semi-empirical BOW includes the installed SO$_2$ tank. Its structural payload limit is MZFW minus BOW. At zero payload, TASOPT design MTOW limits fuel to 15,522.5 lb in Phase II and 4,262.2 lb in Phase III.\par}
 \end{table}

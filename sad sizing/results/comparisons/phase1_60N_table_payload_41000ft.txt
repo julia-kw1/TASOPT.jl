@@ -13,11 +13,11 @@ Mach & \shortstack{Design gross\\weight (lb)} & \shortstack{Wing area\\(ft$^2$)}
 \shortstack{Max static\\$T/W$} \\
 \hline
 ISA & 44,814 & 20,000 & 0.68 & 81,052 & 785.0 & 103.25 & 8.80 &  & 0.680 \\
-Avg. day & 41,406 & 17,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.53 & 0.680 \\
+Avg. day & 41,406 & 17,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.59 & 0.680 \\
 High pressure day & 41,963 & 16,000 & 0.68 & 81,052 & 785.0 & 103.25 & 8.80 & 13.50 & 0.680 \\
 Low pressure day & 41,176 & 16,000 & 0.74 & 81,052 & 785.0 & 103.25 & 8.80 & 13.52 & 0.680 \\
-Hot day & 41,016 & 17,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.57 & 0.680 \\
-Cold day & 41,250 & 18,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.70 & 0.680 \\
+Hot day & 41,172 & 17,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.55 & 0.680 \\
+Cold day & 41,484 & 18,000 & 0.71 & 81,052 & 785.0 & 103.25 & 8.80 & 13.62 & 0.680 \\
 \hline
 \end{tabular}
 \par\vspace{4pt}{\footnotesize Highest sampled payload reaching the ceiling floor; ties use the ceiling closest to the floor.}
